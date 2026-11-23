@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T14:03:01.736Z",
+  "generatedAt": "2026-11-23T16:02:49.680Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 234,
+      "collected": 224,
       "status": "ok"
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "source": "jobtech",
-      "collected": 86,
+      "collected": 87,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 281,
+      "collected": 215,
       "status": "ok"
     },
     {
@@ -127,20 +127,50 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 241,
-  "totalBeforeLanguageFilter": 523,
+  "totalCollected": 159,
+  "totalBeforeLanguageFilter": 449,
   "byLanguage": {
-    "de": 232,
-    "en": 240,
-    "no": 49,
-    "fr": 1,
-    "unknown": 1
+    "de": 238,
+    "en": 159,
+    "no": 51,
+    "fr": 1
   },
-  "totalScored": 24,
+  "totalScored": 12,
   "llmScored": 0,
-  "totalMatched": 21,
-  "totalNew": 0,
+  "totalMatched": 22,
+  "totalNew": 1,
   "jobs": [
+    {
+      "title": "Product Manager for Service Contracts",
+      "company": "Incluso AB",
+      "location": "Göteborg, Västra Götalands län",
+      "remote": false,
+      "description": "We are looking for a Product Manager for Service Contracts for a company in Gothenburg. Start is December 7th, 1 year limited contract to begin with. This role is full-time and 100% onsite in Gothenburg. Our client’s Service Contracts team is a global center of excellence for Service Contracts, responsible for developing, managing, and commercializing service contract solutions that maximize customer uptime and support profitable growth. Working closely with sales regions, markets, and cross-functional teams around the world, the team continuously evolves its offerings to meet changing customer needs and industry trends. As electrification, connectivity, and data-driven services reshape the transport industry, Service Contracts play an increasingly important role in delivering customer value throughout the vehicle lifecycle. As part of the client’s team, you will have the opportunity to influence the future of the service business, collaborate with colleagues across the globe, and contribute to innovative solutions that support sustainable transport. This role includes occasional international travel and offers extensive exposure to global stakeholders and business initiatives. As Product Manager for Service Contracts, you will be responsible for developing and strengthening our client’s global service contract offering. You will work closely with colleagues across markets, functions, and regions to ensure our products create value for customers while supporting long-term business ambitions. You will: Drive the development and commercialization of Service Contract products globally. Lead commercial strategies, product positioning, and business optimization. Identify market opportunities and customer needs through data, insights, and close market collaboration. Develop and execute the long-term Service Contract strategy together with the client's headquarters, internal teams, and local market organizations. Collaborate across functions including Sales, Aftermarket, Business Development, Systems Solutions, Digital Services, Marketing, Legal, and Engineering. Play a key role in driving service contract business growth and securing long-term customer success. This position offers a unique opportunity to influence future service solutions and help shape the business models that will support the next generation of transport. As Product Manager, you will provide global commercial support to markets within the Service Contracts area. Working closely with colleagues across the organization, you will shape how products are positioned in the market to strengthen the customer offering, drive aftermarket business, and support vehicle sales. Who You Are You combine strategic thinking with a practical approach and enjoy creating value through products and services. You are comfortable working in a dynamic and evolving environment and enjoy building relationships across cultures and organizations. We believe you have: A Bachelor's or Master's degree in Business Management, Financial Management, Engineering, Automotive Engineering, or a related field. 5+ years of experience in Product Management, Project Management, Business Development, Marketing, Aftermarket Services, or a similar role. Strong analytical skills with the ability to translate complex data into actionable business recommendations. Excellent communication and presentation skills, with the ability to influence stakeholders at different levels. A proactive mindset, curiosity, and the ability to take initiative and drive activities through to completion. A customer-centric approach and a passion for delivering business value. Experience working in an international and multicultural environment. Experience within the automotive, transportation, mobility, or service-related industries is considered an advantage. This role requires fluency in English. This is a full-time consultant position in Gothenburg through Incluso. Start is December 7th, 1 year limited contract to begin with. Th",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31768446",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-11-23T16:34:28.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31768446",
+      "query": "service manager",
+      "id": "ed700c971825c615",
+      "sources": [
+        "jobtech"
+      ],
+      "isNew": true,
+      "score": 40,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 40
+    },
     {
       "title": "Client Service Manager",
       "company": "Euroclear Bank Sweden Branch filial",
@@ -612,15 +642,15 @@
       "location": "München, München (Kreis)",
       "remote": false,
       "description": "Working at Freudenberg: \"We will wow your world!\" This is our promise. As a global technology group, we not only make the world cleaner, healthier and more comfortable, but also offer our 52,000 employees a networked and diverse environment where everyone can thrive individually. Be surprised and experience your own wow moments. Klüber Lubrication is a global leader in specialty lubrication and part of the Freudenberg Group. With subsidiaries in 30 countries and partners worldwide, our custom s…",
-      "url": "https://www.adzuna.de/land/ad/5951214649?se=NhqQAevk8RGAvJnbPgF_oA&utm_medium=api&utm_source=8209e0ff&v=D78ADF7C6A8038AC3F7EBF8455D819FCCE5C69D2",
+      "url": "https://www.adzuna.de/land/ad/5950864202?se=OCxQPFfn8RG68sShrK9A0A&utm_medium=api&utm_source=8209e0ff&v=1CEEEF9E5EDFB23DC1ABAA5C6C0C46044E72D3C2",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
-      "posted": "2026-11-03T03:28:52.000Z",
+      "posted": "2026-11-02T19:37:39.000Z",
       "language": "en",
       "country": "de",
       "source": "adzuna",
-      "sourceId": "5951214649",
+      "sourceId": "5950864202",
       "query": "it service management",
       "id": "d7aabf68fdeaaaef",
       "sources": [

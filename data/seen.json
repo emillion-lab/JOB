@@ -18872,5 +18872,209 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "ed700c971825c615": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Product Manager for Service Contracts",
+    "company": "Incluso AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 40,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "705d9e2c1dc85e6a": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Lead Project Manager Dual Use In-Orbit Services",
+    "company": "The Exploration Company",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 17,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9f25d14193cf6dbc": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Leader, EMEA Product Support",
+    "company": "Benchling",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3c37b29652f38a59": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "IT Product Manager Reserving Systems Team (m/f/d)* - Inklusiver Job",
+    "company": "Unknown company",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "27b0296c56c926fb": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Senior Platform & Security Engineer – Cloud, DevSecOps & AI Agents",
+    "company": "21bitcoin",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9fee3115a4edc29b": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "AI Engineer",
+    "company": "AnywhereNow",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "fe9919751c5b670c": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "AUTOSAR Embedded Software Engineer (m/w/d)",
+    "company": "Mobileye",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c3a7b786a4d44bc2": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Senior/Staff ML Scientist - Bidding & Optimization (f/m/d)",
+    "company": "adjoe",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4002d68384200ca5": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Engineering Manager EU/UK (m/f/x)",
+    "company": "Makersite GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "748e50497a0ee54e": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Customer Service Engineer - High Voltage Products",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d781a7f1b60dc35e": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Founder's Associate (m/f/d)",
+    "company": "Skailark",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0ce2a6d2b22e69cd": {
+    "firstSeen": "2026-11-23T16:02:49.677Z",
+    "lastSeen": "2026-11-23T16:02:49.677Z",
+    "title": "Senior Applications Consultant",
+    "company": "Capgemini Sverige AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
