@@ -19076,5 +19076,124 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "00a3690e75e11202": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Data Science Lead",
+    "company": "adjoe",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "75719c03a6c076fa": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Managed Services Account Manager (m/f/d)",
+    "company": "much. GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6132843743345599": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Global Talent Acquisition Partner (all genders)",
+    "company": "Distribusion Technologies",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d6dcf2316b8c0d81": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Client Enablement & Coaching Lead (f/m/d)",
+    "company": "Kraken",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c334e0b2144ba7c8": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Operations / Facility Management",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "5fc10b46c4d2fa64": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Fund Research Analyst",
+    "company": "Bank J. Safra Sarasin AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4b6c00c0d898fdfa": {
+    "firstSeen": "2026-11-24T15:55:11.815Z",
+    "lastSeen": "2026-11-24T15:55:11.815Z",
+    "title": "Senior Researcher, Human Rights and Artificial Intelligence",
+    "company": "humanrightswatch",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
