@@ -19195,5 +19195,158 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "3486e3ca77dad321": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "(Mid-Senior) Project Manager - Workday Optimization & HR Transformation (m/f/d)",
+    "company": "Flix",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 30,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "42a04487016fb451": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "(Senior) Internal Audit Manager (f/m/d)",
+    "company": "raisin",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f8213c1094f91746": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Technical Account Manager",
+    "company": "Booming Games",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c2e4c9d241174acd": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Business Development Manager - New Customer Acquisition",
+    "company": "Signode",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e9cdd93b0a88eeaa": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Network Engineer (m/f/d)",
+    "company": "Datalynx",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e917ce5f33cdfa70": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Network Engineer",
+    "company": "ITech Consult AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7ec3bbffb55104ad": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Network Engineer",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "14bdead8f1023d6e": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Managed Services Account Manager (m/f/d)",
+    "company": "much. GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9af8d10c178d49cc": {
+    "firstSeen": "2026-11-25T15:38:41.583Z",
+    "lastSeen": "2026-11-25T15:38:41.583Z",
+    "title": "Working Teamlead ITSM Solutions - Matrix42 (m/w/d)",
+    "company": "netgo group GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }

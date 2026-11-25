@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T15:55:11.823Z",
+  "generatedAt": "2026-11-25T15:38:41.586Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 234,
+      "collected": 226,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 251,
+      "collected": 265,
       "status": "ok"
     },
     {
@@ -127,17 +127,18 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 180,
-  "totalBeforeLanguageFilter": 493,
+  "totalCollected": 199,
+  "totalBeforeLanguageFilter": 494,
   "byLanguage": {
-    "en": 180,
-    "de": 258,
-    "no": 53,
+    "en": 197,
+    "de": 239,
+    "unknown": 2,
+    "no": 54,
     "fr": 2
   },
-  "totalScored": 7,
+  "totalScored": 9,
   "llmScored": 0,
-  "totalMatched": 21,
+  "totalMatched": 20,
   "totalNew": 0,
   "jobs": [
     {
@@ -611,7 +612,7 @@
       "location": "München, München (Kreis)",
       "remote": false,
       "description": "Working at Freudenberg: \"We will wow your world!\" This is our promise. As a global technology group, we not only make the world cleaner, healthier and more comfortable, but also offer our 52,000 employees a networked and diverse environment where everyone can thrive individually. Be surprised and experience your own wow moments. Klüber Lubrication is a global leader in specialty lubrication and part of the Freudenberg Group. With subsidiaries in 30 countries and partners worldwide, our custom s…",
-      "url": "https://www.adzuna.de/land/ad/5951214649?se=5H-gVR_o8RGPu_SN0KLcng&utm_medium=api&utm_source=8209e0ff&v=D78ADF7C6A8038AC3F7EBF8455D819FCCE5C69D2",
+      "url": "https://www.adzuna.de/land/ad/5951214649?se=7veUNebo8RGNKuNG3uSlJw&utm_medium=api&utm_source=8209e0ff&v=D78ADF7C6A8038AC3F7EBF8455D819FCCE5C69D2",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
@@ -757,37 +758,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-11-05T13:13:58.067Z",
-      "isNew": false,
-      "keywordScore": 40
-    },
-    {
-      "title": "HVDC Service Customer Training Manager",
-      "company": "Hitachi Energy Sweden AB",
-      "location": "Ludvika, Dalarnas län",
-      "remote": false,
-      "description": "Do you want to help customers succeed with some of the world's most advanced energy technologies while building long-term relationships that create real value? Customer Training is a key part of every HVDC Service project. It enables our customers to safely operate, maintain, and further develop their HVDC systems for decades to come. As Customer Training Manager, you will play a vital role in turning complex technical knowledge into practical learning experiences that support our customers throughout the lifecycle of their assets. In this role, you will own and coordinate the customer training deliverable from tender/Quotation phase through project execution and final handover. You will work closely with customers, project teams, technical experts, trainers, suppliers, and service organizations around the world to ensure successful training delivery. You will be part of the HVDC Service Project Support organization, a diverse and collaborative team where planning, documentation, field operations, and training experts work together to support customers globally. We believe in teamwork, knowledge sharing, continuous improvement, and empowering each other to succeed. What makes this role unique is the opportunity to follow customer training throughout the entire customer journey. Within HVDC Service, you will contribute to projects that extend the life, performance, and reliability of critical energy infrastructure, helping customers maximize the value of their HVDC investments long after the initial project delivery. We are interested in learning more about you and what you can contribute with, so please apply even if you don't meet every requirement. How you'll make an impact Lead and coordinate customer training activities throughout the HVDC Service project lifecycle. Translate customer requirements and technical specifications into training strategies, concepts, schedules, budgets, and deliverables. Represent Customer Training in tenders and projects by building an understanding of scope, division of work, customer expectations, risks, budgets, quality requirements, and delivery timelines. Work closely with technical experts and trainers to develop and deliver engaging classroom, virtual, and digital learning experiences. Coordinate customers, project teams, trainers, and suppliers to ensure successful and timely training delivery. Manage training budgets, cost calculations, risks, and follow-up activities throughout project execution. Ensure training documentation, materials, equipment, simulators, and customized devices are available and aligned with project requirements. Monitor progress, commitments, documentation, quality, and customer satisfaction throughout the delivery. Drive continuous improvement of customer training processes, digital learning solutions, and ways of working. Transform customer and trainer feedback into actions that further enhance our training offerings and customer experence. Your background Experience in project management, coordination, training, tendering, or customer-facing project delivery environments. Strong planning, communication, and organizational skills with the ability to manage multiple stakeholders and priorities. A structured and proactive approach with strong problem-solving capabilities. Customer-focused mindset with a genuine interest in building relationships and creating value. Technical curiosity and willingness to learn about HVDC technology and energy systems. Leadership qualities combined with the ability to work collaboratively in global teams. Excellent English communication skills, written and spoken. Swedish is beneficial, and additional languages are an advantage. Why join HVDC Service? At HVDC Service, you become part of an organization that supports some of the world's most important energy assets throughout their operational lifetime. You will work in an international environment where experienced specialists, project teams, and customers collaborate to improve r",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31677859",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-03T11:09:55.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31677859",
-      "query": "service manager",
-      "id": "ca6e5a0750071433",
-      "sources": [
-        "jobtech"
-      ],
-      "score": 40,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-11-03T12:49:59.039Z",
       "isNew": false,
       "keywordScore": 40
     }
