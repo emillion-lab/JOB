@@ -19348,5 +19348,226 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "bd2d9700946bc040": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Incident Manager",
+    "company": "Volvo Personvagnar Aktiebolag",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 80,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f859f3344556df7b": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "ServiceNow Architect / Specialist 100% (f/m/d)",
+    "company": "Julius Baer",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "74ac7c54e9c21615": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Senior Regulatory Labeling & Artwork Consultant",
+    "company": "TransPerfect",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9d31aef96ad5e83d": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Senior Director, HR - Field Operations (Europe)",
+    "company": "hellofresh",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "390183e5028cdc15": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Business Development Director (m/w/d) - excel as entrepreneur through strategy, sales, and AI",
+    "company": "Vicoland",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3ead35f4f1a6ebe6": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Staff Product Designer (B2C)",
+    "company": "Getyourguide",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "da2886888783957f": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Engineering Manager (Remote - FR speaker)",
+    "company": "Pragmatike",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ca2c9c0b35fb4adf": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Senior Product Delivery Manager, Production (f/m/x)",
+    "company": "hellofresh",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "369d62caac38af8f": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Senior Product Manager - Platform Experience (all genders)",
+    "company": "JustPlay GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0da9aa6547ced89b": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Assistant Manager / Manager - Transaction Services",
+    "company": "KPMG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0485634d05fe8aba": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Network Engineer 80 -100%",
+    "company": "Elan Personal AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "db43f80dbc69fe03": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Network Engineer 80 -100%",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "15b9dfc27e2ec010": {
+    "firstSeen": "2026-11-26T15:20:10.511Z",
+    "lastSeen": "2026-11-26T15:20:10.511Z",
+    "title": "Consultant",
+    "company": "Innovative Heads AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
