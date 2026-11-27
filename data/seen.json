@@ -19569,5 +19569,192 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "f542b4085caec407": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Digital Workplace Service Manager",
+    "company": "Telenor Sverige Aktiebolag",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 75,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7e6294e58e30bdb2": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Software Engineer II - In-Store",
+    "company": "Olo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ff31da6882319486": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "IT Collaboration Expert (m/f/d) - Schönaich",
+    "company": "Advantest Europe GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3bafc1031c24f294": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "IT Service Desk Analyst - Level 1.5 (English & Thai)",
+    "company": "Avacone",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "167c3564108ad364": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Staff Software Engineer - Databases SRE | Germany | Remote",
+    "company": "grafanalabs",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d1406e1a9ac318f8": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Director, Corporate Communications",
+    "company": "Teneo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b091e00df6dd207d": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Engineering Manager, Demand (f/m/d)",
+    "company": "Zenjob",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a7803c3db92ac55e": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Senior SAP Fiori Lead Developer / Technical Lead – Freelance (m/f/d)",
+    "company": "Sidekick Network GmbH & Co. KG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "94fe937636232b13": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Senior Implementation Specialist",
+    "company": "Olo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0e297749b580c5d2": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Engineering Manager",
+    "company": "Olo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "cd8a3a962b74eefe": {
+    "firstSeen": "2026-11-27T15:08:12.029Z",
+    "lastSeen": "2026-11-27T15:08:12.029Z",
+    "title": "Lab Manager",
+    "company": "ITech Consult AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
