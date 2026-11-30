@@ -19756,5 +19756,345 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "c01d2b4c2833112c": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "IT Collaboration Expert - M365 Adoption (m/f/d)",
+    "company": "Advantest Europe GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b3e926b72b861358": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Consultant – Processes, Collaboration & AI",
+    "company": "XALT Business Consulting GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "5061e64e5772cffa": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Technical Product Owner Matrix (m/f/d)",
+    "company": "Famedly GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "73812d6e8484cb24": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Odoo ERP & Business Process Consultant (Freelance / Part-Time)",
+    "company": "STABL Energy",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7a2c6a2eb9692fba": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Working Student - Product & Project Management (all genders)",
+    "company": "getolo GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "28d3367d1f6b6987": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "IT Security Engineer (all genders)",
+    "company": "getolo GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3bd4c25c9ce668b9": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Security Operations Engineer - SOC / Palo Alto (M/F) - CDI",
+    "company": "Collective.work",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0d177b0cc5375c30": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "VIP Service – Executive IT Support (m/f/d)",
+    "company": "Generali Deutschland Services GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "24298c4f394623ad": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "IT Engineer",
+    "company": "Helsing",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "802afc8c2abbf04c": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Deployment Strategist",
+    "company": "Databricks",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d223bac6a34b38f2": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Senior RPA Consultant",
+    "company": "erpOI AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "63053350a0e1869f": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Consumer Communications Consultant",
+    "company": "New Terms AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4bc74a730a04f346": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Enterprise Account Executive, FSI",
+    "company": "Anaplan",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "aca73d1dc171e8e8": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Senior Software Engineer - Typescript & Go (m/f/x)",
+    "company": "Goegmbh",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e33cfe7a7fa4540f": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Frontend Engineer (m/f/x)",
+    "company": "Goegmbh",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3ea747b9f3ee224f": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Government Affairs Lead – Germany (Berlin‑Based)",
+    "company": "Cohere",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "aa290f3aba403e59": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Senior Data Scientist - Research EU/UK (m/f/x)",
+    "company": "Makersite GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "72162b6977ba3ee8": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Account Executive - API Sales",
+    "company": "Modash",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "374ef935bba9ef09": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Engineering Manager",
+    "company": "imago stock & people GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "561770c3007cf5ee": {
+    "firstSeen": "2026-11-30T16:58:00.229Z",
+    "lastSeen": "2026-11-30T16:58:00.229Z",
+    "title": "Lead Quantum Applications Engineer (m/f/d)",
+    "company": "RhymeQ Technologies GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }

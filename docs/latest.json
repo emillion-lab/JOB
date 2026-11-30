@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T15:08:12.033Z",
+  "generatedAt": "2026-11-30T16:58:00.234Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 226,
+      "collected": 221,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 274,
+      "collected": 196,
       "status": "ok"
     },
     {
@@ -127,51 +127,20 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 230,
-  "totalBeforeLanguageFilter": 515,
+  "totalCollected": 143,
+  "totalBeforeLanguageFilter": 437,
   "byLanguage": {
-    "en": 229,
-    "de": 223,
-    "fr": 4,
-    "no": 58,
+    "en": 142,
+    "de": 235,
+    "fr": 3,
+    "no": 56,
     "unknown": 1
   },
-  "totalScored": 11,
+  "totalScored": 20,
   "llmScored": 0,
   "totalMatched": 18,
-  "totalNew": 1,
+  "totalNew": 0,
   "jobs": [
-    {
-      "title": "Digital Workplace Service Manager",
-      "company": "Telenor Sverige Aktiebolag",
-      "location": "Karlskrona, Blekinge län",
-      "remote": false,
-      "description": "Looking for a workplace for the future? At Telenor, you own your career. Here, you’ll have the opportunity to make the most of your dreams and expertise while contributing to technological innovations that are barely even imagined today. Innovations that we know will change the map for how we communicate and live our connected lives in the future. Are you ready to shape the digital workplace for thousands of colleagues in a fast-changing telecom landscape? As Digital Workplace Service Manager, you’ll develop services across end-user computing, workplace technology, collaboration and meeting rooms. You’ll lead Sweden’s services, balancing operational excellence, employee experience and long-term development. Working with internal teams and external providers, you’ll improve services, deliver value and resolve critical issues. How you’ll make a difference with us As Digital Workplace Service Manager, you will lead Telenor Sweden’s End User Computing, workplace technology, collaboration and meeting room services. You will improve service stability and employee experience with stakeholders, architects, providers and technology teams. As local service owner, you will oversee service experience, resolve major incidents and recurring issues, and lead the transition to a future End User Computing partner and workplace technology for Telenor’s future offices. Your Responsibilities • Service Ownership & Roadmap: Own and drive the roadmap for Digital Workplace services, balancing employee needs, business priorities, operational requirements and long-term service evolution. • Vendor Management & Service Delivery: Lead relationships with external service providers, ensuring delivery quality, service performance, contractual compliance and continuous improvement across the service landscape. • Operational Excellence: Ensure stable, resilient and secure Digital Workplace services while continuously improving service quality, user satisfaction and operational performance. • Service Ownership, Escalation Management & Problem Resolution: Act as the local service owner and escalation point for Digital Workplace services in Sweden. Take accountability for major service issues, coordinate internal and external stakeholders, drive root-cause analysis and ensure sustainable resolution of recurring problems and delivery challenges. • Stakeholder Collaboration: Partner closely with business stakeholders, architects, workplace teams and service providers to align priorities, improve the employee experience and ensure successful service outcomes. • Transformation & Continuous Improvement: Drive service modernization, support sourcing initiatives and contribute to the development of future workplace capabilities, including new office environments and employee experience improvements. Are you the one we’re looking for? You are a curious, confident professional who creates structure, trust and accountability. You thrive amid change, keep learning, build cross-organizational relationships, influence without authority, and make complexity actionable. You pair strategy with execution, navigating challenging service situations by aligning people, setting actions and implementing solutions. You explore technology and user experience, advising stakeholders on workplace technology, service management, employee experience and service delivery to support operational and strategic decisions. We believe you bring • Experience in Service Management, Service Delivery Management or Digital Workplace environments, with responsibility for business-critical services. • Strong experience managing external service providers and working in outsourced or multi-vendor environments, with the ability to establish accountability and drive performance improvements. • Experience owning or developing services with a strong focus on employee or user experience. • Strong stakeholder management and communication skills, with the ability to bridge business needs, operational realities an",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31783709",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-26T17:01:40.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31783709",
-      "query": "service manager",
-      "id": "f542b4085caec407",
-      "sources": [
-        "jobtech"
-      ],
-      "isNew": true,
-      "score": 75,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "scoredBy": "prefilter",
-      "keywordScore": 75
-    },
     {
       "title": "Incident Manager",
       "company": "Volvo Personvagnar Aktiebolag",
@@ -202,6 +171,37 @@
       "firstSeen": "2026-11-26T15:20:10.511Z",
       "isNew": false,
       "keywordScore": 80
+    },
+    {
+      "title": "Digital Workplace Service Manager",
+      "company": "Telenor Sverige Aktiebolag",
+      "location": "Karlskrona, Blekinge län",
+      "remote": false,
+      "description": "Looking for a workplace for the future? At Telenor, you own your career. Here, you’ll have the opportunity to make the most of your dreams and expertise while contributing to technological innovations that are barely even imagined today. Innovations that we know will change the map for how we communicate and live our connected lives in the future. Are you ready to shape the digital workplace for thousands of colleagues in a fast-changing telecom landscape? As Digital Workplace Service Manager, you’ll develop services across end-user computing, workplace technology, collaboration and meeting rooms. You’ll lead Sweden’s services, balancing operational excellence, employee experience and long-term development. Working with internal teams and external providers, you’ll improve services, deliver value and resolve critical issues. How you’ll make a difference with us As Digital Workplace Service Manager, you will lead Telenor Sweden’s End User Computing, workplace technology, collaboration and meeting room services. You will improve service stability and employee experience with stakeholders, architects, providers and technology teams. As local service owner, you will oversee service experience, resolve major incidents and recurring issues, and lead the transition to a future End User Computing partner and workplace technology for Telenor’s future offices. Your Responsibilities • Service Ownership & Roadmap: Own and drive the roadmap for Digital Workplace services, balancing employee needs, business priorities, operational requirements and long-term service evolution. • Vendor Management & Service Delivery: Lead relationships with external service providers, ensuring delivery quality, service performance, contractual compliance and continuous improvement across the service landscape. • Operational Excellence: Ensure stable, resilient and secure Digital Workplace services while continuously improving service quality, user satisfaction and operational performance. • Service Ownership, Escalation Management & Problem Resolution: Act as the local service owner and escalation point for Digital Workplace services in Sweden. Take accountability for major service issues, coordinate internal and external stakeholders, drive root-cause analysis and ensure sustainable resolution of recurring problems and delivery challenges. • Stakeholder Collaboration: Partner closely with business stakeholders, architects, workplace teams and service providers to align priorities, improve the employee experience and ensure successful service outcomes. • Transformation & Continuous Improvement: Drive service modernization, support sourcing initiatives and contribute to the development of future workplace capabilities, including new office environments and employee experience improvements. Are you the one we’re looking for? You are a curious, confident professional who creates structure, trust and accountability. You thrive amid change, keep learning, build cross-organizational relationships, influence without authority, and make complexity actionable. You pair strategy with execution, navigating challenging service situations by aligning people, setting actions and implementing solutions. You explore technology and user experience, advising stakeholders on workplace technology, service management, employee experience and service delivery to support operational and strategic decisions. We believe you bring • Experience in Service Management, Service Delivery Management or Digital Workplace environments, with responsibility for business-critical services. • Strong experience managing external service providers and working in outsourced or multi-vendor environments, with the ability to establish accountability and drive performance improvements. • Experience owning or developing services with a strong focus on employee or user experience. • Strong stakeholder management and communication skills, with the ability to bridge business needs, operational realities an",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31783709",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-11-26T17:01:40.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31783709",
+      "query": "service manager",
+      "id": "f542b4085caec407",
+      "sources": [
+        "jobtech"
+      ],
+      "score": 75,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-11-27T15:08:12.029Z",
+      "isNew": false,
+      "keywordScore": 75
     },
     {
       "title": "Global Incident Manager",
@@ -328,37 +328,6 @@
       "keywordScore": 60
     },
     {
-      "title": "Senior Consultant / Manager ServiceNow - Technology Strategy & Transformation",
-      "company": "Job-Room",
-      "location": "Zürich",
-      "remote": false,
-      "description": "Basic information Business line Technology & Transformation City Zurich Experience level Experienced Working time percentage 80% - 100% Date published 25-Aug-2026 Req \\\\ 24788 Job description Location: Zurich Switzerland Work Pattern Percentage: 80-100% Advance cutting-edge business areas with your expertise Deloitte Consulting, you support organizations together with our other specialists in technology strategy and transformation to develop strategies and implement systems that create bus…",
-      "url": "https://www.adzuna.ch/details/5964840971?utm_medium=api&utm_source=8209e0ff",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-13T18:49:03.000Z",
-      "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "5964840971",
-      "query": "it service management",
-      "id": "a08b9e9c2ed4d862",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 60,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-09-10T09:47:36.551Z",
-      "isNew": false,
-      "keywordScore": 60
-    },
-    {
       "title": "Technical Architect - ServiceNow (m/f/d)* - Inklusiver Job",
       "company": "Unknown company",
       "location": "München, München (Kreis)",
@@ -419,6 +388,37 @@
       "firstSeen": "2026-11-18T14:02:58.842Z",
       "isNew": false,
       "keywordScore": 60
+    },
+    {
+      "title": "Senior Incident & Problem Manager 100% (f/m/d)",
+      "company": "Julius Baer",
+      "location": "Zürich",
+      "remote": false,
+      "description": "At Julius Baer, we celebrate and value the individual qualities you bring, enabling you to be impactful, to be entrepreneurial, to be empowered, and to create value beyond wealth. Let’s shape the future of wealth management together. The Senior Incident & Problem Manager is responsible for leading Major Incidents and Problems to ensure service stability, rapid service restoration, and continuous reduction of recurring incidents. The role drives operational resilience by facilitating effective i…",
+      "url": "https://www.adzuna.ch/details/5960978133?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-11-11T04:45:55.000Z",
+      "language": "en",
+      "country": "ch",
+      "source": "adzuna",
+      "sourceId": "5960978133",
+      "query": "it service management",
+      "id": "cca83c54b99341e5",
+      "sources": [
+        "adzuna"
+      ],
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-11-11T12:44:55.716Z",
+      "isNew": false,
+      "keywordScore": 55
     },
     {
       "title": "F&B Service Manager (m/f/d)",
@@ -612,7 +612,7 @@
       "location": "München, München (Kreis)",
       "remote": false,
       "description": "Working at Freudenberg: \"We will wow your world!\" This is our promise. As a global technology group, we not only make the world cleaner, healthier and more comfortable, but also offer our 52,000 employees a networked and diverse environment where everyone can thrive individually. Be surprised and experience your own wow moments. Klüber Lubrication is a global leader in specialty lubrication and part of the Freudenberg Group. With subsidiaries in 30 countries and partners worldwide, our custom s…",
-      "url": "https://www.adzuna.de/land/ad/5950864202?se=QNoeR3Tq8RGjz-Es1Aa25A&utm_medium=api&utm_source=8209e0ff&v=1CEEEF9E5EDFB23DC1ABAA5C6C0C46044E72D3C2",
+      "url": "https://www.adzuna.de/land/ad/5950864202?se=JIu4Ht_s8RGCVKvD_uTuqg&utm_medium=api&utm_source=8209e0ff&v=1CEEEF9E5EDFB23DC1ABAA5C6C0C46044E72D3C2",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
