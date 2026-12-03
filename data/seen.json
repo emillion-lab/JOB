@@ -20385,5 +20385,328 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "59ef9729b5fe48ee": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior ServiceNow Developer",
+    "company": "ASSA ABLOY AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b75b210d5b3dab66": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Incident Manager - Detection & Response",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "81af311e92d2c168": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "VP of Operations",
+    "company": "Cypher Consulting Europe",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "414fc96993adbc5f": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Project Manager (m/f/d)",
+    "company": "Agilerobotsse",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "be3495501d51881b": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Software Engineer - Databases SRE | Gemany | Remote",
+    "company": "grafanalabs",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "aa9fdbc374f47338": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Product Manager",
+    "company": "Neuverge Tron",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d7fdc8bfc0a06955": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Supply Chain Product Manager (Projekteinkauf) - (m/f/d)",
+    "company": "TYTAN Technologies GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f080674e21abd009": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Solutions Delivery Manager - German Fluency",
+    "company": "Zip",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e6b55a95d2258ff6": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Software Engineer - Databases SRE | UK | Remote",
+    "company": "grafanalabs",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e3d2fb2b6adaaa61": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Team Lead Talent Acquisition (f/m/d)",
+    "company": "Cosuno",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "13cf11e98a3a5d9f": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Accountant (f/m/d)",
+    "company": "Focused",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f8af5aecc1d3e24f": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Lead Data Analyst",
+    "company": "Akersystems",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b1bb7131b36142ee": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "IT Support Specialist – Microsoft Environment",
+    "company": "Forvis Mazars",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c8234e8c13670ee1": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Customs Consultant",
+    "company": "Maersk Sverige Aktiebolag",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "46172b60b9d202d4": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Consumer Communications Consultant",
+    "company": "New Terms AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "95e5a4cd5ddfc999": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Robotics Engineer (m/f/d) Logistics Manipulation & Automation",
+    "company": "Agilerobotsse",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "560d0ff339f0e5ed": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Reporting Specialist (m/f/d)",
+    "company": "Agilerobotsse",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "83fea0b5137cd524": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Senior Machine Learning Engineer (m/f/d) Computer Vision for Robotics",
+    "company": "Agilerobotsse",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "72f27d8e02b25d55": {
+    "firstSeen": "2026-12-03T05:05:05.775Z",
+    "lastSeen": "2026-12-03T05:05:05.775Z",
+    "title": "Staff AI Engineer - Grafana AI/ML | Germany | Remote",
+    "company": "grafanalabs",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }

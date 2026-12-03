@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:55:28.420Z",
+  "generatedAt": "2026-12-03T05:05:05.778Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 227,
+      "collected": 230,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 219,
+      "collected": 282,
       "status": "ok"
     },
     {
@@ -127,37 +127,68 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 185,
-  "totalBeforeLanguageFilter": 465,
+  "totalCollected": 225,
+  "totalBeforeLanguageFilter": 507,
   "byLanguage": {
-    "en": 181,
-    "de": 223,
-    "unknown": 4,
-    "fr": 3,
+    "en": 222,
+    "de": 222,
+    "unknown": 3,
+    "fr": 6,
     "no": 54
   },
-  "totalScored": 17,
+  "totalScored": 19,
   "llmScored": 0,
-  "totalMatched": 18,
-  "totalNew": 1,
+  "totalMatched": 19,
+  "totalNew": 2,
   "jobs": [
     {
-      "title": "Technical Service Manager / Objektmanager (m/w/d)",
-      "company": "Job-Room",
-      "location": "Zürich",
+      "title": "Senior ServiceNow Developer",
+      "company": "ASSA ABLOY AB",
+      "location": "Malmö, Stockholms län",
       "remote": false,
-      "description": "Critères de l'offre * Métiers : * Technischer Gebäudemanager * Expérience min : * 1 à 2 ans * Diplômes : * Kein diplom * Compétences : * deutsch * englisch * französisch * Lieux : * Zürich * Conditions : * Unbefristeter Arbeitsvertrag * Gehalt nicht angegeben * Vollzeit Critères de l'offre * Métiers : * Technischer Gebäudemanager * Expérience min : * 1 à 2 ans * Diplômes : * Kein diplom * Compétences : * deutsch * englisch * französisch * Lieux : * Zürich * Conditions : * Unbefristeter Arbeitsv…",
-      "url": "https://www.adzuna.ch/details/5985039098?utm_medium=api&utm_source=8209e0ff",
+      "description": "Work on complex infrastructure data at global scale ServiceNow is at the heart of how ASSA ABLOY delivers and manages IT services globally. In this role, you will ensure the platform is trusted and effective — with high-quality CMDB data, reliable Discovery processes, and a scalable architecture supporting a complex international environment. Your work will define how infrastructure, services, and dependencies are modelled, governed, and consumed through the ServiceNow CMDB across a global organisation. The role You will be driving key areas of the ServiceNow platform, with a strong focus on CMDB and Discovery. Working closely with ServiceNow Solution architects and infrastructure and service management teams, you will translate technical and business needs into reliable, well-governed platform solutions that scale across a global environment. You will act as a senior technical reference point, helping to strengthen standards, improve consistency, and drive long-term platform quality and stability. What you will work on Design and develop ServiceNow solutions aligned with infrastructure and service needs Own and improve CMDB structure, data quality, and lifecycle management (CSDM alignment) Configure and optimise ServiceNow Discovery and related integrations Develop scoped applications, scripts, and integrations using platform best practices Ensure platform security, stability, and compliance with internal standards Collaborate with IT teams to model services and dependencies accurately What will help you succeed Strong hands-on experience as a ServiceNow Developer in enterprise environments Deep knowledge of CMDB, CSDM, and service modelling Proven experience with ServiceNow Discovery and infrastructure data sources Good understanding of IT infrastructure (cloud, on-prem, networks, servers) ServiceNow System Administrator certification (additional certifications is a plus) ITIL knowledge and experience in global organisations Why ASSA ABLOY You will join a global organisation where ServiceNow is a core platform for IT operations, directly influencing how services are delivered and understood worldwide. This is an environment where technical ownership matters and where improvements to data quality and platform structure have real operational impact. Meaningful mission: Improve the accuracy and reliability of global IT service data Innovation and scale: Work in a complex international ServiceNow environment with deep CMDB and Discovery integration Autonomy and trust: Take ownership of technical decisions and influence platform standards Growth and development: Strengthen your position as a senior ServiceNow specialist Work–life balance: Hybrid working with a pragmatic, Scandinavian approach to work Ready to take ownership of ServiceNow at scale? If you enjoy solving complex CMDB and Discovery challenges and want to shape a platform used across a global organisation, we would like to hear from you. Apply today — we review applications continuously. We’re committed to building diverse, inclusive teams and encourage applications from all who see themselves thriving here. To make sure your personal data stays protected, we do not review applications sent via email or post. If you have questions about the role or process, contact Léa Rein, Senior Talent Acquisition Business Partner at lea.rein@assaabloy.com Let’s create a safer and more open world — together.",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31807202",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
-      "posted": "2026-12-01T19:05:26.000Z",
-      "language": "unknown",
+      "posted": "2026-12-02T16:08:45.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31807202",
+      "query": "servicenow consultant",
+      "id": "59ef9729b5fe48ee",
+      "sources": [
+        "jobtech"
+      ],
+      "isNew": true,
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 65
+    },
+    {
+      "title": "Incident Manager - Detection & Response",
+      "company": "Job-Room",
+      "location": "Zürich",
+      "remote": false,
+      "description": "About AnthropicAnthropic-s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems. About the Role The Detection & Response (D&R) team protects our systems, users, and data from security threats. We-re looking for a Technical Program Manager to o…",
+      "url": "https://www.adzuna.ch/details/5985009626?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-01T18:56:26.000Z",
+      "language": "en",
       "country": "ch",
       "source": "adzuna",
-      "sourceId": "5985039098",
-      "query": "service manager",
-      "id": "02ccb369c4ada01c",
+      "sourceId": "5985009626",
+      "query": "incident manager",
+      "id": "b75b210d5b3dab66",
       "sources": [
         "adzuna"
       ],
@@ -421,6 +452,37 @@
       "keywordScore": 60
     },
     {
+      "title": "Technical Service Manager / Objektmanager (m/w/d)",
+      "company": "Job-Room",
+      "location": "Zürich",
+      "remote": false,
+      "description": "Critères de l'offre * Métiers : * Technischer Gebäudemanager * Expérience min : * 1 à 2 ans * Diplômes : * Kein diplom * Compétences : * deutsch * englisch * französisch * Lieux : * Zürich * Conditions : * Unbefristeter Arbeitsvertrag * Gehalt nicht angegeben * Vollzeit Critères de l'offre * Métiers : * Technischer Gebäudemanager * Expérience min : * 1 à 2 ans * Diplômes : * Kein diplom * Compétences : * deutsch * englisch * französisch * Lieux : * Zürich * Conditions : * Unbefristeter Arbeitsv…",
+      "url": "https://www.adzuna.ch/details/5985039098?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-01T19:05:26.000Z",
+      "language": "unknown",
+      "country": "ch",
+      "source": "adzuna",
+      "sourceId": "5985039098",
+      "query": "service manager",
+      "id": "02ccb369c4ada01c",
+      "sources": [
+        "adzuna"
+      ],
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-12-01T23:55:28.415Z",
+      "isNew": false,
+      "keywordScore": 55
+    },
+    {
       "title": "F&B Service Manager (m/f/d)",
       "company": "Marriott Hotels Resorts",
       "location": "Schwabing-Freimann, München",
@@ -574,37 +636,6 @@
       "firstSeen": "2026-11-04T13:01:50.050Z",
       "isNew": false,
       "keywordScore": 50
-    },
-    {
-      "title": "IT Service Lead Backup Management On-Prem & Cloud (f/m/d)",
-      "company": "Klüber Lubrication München GmbH & Co. KG",
-      "location": "München, München (Kreis)",
-      "remote": false,
-      "description": "Working at Freudenberg: \"We will wow your world!\" This is our promise. As a global technology group, we not only make the world cleaner, healthier and more comfortable, but also offer our 52,000 employees a networked and diverse environment where everyone can thrive individually. Be surprised and experience your own wow moments. Klüber Lubrication is a global leader in specialty lubrication and part of the Freudenberg Group. With subsidiaries in 30 countries and partners worldwide, our custom s…",
-      "url": "https://www.adzuna.de/land/ad/5950864202?se=QMa0lOLt8RG94orR0PdakQ&utm_medium=api&utm_source=8209e0ff&v=1CEEEF9E5EDFB23DC1ABAA5C6C0C46044E72D3C2",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-02T19:37:39.000Z",
-      "language": "en",
-      "country": "de",
-      "source": "adzuna",
-      "sourceId": "5950864202",
-      "query": "it service management",
-      "id": "d7aabf68fdeaaaef",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 40,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-11-03T12:49:59.039Z",
-      "isNew": false,
-      "keywordScore": 40
     },
     {
       "title": "Customer Service / Account Manager",
