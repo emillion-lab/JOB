@@ -21405,5 +21405,158 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "f93949c685783778": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Project Manager / Product Owner - Data & Manufacturing",
+    "company": "Joyful Craftsmen AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a60cc1044f79d619": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Staff Product Engineer (Connect)",
+    "company": "Gigs",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9d458adee634fc2c": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Business Analyst",
+    "company": "Ideasoft",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ea1dd666726926d6": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Account Manager (f/m/d)",
+    "company": "Alpas",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c806bde82ddbe34b": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Senior Product Manager (f/m/d)",
+    "company": "Alpas",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a0fff1899c310f0a": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Enterprise AI & Information Architecture Lead",
+    "company": "Tensordyne",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "dacf1c99b484d73d": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Senior Project Analyst – Business Performance (m/f/d)",
+    "company": "TYTAN Technologies GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4a92785ae39dc2a2": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "Lead AI Transformation (m/f/d) – Berlin | momox SE Careers",
+    "company": "momox",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f520ba5e9eaf291a": {
+    "firstSeen": "2026-12-08T16:46:10.898Z",
+    "lastSeen": "2026-12-08T16:46:10.898Z",
+    "title": "System Engineer",
+    "company": "Comfone AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
