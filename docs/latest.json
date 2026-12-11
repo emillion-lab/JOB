@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:55:29.983Z",
+  "generatedAt": "2026-12-11T22:00:14.831Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 210,
+      "collected": 199,
       "status": "ok"
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "source": "jobtech",
-      "collected": 84,
+      "collected": 85,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 270,
+      "collected": 268,
       "status": "ok"
     },
     {
@@ -127,42 +127,42 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 223,
-  "totalBeforeLanguageFilter": 503,
+  "totalCollected": 214,
+  "totalBeforeLanguageFilter": 497,
   "byLanguage": {
-    "de": 231,
-    "en": 215,
-    "unknown": 8,
+    "de": 234,
+    "en": 207,
+    "unknown": 7,
     "fr": 1,
     "no": 48
   },
-  "totalScored": 16,
+  "totalScored": 11,
   "llmScored": 0,
-  "totalMatched": 27,
-  "totalNew": 1,
+  "totalMatched": 29,
+  "totalNew": 4,
   "jobs": [
     {
-      "title": "Senior ServiceNow Consultant – Security Operations & Vulnerability Response",
-      "company": "Veritaz AB",
-      "location": "Stockholm, Stockholms län",
+      "title": "Business Service Manager Microsoft Dynamics 365 (Customer Service) - all genders (80-100%)",
+      "company": "Cembra Money Bank AG",
+      "location": "Zürich",
       "remote": false,
-      "description": "Assignment Description We are looking for a Senior ServiceNow Consultant to maintain and develop the Security Operations capabilities of a ServiceNow platform at a financial services organisation. The assignment is hybrid and based in Stockholm. You will support several cybersecurity initiatives in parallel, with a focus on Vulnerability Response, platform upgrades, integrations, regression testing and custom application development. You will work with security specialists, platform developers and business stakeholders to keep the ServiceNow environment secure, stable and maintainable. What You Will Work On Maintain and develop ServiceNow Security Operations (SecOps). Configure and improve Vulnerability Response and related security workflows. Carry out platform upgrades for ServiceNow SecOps products. Develop and maintain integrations with Microsoft Defender, Azure and other security platforms. Contribute to the development of custom ServiceNow Scoped Applications. Test platform changes and run regression tests during upgrades. Work with the configuration management database (CMDB) and help implement Common Service Data Model (CSDM) v5. Work with security, IT and business teams to improve security operations processes. Take ownership of activities from analysis through delivery and uphold quality standards within agile development teams. What You Bring Fluent Swedish required. Extensive experience with the ServiceNow platform. Strong hands-on experience with ServiceNow Security Operations (SecOps). Experience with Vulnerability Response or advanced ServiceNow platform expertise. Experience with ServiceNow platform upgrades and regression testing. Experience integrating ServiceNow with external systems. Experience developing and customising ServiceNow solutions. Experience working in agile development teams. Good communication skills in English. Meritorious Experience with Security Incident Response (SIR) or in-depth experience with Vulnerability Response. Experience integrating with Microsoft Defender or Azure, or experience with Microsoft Defender Vulnerability Management (MDVM). Experience developing Scoped Applications in ServiceNow. Experience with CMDB and CSDM v5. Experience with ServiceNow IT Service Management (ITSM) or Automated Test Framework (ATF). Experience in large organisations with complex security and IT environments, or experience in banking or financial services. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31838557",
+      "description": "What exactly you will do here: Own and continuously improve our Microsoft Dynamics 365 Customer Center platform from a business perspective, focusing on efficiency, automation and customer experience. Configure and enhance platform functionalities to optimize customer interactions across telephony and digital communication channels. Identify and implement opportunities for process improvement, AI and automation to simplify workflows and increase productivity. Challenge existing processes, devel…",
+      "url": "https://www.adzuna.ch/details/5998941115?utm_medium=api&utm_source=8209e0ff",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
-      "posted": "2026-12-10T16:30:17.000Z",
+      "posted": "2026-12-11T05:01:50.000Z",
       "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31838557",
-      "query": "servicenow consultant",
-      "id": "55638eb2438656ea",
+      "country": "ch",
+      "source": "adzuna",
+      "sourceId": "5998941115",
+      "query": "service manager",
+      "id": "d72d44c97d9a4ee9",
       "sources": [
-        "jobtech"
+        "adzuna"
       ],
       "isNew": true,
-      "score": 65,
+      "score": 60,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -170,7 +170,100 @@
       "reason": "",
       "next_action": "",
       "scoredBy": "prefilter",
-      "keywordScore": 65
+      "keywordScore": 60
+    },
+    {
+      "title": "CRM Project Manager Customer Service",
+      "company": "Nordic Investin Group Aktiebolag",
+      "location": "Helsingborg, Skåne län",
+      "remote": false,
+      "description": "On behalf of a partner company, Nordic Investin is opening a search for a CRM Project Manager Customer Service. This search centres on customer service platform change across channels data and operations. The title matters less than the judgement, curiosity and dependable follow-through you bring to the work. The role connects cutover, service transition and vendor governance with the practical demands of risk management and change readiness. You will turn that combination into outcomes colleagues can use, leaders can evaluate and the organisation can sustain. Complex delivery gains momentum when decisions, dependencies and risks are visible early enough for people to act. Structure should support progress, not become an end in itself. How you will work You will coordinate business owners, technology teams, suppliers and operations. The partner expects a delivery rhythm that keeps decisions moving while protecting quality and operational readiness. The position calls for independent judgement and the ability to raise the quality around you. You should be comfortable asking for context, naming uncertainty and making trade-offs explicit. You will have room to challenge assumptions, but you will also be expected to convert discussion into clear next steps. What you will do Shape and deliver the practical approach to customer service platform change across channels data and operations. Turn business goals and operating constraints into decisions involving cutover and service transition. Create useful routines, standards or working artefacts for vendor governance. Coordinate the people, dependencies and risks that influence risk management. Use evidence, feedback and meaningful measures to improve change readiness. Build lasting team capability through documentation, knowledge sharing and delivery metrics. What you will bring Experience or strong transferable foundations relevant to customer service platform change across channels data and operations. Working knowledge of cutover and service transition appropriate to a senior role. Practical exposure to vendor governance and risk management in real delivery situations. The ability to evaluate priorities, risks and consequences connected to change readiness. Clear communication with both specialist and non-specialist stakeholders. A reliable way of organising your work, documenting decisions and following commitments through. Experience that would add value Experience from enterprise technology programmes and regulated digital services. Evidence that you have used delivery metrics to improve how a team works. Swedish skills or experience collaborating across Nordic organisations. A background that can succeed here You may come from programme delivery, transformation, consulting or operational change. Show how you handled uncertainty, created accountability and guided stakeholders through difficult trade-offs. Direct experience of customer service platform change across channels data and operations is useful, but adjacent experience is welcome when you can explain what transfers and where you would need support. What makes the opportunity interesting The role gives you real ownership of customer service platform change across channels data and operations, with access to the stakeholders and information needed to influence the result. The mandate is designed for someone who wants substance, visible responsibility and a chance to improve how decisions are made. Partner identity, employment or assignment model, compensation, benefits, start date and working arrangement will be discussed transparently during the process. Nordic Investin will give you enough context to decide whether the opportunity is right for you. The recruitment conversation Expect a practical conversation about a programme decision, delivery recovery or transformation milestone you handled. Nordic Investin will ask about the context, alternatives, decision, result and what you would change today. You will also have s",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31844065",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-11T16:02:03.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31844065",
+      "query": "service manager",
+      "id": "ab97a4db2687eb19",
+      "sources": [
+        "jobtech"
+      ],
+      "isNew": true,
+      "score": 40,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 40
+    },
+    {
+      "title": "IT Service Transition Manager Managed Services",
+      "company": "Nordic Investin Group Aktiebolag",
+      "location": "Vasteras, Västmanlands län",
+      "remote": false,
+      "description": "A partner company has asked Nordic Investin to recruit an IT Service Transition Manager Managed Services. This search centres on transition from project delivery into stable managed operations. The title matters less than the judgement, curiosity and dependable follow-through you bring to the work. The role connects change readiness, delivery metrics and technical delivery with the practical demands of architecture alignment and migration planning. You will turn that combination into outcomes colleagues can use, leaders can evaluate and the organisation can sustain. Complex delivery gains momentum when decisions, dependencies and risks are visible early enough for people to act. Structure should support progress, not become an end in itself. How you will work You will coordinate business owners, technology teams, suppliers and operations. The partner expects a delivery rhythm that keeps decisions moving while protecting quality and operational readiness. The position calls for independent judgement and the ability to raise the quality around you. You should be comfortable asking for context, naming uncertainty and making trade-offs explicit. You will have room to challenge assumptions, but you will also be expected to convert discussion into clear next steps. What you will do Shape and deliver the practical approach to transition from project delivery into stable managed operations. Turn business goals and operating constraints into decisions involving change readiness and delivery metrics. Create useful routines, standards or working artefacts for technical delivery. Coordinate the people, dependencies and risks that influence architecture alignment. Use evidence, feedback and meaningful measures to improve migration planning. Build lasting team capability through documentation, knowledge sharing and testing. What you will bring Experience or strong transferable foundations relevant to transition from project delivery into stable managed operations. Working knowledge of change readiness and delivery metrics appropriate to a senior role. Practical exposure to technical delivery and architecture alignment in real delivery situations. The ability to evaluate priorities, risks and consequences connected to migration planning. Clear communication with both specialist and non-specialist stakeholders. A reliable way of organising your work, documenting decisions and following commitments through. Experience that would add value Experience from enterprise technology programmes and regulated digital services. Evidence that you have used testing to improve how a team works. Swedish skills or experience collaborating across Nordic organisations. A background that can succeed here You may come from programme delivery, transformation, consulting or operational change. Show how you handled uncertainty, created accountability and guided stakeholders through difficult trade-offs. Direct experience of transition from project delivery into stable managed operations is useful, but adjacent experience is welcome when you can explain what transfers and where you would need support. What makes the opportunity interesting The role gives you real ownership of transition from project delivery into stable managed operations, with access to the stakeholders and information needed to influence the result. The mandate is designed for someone who wants substance, visible responsibility and a chance to improve how decisions are made. Partner identity, employment or assignment model, compensation, benefits, start date and working arrangement will be discussed transparently during the process. Nordic Investin will give you enough context to decide whether the opportunity is right for you. The recruitment conversation Expect a practical conversation about a programme decision, delivery recovery or transformation milestone you handled. Nordic Investin will ask about the context, alternatives, decision, result and what you would change today. You will also have",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31844141",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-11T16:08:27.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31844141",
+      "query": "it service manager",
+      "id": "5f554ea102d045a4",
+      "sources": [
+        "jobtech"
+      ],
+      "isNew": true,
+      "score": 40,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 40
+    },
+    {
+      "title": "Customer Incident Response Manager",
+      "company": "ElevenLabs",
+      "location": "Remote",
+      "remote": true,
+      "description": "About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the first human-like AI voice model. Today, we serve millions of users and thousands of businesses - from fast-growing startups to large enterprises like Deutsche Telekom and Meta. Our investors are some of the world's most prominent, including Andreessen Horowitz, ICONIQ Growth and Sequoia. We've raised $781M in funding and our last valuation was $22B - multiples of 11, always. We have expanded from voice into three main platforms: ElevenAgents enables businesses to deliver seamless and intelligent customer experiences, with the integrations, testing, monitoring, and reliability necessary to deploy voice and chat agents at scale. ElevenCreative empowers creators and marketers to generate and edit speech, music, image, and video across 70+ languages. ElevenAPI gives developers access to our leading AI audio foundational models. Everything we do is the result of the creativity and commitment of our team - builders doing the best work of their lives. We are researchers, engineers, and operators. IOI medalists and ex-founders. If you want to work hard and create lasting positive impact, we want to hear from you. How we work High-velocity: Rapid experimentation, lean autonomous teams, and minimal bureaucracy. Impact not job titles: We don’t have job titles. Instead, it’s about the impact you have. No task is above or beneath you. AI first: We use AI to move faster with higher-quality results. We do this across the whole company—from engineering to growth to operations. Excellence everywhere: Everything we do should match the quality of our AI models. Global team: We prioritize your talent, not your location. What we offer Innovative culture: You’ll be part of a generational opportunity to define the trajectory of AI, surrounded by a team pushing the boundaries of what’s possible. Growth paths: Joining ElevenLabs means joining a dynamic team with countless opportunities to drive impact - beyond your immediate role and responsibilities. Learning & development : ElevenLabs proactively supports professional development through an annual discretionary stipend. Social travel : We also provide an annual discretionary stipend to meet up with colleagues each year, however you choose. Annual team offsite: Each year, we bring your entire team together in a new location - past offsites have included Croatia, Italy and Cancún Co-working : If you’re not located near one of our main hubs, we offer a monthly co-working stipend. About the role As ElevenLabs grows into more enterprise customers running voice agents and production audio workloads, we want a single owner of the experience they get if something goes wrong. In this role, you will own that experience end to end. You will join the response as soon as an incident is declared, run customer communications while it is live, see every follow-up through after it is resolved, and improve the process based on what each incident teaches us. This is a deeply cross-functional role. You will work most closely with our Engineering and Reliability teams, who own the technical response and root cause, and partner with Support, Legal, Comms and account teams to get customers the answers they need. You will translate technical root causes into clear customer-facing deliverables, including status page updates, customer notices, follow-up briefings, and RCAs, and prepare account teams and executives before they speak with customers. You will also make each incident go better than the last by owning and improving our incident communications process, templates, tooling and training. Between incidents, you may also support escalations on our largest enterprise accounts and help customers prepare for incidents, for example with fallback options and alerting. In this role you will Run customer communications during every incident. Join high priority incidents at declar",
+      "url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-customer-incident-response-manager-313067",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-11T03:40:18.000Z",
+      "language": "en",
+      "country": null,
+      "source": "arbeitnow",
+      "sourceId": "remote-customer-incident-response-manager-313067",
+      "query": null,
+      "id": "f85c31a351ccabdb",
+      "sources": [
+        "arbeitnow"
+      ],
+      "isNew": true,
+      "score": 40,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 40
     },
     {
       "title": "Digital Workplace Service Manager",
@@ -262,6 +355,37 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-12-09T18:59:50.601Z",
+      "isNew": false,
+      "keywordScore": 65
+    },
+    {
+      "title": "Senior ServiceNow Consultant – Security Operations & Vulnerability Response",
+      "company": "Veritaz AB",
+      "location": "Stockholm, Stockholms län",
+      "remote": false,
+      "description": "Assignment Description We are looking for a Senior ServiceNow Consultant to maintain and develop the Security Operations capabilities of a ServiceNow platform at a financial services organisation. The assignment is hybrid and based in Stockholm. You will support several cybersecurity initiatives in parallel, with a focus on Vulnerability Response, platform upgrades, integrations, regression testing and custom application development. You will work with security specialists, platform developers and business stakeholders to keep the ServiceNow environment secure, stable and maintainable. What You Will Work On Maintain and develop ServiceNow Security Operations (SecOps). Configure and improve Vulnerability Response and related security workflows. Carry out platform upgrades for ServiceNow SecOps products. Develop and maintain integrations with Microsoft Defender, Azure and other security platforms. Contribute to the development of custom ServiceNow Scoped Applications. Test platform changes and run regression tests during upgrades. Work with the configuration management database (CMDB) and help implement Common Service Data Model (CSDM) v5. Work with security, IT and business teams to improve security operations processes. Take ownership of activities from analysis through delivery and uphold quality standards within agile development teams. What You Bring Fluent Swedish required. Extensive experience with the ServiceNow platform. Strong hands-on experience with ServiceNow Security Operations (SecOps). Experience with Vulnerability Response or advanced ServiceNow platform expertise. Experience with ServiceNow platform upgrades and regression testing. Experience integrating ServiceNow with external systems. Experience developing and customising ServiceNow solutions. Experience working in agile development teams. Good communication skills in English. Meritorious Experience with Security Incident Response (SIR) or in-depth experience with Vulnerability Response. Experience integrating with Microsoft Defender or Azure, or experience with Microsoft Defender Vulnerability Management (MDVM). Experience developing Scoped Applications in ServiceNow. Experience with CMDB and CSDM v5. Experience with ServiceNow IT Service Management (ITSM) or Automated Test Framework (ATF). Experience in large organisations with complex security and IT environments, or experience in banking or financial services. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31838557",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-10T16:30:17.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31838557",
+      "query": "servicenow consultant",
+      "id": "55638eb2438656ea",
+      "sources": [
+        "jobtech"
+      ],
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-12-10T20:55:29.978Z",
       "isNew": false,
       "keywordScore": 65
     },
@@ -886,37 +1010,6 @@
       "keywordScore": 45
     },
     {
-      "title": "Senior Customer Service Operations & Enablement Manager (m/f/d)",
-      "company": "Hilobyaktiia",
-      "location": "France",
-      "remote": true,
-      "description": "About Hilo by Aktiia High blood pressure is the world's most common disease, causing 18 million deaths each year. At Hilo by Aktiia, our vision is a world where no lives are lost or damaged from the effects of high blood pressure. Our mission is to make this a reality by developing technology that helps people understand and control their blood pressure. We are a venture-backed med-tech scale-up headquartered in Switzerland, combining innovative technology, extensive clinical research and a passion for making a meaningful difference in people's lives. Role Overview We're looking for a hands-on, tech-savvy and proactive Senior Customer Service Operations & Enablement Manager to help us continuously improve how our global customer service organization operates. You'll own AI and automation in customer support, reduce avoidable customer contacts and strengthen the knowledge, quality and processes behind our service across our European and US support teams. You'll work in a regulated med-tech environment (medical device), where quality, documentation and compliance matter. This role combines structured thinking, technical curiosity and practical implementation. We're looking for someone who doesn't just identify opportunities for improvement but builds them, measures them and makes them stick. Core Responsibilities Knowledge Management: Own and continuously improve our Help Center, internal knowledge resources, macros, procedures and SOPs. Establish clear standards for content quality, consistency and maintenance. AI & Intercom Optimization: Improve the performance and accuracy of our Intercom Fin AI Agent. Analyze conversations, identify knowledge gaps and optimize AI guidance, procedures, workflows and automations. Quality Assurance: Develop and maintain QA scorecards, evaluation standards and quality review processes. Translate insights into measurable improvements. Training & Enablement: Create structured onboarding resources, process guides, training materials and e-learning content to support employee development and consistent service quality. Process Improvement: Identify inefficiencies, standardize workflows, reduce manual work and drive cross-functional operational improvements from analysis through implementation. Operational Performance: Support workforce management, capacity planning and performance analysis to improve efficiency and scalability. Continuous Innovation: Leverage AI tools such as Claude and Intercom Operator to improve processes, knowledge management and operational productivity. Requirements Background & Experience Several years of relevant experience in Customer Service Operations, Knowledge Management, Quality Assurance, Enablement or Operational Excellence. Strong understanding of customer service processes and experience improving operational workflows. Excellent technical aptitude and experience with customer service platforms such as Intercom, Zendesk or Salesforce. Ability to configure and optimize digital workflows, automations and operational tools. Experience creating structured knowledge resources, procedures, quality frameworks or training content. Strong analytical and problem-solving skills, combined with a hands-on, solution-oriented mindset. Confidence using AI-powered tools and the ability to quickly learn new technologies. High level of ownership, independence and ability to drive cross-functional improvements. Excellent communication skills and fluent English. Nice to Have Hands-on experience with Intercom Fin AI Agent and Intercom automations. Experience using Claude, Intercom Operator or comparable AI solutions. Experience building QA scorecards and e-learning programs. Knowledge of workforce management and capacity planning. Experience working in med-tech, healthcare or another regulated environment. What Success Looks Like Our knowledge resources are accurate, structured and consistently maintained. Fin AI delivers increasingly reliable, high-quality customer support. Quality ass",
-      "url": "https://www.arbeitnow.fr/jobs/companies/hilobyaktiia/remote-senior-customer-service-operations-enablement-manager-france-351848",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-09T08:20:15.000Z",
-      "language": "en",
-      "country": null,
-      "source": "arbeitnow",
-      "sourceId": "remote-senior-customer-service-operations-enablement-manager-france-351848",
-      "query": null,
-      "id": "158603aa7013e53b",
-      "sources": [
-        "arbeitnow"
-      ],
-      "score": 45,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
-      "keywordScore": 45
-    },
-    {
       "title": "HVDC Service Customer Training Manager",
       "company": "Hitachi Energy Sweden AB",
       "location": "Ludvika, Dalarnas län",
@@ -944,37 +1037,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-11-03T12:49:59.039Z",
-      "isNew": false,
-      "keywordScore": 40
-    },
-    {
-      "title": "Manager Breakfast, Minibar and Room Service",
-      "company": "Förvaltningsaktiebolaget Tegelbacken",
-      "location": "Stockholm, Stockholms län",
-      "remote": false,
-      "description": "Step into a role that redefines excellence at the Sheraton Stockholm Hotel, a hallmark of hospitality since 1971 in the heart of Sweden's bustling capital. Aligned with our innovative owners Archer Hotel Management and Marriott International, we merge rich cultural history with modern luxury and a deep dedication to sustainability. We are now looking for a passionate F&B leader to oversee our Breakfast, Room Service, and Minibar operations. This is a fixed-term full-time position covering parental leave, for a minimum duration of 6 months. For this role, we are looking for someone who is responsible, flexible and enjoys problem solving. You are a team player who has a passion for service to exceed our guests' expectations. As Breakfast, Room Service & Minibar Manager, you will run one of the most important parts of the guest experience and you will be the key person in ensuring that we deliver outstanding customer service. The role involves identifying areas for improvement, implementing strategic solutions and collaborating with various departments to ensure guests receive a first-class experience at all times. Main responsibilities: Take a leading role in planning, organizing and managing your operations on a daily basis. Supervise and assist in the service of quality food & beverage products to customers in the breakfast/lunch operation. Ensure that the quality of the breakfast buffet is always kept to the highest standard. Ensure guest requests are fulfilled and problems solved in a timely manner. Ensure that the mini bar operation runs smoothly in terms of visual aspect, refilling and stock control. Ensure all VIP amenities are delivered on time and according to standard. Perform admin duties such as scheduling, ordering and inventory control as requested by senior management. Do employee performances reviews whenever required. Develop a structured training plan for all team members and assure product quality and service standards are being followed at all times. Assist other F&B outlets when required by covering shifts and supporting fellow managers. Optimize profitability and work toward the restaurant´s set financial results by delivering long- and short-term efficiency goals. Lead the team towards the set guest satisfaction goals by coaching, inspiring and motivating the staff toward guest-focused results. Lead the recruitment process of new team members for your department. Qualifications: You have at least 3 years experience working in a similar position at a high-end restaurant and/or hotel where you had responsibility to lead a team. Ambitious and interested in working in a high-pace environment with great standards. Out-going personality who has the ability to communicate with ease and ensure our guests feel welcome. Structure and good organizational skills. Extensive knowledge of food and drinks. Experience with demand-driven scheduling. Knowledge within profitability optimization and cost control. Ability to work independently, pro-actively and with high professional ethics. You are passionate about service as well as have a genuine interest in food and beverage. Able to communicate verbally in Swedish and English, additional languages is a plus. Ability to motivate and inspire teams. Excellent problem-solving skills with a focus on guests' needs and expectations. What We Offer: Chance of being part of one of the biggest renovation and re-positioning projects in Stockholm’s hotel scene. Great opportunities for career growth. A dynamic and inclusive work environment. Employee discounted rates at over 8,000 hotels worldwide. Does this position sound interesting and like a good fit for you? Selection and interviews are conducted on an ongoing basis and the position may be filled before the final application deadline, so please submit your application as soon as possible. Join our team and play a key role in creating memorable experiences for our guests!",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31746677",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-18T11:01:09.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31746677",
-      "query": "service manager",
-      "id": "de9058f8e7cabec1",
-      "sources": [
-        "jobtech"
-      ],
-      "score": 40,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-11-19T14:28:27.506Z",
       "isNew": false,
       "keywordScore": 40
     }
