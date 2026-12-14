@@ -22425,5 +22425,192 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "c673025bdabcdca0": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Central Customer Service Manager",
+    "company": "JobBusters Aktiebolag",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f04b6afa8e581465": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "IT Operations Specialist – ServiceNow, ITSM & Manufacturing Applications",
+    "company": "Veritaz AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c3cf6f2c0428dcd5": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Central Customer Service Manager",
+    "company": "Incluso AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "434cb1daa47380c0": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "ServiceNow Developer – Strategic Portfolio Management",
+    "company": "Veritaz AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "2eebffc6c3ac87a8": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Field Service Manager - Germany (DACH)",
+    "company": "Sungrow - EMEA",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "2838a31ad903faca": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "IT Operations Specialist – Application Support & ITSM",
+    "company": "Veritaz AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b599fa5f9f8ce175": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Senior Data Analyst, Product",
+    "company": "Getyourguide",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "96667a06ffed89fa": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Principal Cinematic Producer - Production",
+    "company": "Firesprite",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "50b4df3ea83d1fd6": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Head of Service and Solution Management",
+    "company": "Telia Sverige AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1de4c4be492b7df6": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Information Security and IT Risk Management Specialist",
+    "company": "Mölnlycke Health Care AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "eed47c9d50b1972f": {
+    "firstSeen": "2026-12-14T22:44:28.314Z",
+    "lastSeen": "2026-12-14T22:44:28.314Z",
+    "title": "Requirements Analyst Agile IT Systems & Requirements Management",
+    "company": "Veritaz AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
