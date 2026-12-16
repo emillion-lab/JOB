@@ -22612,5 +22612,345 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "b133d7e216027dcb": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Solutions Manager EMEA - Lifecycle & Professional Services",
+    "company": "TES AMM Central Europe GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f0248b1296ce4687": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Cyber Security Lead – Vulnerability Management Process",
+    "company": "Veritaz AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "16ceb71f1898ef36": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Senior Technical Success Manager",
+    "company": "Snyk",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7e04c38aa837e420": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Senior Compliance Specialist (Regulatory Compliance)",
+    "company": "Tether Operations Limited",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "bfc3ec8c8194c99b": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Senior Creative Project Manager",
+    "company": "INDG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0d798fde0391ed3b": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Deployment Partner",
+    "company": "Zauber Technology GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0cb6cf178d3baad2": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Deployment Manager",
+    "company": "Zauber Technology GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "dfec052f6b9bf1ad": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Data Science Manager, Activity Ranking",
+    "company": "Getyourguide",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1febe7b88ad807f2": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Senior Account Executive - Airline or Airline Catering (Europe, remote)",
+    "company": "LimeFlight",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ef464db8b848bfeb": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "(Senior) DevOps Engineer (all genders)",
+    "company": "Holidu",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "149eee4e99bf2fb6": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "DevOps Engineer (all genders)",
+    "company": "Holidu",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "dd1e27bed5e5152b": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Senior Project & Process Manager – HR Operations (m/f/d)",
+    "company": "Flix",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "800b6aab00ff0e6a": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "(Senior) Production Engineer – System Integration & Test (m/f/d)",
+    "company": "Qant",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "bb7b72f363119369": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Engineering Manager - Transaction Processing",
+    "company": "Ppro",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "461f5172458421b3": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Engineering Manager - Local Payments",
+    "company": "Ppro",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f52beeae79bcf0c7": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "(Senior) BESS Project Developer",
+    "company": "Return",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6047d4a1a147d19f": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Junior Relationship Manager - South Africa desk",
+    "company": "Swissquote Bank",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c2a5ca21d2fcf6f0": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Relationship Manager - CEE-clients",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "5161a7c8b04637a9": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Global Account Manager, GFS EMEA - Insurance",
+    "company": "AWS EMEA SARL",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "49787c4c055a98f8": {
+    "firstSeen": "2026-12-16T01:14:52.442Z",
+    "lastSeen": "2026-12-16T01:14:52.442Z",
+    "title": "Associate Director / Director, Global Head of Compound Management",
+    "company": "Monte Rosa Therapeutics, Inc",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }
