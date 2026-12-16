@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:14:52.448Z",
+  "generatedAt": "2026-12-16T15:59:59.590Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 186,
+      "collected": 197,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 278,
+      "collected": 273,
       "status": "ok"
     },
     {
@@ -127,20 +127,51 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 232,
-  "totalBeforeLanguageFilter": 502,
+  "totalCollected": 220,
+  "totalBeforeLanguageFilter": 495,
   "byLanguage": {
-    "de": 214,
-    "en": 224,
-    "unknown": 8,
+    "de": 219,
+    "en": 215,
+    "unknown": 5,
     "fr": 3,
     "no": 53
   },
-  "totalScored": 20,
+  "totalScored": 4,
   "llmScored": 0,
-  "totalMatched": 29,
-  "totalNew": 0,
+  "totalMatched": 27,
+  "totalNew": 1,
   "jobs": [
+    {
+      "title": "Service Delivery Manager",
+      "company": "Orange Cyberdefense",
+      "location": "Aubing-Lochhausen-Langwied, München",
+      "remote": false,
+      "description": "As our business in Germany expands at a fast pace we are looking to strengthen our team with a driven, adaptable and resilient Service Delivery Manager. Join an established team of experienced specialists that together manage over 160 security services for a varied portfolio of customers. You will own your accounts and build long-term relationships with the clients, acting as the main point of contact while being supported by technical experts when required. While we value your previous experie…",
+      "url": "https://www.adzuna.de/details/6005649641?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-16T02:29:23.000Z",
+      "language": "en",
+      "country": "de",
+      "source": "adzuna",
+      "sourceId": "6005649641",
+      "query": "service delivery manager",
+      "id": "9615968b807c7ced",
+      "sources": [
+        "adzuna"
+      ],
+      "isNew": true,
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 60
+    },
     {
       "title": "Digital Workplace Service Manager",
       "company": "Telenor Sverige Aktiebolag",
@@ -200,37 +231,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-11-26T15:20:10.511Z",
-      "isNew": false,
-      "keywordScore": 65
-    },
-    {
-      "title": "Central Customer Service Manager",
-      "company": "JobBusters Aktiebolag",
-      "location": "Gothenburg, Västra Götalands län",
-      "remote": false,
-      "description": "Your New Role We are looking for a Central Customer Service Manager to join our client in Jonsered. This is an exciting opportunity for an experienced leader who thrives in a role combining people management, operational excellence and strategic development. In this role, you will lead and develop the Customer Service team, ensuring a seamless end-to-end customer experience for sales companies and distributors. You will be responsible for driving operational efficiency, improving service delivery and ensuring that customer service activities are aligned with overall business objectives. Working closely with colleagues across multiple business functions, you will have the opportunity to influence processes, drive continuous improvement and make a tangible impact on both customer satisfaction and business performance. Your key responsibilities Lead, coach and develop the Customer Service team to achieve performance targets and deliver exceptional service. Oversee daily operations, including order processing, shipping coordination, returns and customer escalations. Develop and implement standardized processes and procedures to improve efficiency, accuracy and compliance. Collaborate with logistics and warehouse teams to ensure timely deliveries and resolve supply chain bottlenecks. Analyze performance data to identify improvement opportunities and drive measurable results. Act as a key link between Customer Care, Sales, Operations, Finance and Product teams. Contribute to strategic planning and drive initiatives that enhance the overall customer experience. Company Presentation Our client is a Swedish multinational company producing high-quality machine-driven outdoor products, with a strong focus on innovation and sustainability. Driven by a passion for environmental care and technological development, they offer a workplace where creativity, responsibility, and collaboration are valued. Here, you have the opportunity to contribute to products that make everyday life easier while making a positive impact on the planet. Good to Know Scope of employment: Full-time, 100% Type of contract: Fixed-term employment as a consultant via JobBusters. Start date: January 2027 End date: 2028-01-13, with the possibility of extension In your application: Please ensure that your CV clearly demonstrates how you meet the qualifications required by the client. To succeed in this role, you will need: Extensive experience in service delivery, supply planning or customer support operations. Strong leadership skills with the ability to coach, motivate and develop a team. In-depth knowledge of customer service KPIs, workforce planning and escalation management. Experience in project leadership, process optimization and continuous improvement. Strong stakeholder management skills and the ability to drive alignment across different business functions. Excellent communication, negotiation and analytical skills. Experience working with PRMS, Logility, Rex, Rexport, TLS and/or Microsoft Dynamics CRM. Fluency in English, both written and spoken. What we Offer Secure employment with a collective bargaining agreement, insurance coverage and occupational pension Wellness allowance and employee discounts and offers via Benifex (e.g., health, leisure, transport and healthcare) Flex pension and access to the Lifeplan pension advisory service Additional compensation during parental leave Occupational health services Long-term assignments and a dedicated Consultant Manager for personal support Opportunities to build valuable experience, expand your network and grow your future career We look forward to receiving your application We review applications on an ongoing basis. As recruitment processes in the consulting industry can move quickly, the position may be filled before the advertised deadline — so we encourage you to apply as soon as possible. You do not need to submit a cover letter. Instead, please respond to the screening questions included in the application",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31848090",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-14T11:11:47.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31848090",
-      "query": "service manager",
-      "id": "c673025bdabcdca0",
-      "sources": [
-        "jobtech"
-      ],
-      "score": 65,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-12-14T22:44:28.314Z",
       "isNew": false,
       "keywordScore": 65
     },
@@ -421,37 +421,6 @@
       "keywordScore": 60
     },
     {
-      "title": "ServiceNow Programme Manager",
-      "company": "Experis Switzerland",
-      "location": "Zürich",
-      "remote": false,
-      "description": "Experis® is a global leader in IT professional resourcing, permanent recruitment, project solutions, and managed services. With over 25 years of experience in Switzerland and offices in Zürich, Basel, and Geneva, we connect top IT talent with leading companies. Our mission is to help professionals unlock their potential and thrive in dynamic, future-ready careers. Location: Zurich Start date : ASAP Duration: 12 months - with possibility of extension Responsibilities Manage the ServiceNow Progra…",
-      "url": "https://www.adzuna.ch/details/5968964233?utm_medium=api&utm_source=8209e0ff",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-17T12:51:17.000Z",
-      "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "5968964233",
-      "query": "it service management",
-      "id": "3b42cf23c74d2fec",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 60,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-11-17T14:27:59.782Z",
-      "isNew": false,
-      "keywordScore": 60
-    },
-    {
       "title": "Service Delivery Manager (m/w/d)",
       "company": "NTT America, Inc.",
       "location": "München, München (Kreis)",
@@ -541,37 +510,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
-      "keywordScore": 60
-    },
-    {
-      "title": "Central Customer Service Manager",
-      "company": "Incluso AB",
-      "location": "Göteborg, Västra Götalands län",
-      "remote": false,
-      "description": "We are looking for a Central Customer Service Manager for a global company in Jonsered outside Gothenburg. Start is ASAP, 1 year limited contract to begin with. This role is 100% onsite in Jonsered. Assignment description As the Central Customer Service Manager, you will play a pivotal role in ensuring a seamless end-to-end customer experience by leading the Customer Service team, optimizing operational processes, and aligning service delivery with business objectives. You will be responsible for driving the success of customer service and support for our Sales Companies and Distributors, ensuring that the direction of the team aligns with the overall strategy. You improve efficiency, accuracy, and compliance through consistent processes and by developing, aligning and maintaining standardized operating procedures. In this role you will both prioritize enhancements in line with overall strategic goals and be the primary point of contact in managing day-to-day operational business and other aspects of service delivery. Key Responsibilities: Lead, mentor, and develop the customer service team to achieve performance targets and deliver exceptional service. Ensure timely and effective resolution of customer inquiries, complaints, and escalations. Develop and maintain customer service policies and procedures to ensure consistency. Oversee order processing, shipping coordination, and returns management. Collaborate with logistics and warehouse teams to ensure timely deliveries. Identify and resolve bottlenecks in the supply chain to maintain service efficiency. Use data analytics to identify inefficiencies and implement process improvements. Act as a liaison between Customer Care, Sales, Operations, Finance, and Product teams. Participate in strategic planning meetings to align service objectives with business goals. Support service initiatives by coordinating resources and communication. Required skills Who You Are: This role requires a versatile person capable of seamlessly transitioning from operational tasks to strategic planning, with a comprehensive understanding of both customer needs and business objectives. You must exhibit a results-oriented approach, focusing on achieving measurable outcomes and delivering value to both the business and its customers. You have extensive experience in service delivery, supply planning or customer support operations. You possess a strong passion for enhancing customer experience and satisfaction, as well as deep knowledge of customer service metrics, workforce planning, and escalation management. Additionally, you demonstrate: Project leadership skills, enabling effective coordination and prioritization of tasks. The ability to facilitate productive discussions and achieve consensus among diverse stakeholders. Collaboration skills for efficient teamwork across functional areas. Excellent communication, negotiation, and analytical abilities. Experience in PRMS, Logility, Rex, Rexport, TLS and CRM Dynamics This role requires fluency in English. This is a full-time consultant position in Jonsered outside Gothenburg through Incluso. Start is ASAP, 1 year limited contract to begin with. This role is 100% onsite in Jonsered. Please submit your CV as soon as possible since we will review the applications on an on-going basis. For more information about this role, please contact Marianne Nilsson recruiter at Incluso.",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31848677",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-14T12:40:04.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31848677",
-      "query": "service manager",
-      "id": "c3cf6f2c0428dcd5",
-      "sources": [
-        "jobtech"
-      ],
-      "score": 60,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-12-14T22:44:28.314Z",
       "isNew": false,
       "keywordScore": 60
     },
