@@ -52,8 +52,9 @@ log(`Pre-filter kept ${kept.length} (dropped ${dropped}, ${excluded} on excluded
 
 const state = await loadState();
 const { fresh, known } = splitSeen(kept, state);
-const reused = known.map(j => rehydrate(j, state)).filter(Boolean);
-const rescore = known.filter(j => !rehydrate(j, state));
+const wantLlm = settings.useLlm !== false;
+const reused = known.map(j => rehydrate(j, state, { wantLlm })).filter(Boolean);
+const rescore = known.filter(j => !rehydrate(j, state, { wantLlm }));
 log(`${fresh.length} new to score, ${reused.length} reused from previous runs`);
 
 // Hybrid: the keyword score decides who is worth paying the model for.
