@@ -22,7 +22,8 @@ const TRIM = 1800;
 export async function matchJobs(jobs, profile, { maxJobs = 60 } = {}) {
   const subject = jobs.slice(0, maxJobs);
   matchStats.provider = providerName();
-  const BATCH = matchStats.provider === 'workers' ? BATCH_FREE : BATCH_PAID;
+  // smaller batches also protect the fallback to the free model, which is slower
+  const BATCH = BATCH_FREE;
   const brief = {
     headline: profile.headline,
     seniority: profile.seniority,
