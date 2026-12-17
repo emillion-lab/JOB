@@ -14,9 +14,9 @@
   "prefilterKeep": 80,
   "minimumScore": 40,
 
-  "useLlm": false,
-  "llmMinKeywordScore": 55,
-  "maxLlmJobs": 10,
+  "useLlm": true,
+  "llmMinKeywordScore": 40,
+  "maxLlmJobs": 20,
   "publicReport": true,
 
   "excludedTerms": ["internship", "praktikum", "werkstudent"],
@@ -37,6 +37,9 @@
     "recruitee": { "enabled": true, "boards": [] },
 
     "feeds": { "enabled": false, "urls": [] },
-    "remotive": { "enabled": false }
+    "remotive": { "enabled": true },
+    "jobicy": { "enabled": true, "maxQueries": 5 },
+    "remoteok": { "enabled": true },
+    "himalayas": { "enabled": true }
   }
 }
