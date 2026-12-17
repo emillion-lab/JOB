@@ -4,7 +4,7 @@ import { toJob, dedupe, isFresh } from '../src/normalize.mjs';
 import { prefilter, profileVocabulary } from '../src/prefilter.mjs';
 import { splitSeen, rehydrate } from '../src/state.mjs';
 import { detectLanguage, languageAllowed } from '../src/language.mjs';
-import { clean, fingerprint, profileIsUsable } from '../src/lib.mjs';
+import { clean, fingerprint, profileIsUsable, providerName } from '../src/lib.mjs';
 
 const profile = {
   headline: 'Service delivery manager',
@@ -115,4 +115,13 @@ test('an unrecognised language is kept rather than silently dropped', () => {
   assert.equal(detectLanguage('Service Manager wanted.'), 'unknown');
   assert.equal(languageAllowed({ language: 'unknown' }, ['en']), true);
   assert.equal(languageAllowed({ language: 'de' }, []), true);
+});
+
+test('without an API key the free open model is used; a key keeps the paid provider', () => {
+  const save = { k: process.env.LLM_API_KEY, p: process.env.LLM_PROVIDER, m: process.env.LLM_MODEL };
+  delete process.env.LLM_API_KEY; delete process.env.LLM_PROVIDER; process.env.LLM_MODEL = 'claude-sonnet-4-5';
+  assert.equal(providerName(), 'workers');
+  process.env.LLM_API_KEY = 'x';
+  assert.equal(providerName(), 'anthropic');
+  for (const [k, v] of [['LLM_API_KEY', save.k], ['LLM_PROVIDER', save.p], ['LLM_MODEL', save.m]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
 });
