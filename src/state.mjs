@@ -28,9 +28,11 @@ export function splitSeen(jobs, state) {
  * keyword score from an older formula is not reused: it is cheap to redo, and
  * stale scores would silently outlive any tuning.
  */
-export function rehydrate(job, state) {
+export function rehydrate(job, state, { wantLlm = false } = {}) {
   const prev = state[job.id];
   if (!prev?.match) return null;
+  // With a model available, a keyword-only verdict is not final: send the job back for scoring.
+  if (wantLlm && prev.by !== 'llm') return null;
   if (prev.by !== 'llm' && prev.v !== SCORER_VERSION) return null;
   return { ...job, ...prev.match, firstSeen: prev.firstSeen, isNew: false };
 }
