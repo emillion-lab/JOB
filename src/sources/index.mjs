@@ -2,6 +2,9 @@ import adzuna from './adzuna.mjs';
 import remotive from './remotive.mjs';
 import arbeitnow from './arbeitnow.mjs';
 import feeds from './feeds.mjs';
+import jobicy from './jobicy.mjs';
+import remoteok from './remoteok.mjs';
+import himalayas from './himalayas.mjs';
 import nav from './nav.mjs';
 import jobtech from './jobtech.mjs';
 import arbeitsagentur from './arbeitsagentur.mjs';
@@ -10,7 +13,7 @@ import { atsSource, vendors } from './ats.mjs';
 import { warn, log } from '../lib.mjs';
 
 const REGISTRY = Object.fromEntries(
-  [adzuna, remotive, arbeitnow, nav, jobtech, arbeitsagentur, francetravail, feeds, ...vendors.map(atsSource)]
+  [adzuna, remotive, arbeitnow, nav, jobtech, arbeitsagentur, francetravail, feeds, jobicy, remoteok, himalayas, ...vendors.map(atsSource)]
     .map(s => [s.id, s])
 );
 
