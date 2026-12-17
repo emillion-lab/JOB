@@ -119,19 +119,26 @@ function extractJson(raw) {
   throw new Error(`LLM did not return JSON: ${stripped.slice(0, 300)}`);
 }
 
-export async function llm(messages, { json = true, retries = 3 } = {}) {
+export async function llm(messages, { json = true, retries = 3, provider = '' } = {}) {
   const key = process.env.LLM_API_KEY;
-  const name = providerName();
+  const name = provider || providerName();
   if (!key && name !== 'workers') throw new Error('Missing LLM_API_KEY');
   const p = PROVIDERS[name];
   // LLM_MODEL names a paid model; the free provider uses its own default unless WORKERS_MODEL is set
   const model = name === 'workers' ? (process.env.WORKERS_MODEL || DEFAULT_MODEL.workers) : (process.env.LLM_MODEL || DEFAULT_MODEL[name]);
-  const r = await http(p.url(process.env.LLM_BASE_URL?.replace(/\/$/, '')), {
-    method: 'POST', retries, timeout: 120000, label: `llm:${name}`,
+  const r = await http(p.url(name === 'workers' ? '' : process.env.LLM_BASE_URL?.replace(/\/$/, '')), {
+    method: 'POST', retries: name === 'workers' ? retries : Math.min(retries, 1), timeout: 150000, label: `llm:${name}`,
     headers: p.headers(key),
     body: JSON.stringify(p.body(model, messages, json))
   });
-  if (!r) throw new Error(`LLM request failed (${name}/${model})`);
+  if (!r) {
+    // A paid key that is out of credit or rejected must not silence scoring: fall back to the free open model.
+    if (name !== 'workers') {
+      warn(`LLM ${name}/${model} failed; falling back to the free open model (workers)`);
+      return llm(messages, { json, retries, provider: 'workers' });
+    }
+    throw new Error(`LLM request failed (${name}/${model})`);
+  }
   const text = p.text(await r.json());
   return json ? extractJson(text) : text;
 }
