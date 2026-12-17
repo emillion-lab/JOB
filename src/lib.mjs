@@ -79,6 +79,17 @@ const PROVIDERS = {
     },
     text: d => (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('')
   },
+  // Free open model (GPT-OSS 120B by default) on Cloudflare Workers AI through the AI Workshop
+  // Worker (github.com/emillion-lab/ai-workshop). No key; capped per day on the Worker side.
+  workers: {
+    url: () => `${(process.env.WORKSHOP_URL || 'https://ai-workshop.mihov-emil.workers.dev').replace(/\/$/, '')}/api/complete`,
+    headers: () => ({ 'content-type': 'application/json' }),
+    body: (model, messages, json) => ({
+      model, max_tokens: 4000,
+      messages: json ? [...messages, { role: 'user', content: 'Reply with only the JSON object, no other text.' }] : messages
+    }),
+    text: d => d.text || ''
+  },
   openai: {
     url: base => `${base || 'https://api.openai.com/v1'}/chat/completions`,
     headers: key => ({ 'content-type': 'application/json', authorization: `Bearer ${key}` }),
@@ -87,12 +98,15 @@ const PROVIDERS = {
   }
 };
 
-/** Provider comes from LLM_PROVIDER, or is inferred from the model name. */
+/** Provider comes from LLM_PROVIDER; without an API key it is the free open model; else inferred from the model name. */
 export function providerName() {
   const explicit = (process.env.LLM_PROVIDER || '').toLowerCase();
-  if (PROVIDERS[explicit]) return explicit;
+  // a paid provider without its key falls back to the free one instead of failing the run
+  if (PROVIDERS[explicit] && (explicit === 'workers' || process.env.LLM_API_KEY)) return explicit;
+  if (!process.env.LLM_API_KEY) return 'workers';
   return /^claude/i.test(process.env.LLM_MODEL || '') ? 'anthropic' : 'openai';
 }
+const DEFAULT_MODEL = { anthropic: 'claude-sonnet-4-5', openai: 'gpt-4.1-mini', workers: '@cf/openai/gpt-oss-120b' };
 
 function extractJson(raw) {
   const stripped = raw.replace(/^\s*```(?:json)?\s*/, '').replace(/\s*```\s*$/, '').trim();
@@ -107,10 +121,11 @@ function extractJson(raw) {
 
 export async function llm(messages, { json = true, retries = 3 } = {}) {
   const key = process.env.LLM_API_KEY;
-  if (!key) throw new Error('Missing LLM_API_KEY');
   const name = providerName();
+  if (!key && name !== 'workers') throw new Error('Missing LLM_API_KEY');
   const p = PROVIDERS[name];
-  const model = process.env.LLM_MODEL || (name === 'anthropic' ? 'claude-sonnet-4-5' : 'gpt-4.1-mini');
+  // LLM_MODEL names a paid model; the free provider uses its own default unless WORKERS_MODEL is set
+  const model = name === 'workers' ? (process.env.WORKERS_MODEL || DEFAULT_MODEL.workers) : (process.env.LLM_MODEL || DEFAULT_MODEL[name]);
   const r = await http(p.url(process.env.LLM_BASE_URL?.replace(/\/$/, '')), {
     method: 'POST', retries, timeout: 120000, label: `llm:${name}`,
     headers: p.headers(key),
