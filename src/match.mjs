@@ -1,4 +1,7 @@
-import { llm, warn, log } from './lib.mjs';
+import { llm, warn, log, providerName } from './lib.mjs';
+
+/** Visible in the report, so a silent fallback to keyword scores can be diagnosed without Actions logs. */
+export const matchStats = { provider: '', batches: 0, failed: 0, firstError: '' };
 
 const SYSTEM = `You match one candidate against job advertisements, conservatively.
 Return JSON: {"matches":[{"id","score","fit","matched":[],"gaps":[],"disqualifiers":[],"reason","next_action"}]}
@@ -11,12 +14,15 @@ Rules:
 - Never assess protected traits (age, gender, nationality, health, family status).
 - Return one entry per input job id, and nothing else.`;
 
-const BATCH = 10;
+const BATCH_PAID = 10;
+const BATCH_FREE = 5; // the free model is slower: smaller batches stay inside the request timeout
 const TRIM = 1800;
 
 /** LLM scoring in batches; a failed batch falls back to the deterministic score. */
 export async function matchJobs(jobs, profile, { maxJobs = 60 } = {}) {
   const subject = jobs.slice(0, maxJobs);
+  matchStats.provider = providerName();
+  const BATCH = matchStats.provider === 'workers' ? BATCH_FREE : BATCH_PAID;
   const brief = {
     headline: profile.headline,
     seniority: profile.seniority,
@@ -35,6 +41,7 @@ export async function matchJobs(jobs, profile, { maxJobs = 60 } = {}) {
       id: j.id, title: j.title, company: j.company, location: j.location,
       remote: j.remote, description: j.description.slice(0, TRIM)
     }));
+    matchStats.batches++;
     try {
       const out = await llm([
         { role: 'system', content: SYSTEM },
@@ -43,6 +50,8 @@ export async function matchJobs(jobs, profile, { maxJobs = 60 } = {}) {
       for (const m of out.matches || []) verdicts.set(String(m.id), m);
       log(`  scored ${Math.min(i + BATCH, subject.length)}/${subject.length}`);
     } catch (e) {
+      matchStats.failed++;
+      if (!matchStats.firstError) matchStats.firstError = String(e.message).slice(0, 200);
       warn(`batch ${i / BATCH + 1} failed, keeping keyword score: ${e.message}`);
     }
   }
