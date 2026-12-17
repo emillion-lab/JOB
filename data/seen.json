@@ -23241,5 +23241,464 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "7fada5ffe7324c8a": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Staff Technical Program Manager - Incident Management and Risk",
+    "company": "Lightspeed Commerce",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 50,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0a9db532b7312d2d": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Project Manager",
+    "company": "van den Boom &#038; Associates",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "405bc6e271e71336": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Operations Manager",
+    "company": "Getyourguide",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "db705e65960b0cda": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Large Enterprise Account Executive",
+    "company": "Staffbase",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "aad74bfec11a6317": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Senior Technical Account Manager",
+    "company": "Paxos",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9fd051b4cd7763c8": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Project Manager, Commercialization",
+    "company": "Lyra Health",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "16878cf581d9172b": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Senior Field Support Manager - (m/f/d)",
+    "company": "TYTAN Technologies GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "61dd01c38c1534e7": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Partner Growth Manager - DACH + CEE",
+    "company": "Monday.com",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4ab67ab51136da48": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Lead/Staff Product Designer",
+    "company": "Mimica",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e41dab30e506a82e": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Technical Project Manager",
+    "company": "Newsweek",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0d146d2a2f8b7185": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "R&D Global Director",
+    "company": "FreeBalance",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "41c4d95402774f10": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Senior Product Manager, Field Systems (Salesforce)",
+    "company": "Smartsheet",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "29b8bafddb862b20": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Contract Technical Recruiter",
+    "company": "Invisible Technologies",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "62c85265cb5fa872": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Director, Servicing AI & Strategic Projects",
+    "company": "Goodleap",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e5671ce11dd11f04": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Senior Product Manager, Operations & Commercialization",
+    "company": "Serve Robotics",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d27afd631465af9d": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Sr Clinical Operations Lead ( EU)",
+    "company": "Alimentiv",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e6b081b707abaeff": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Interim Director of Financial Operations & Control",
+    "company": "Monzo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "58fd91f60a2c0923": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "QA Engineer",
+    "company": "Newsweek",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ebdd13ba395789d7": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Risk and Operational Controls Lead, 6 Month Fixed Term Contract",
+    "company": "Monzo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "89c1c455cff29ba0": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Lead Sales Operations Specialist",
+    "company": "CDW",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6e982ab00d32364f": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Customer Success Manager (E-Invoicing)",
+    "company": "Thomson Reuters",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9e4948bbbb56434c": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Talent Acquisition Consultant",
+    "company": "BrowserStack",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "bb6a61656bcebe24": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Senior Reliability Engineer, DGX Cloud",
+    "company": "NVIDIA",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9c0091272a8a9084": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "AI Software Engineer",
+    "company": "Ensono",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "046e278a87badd34": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Technical Customer Success Manager - Account Management Services",
+    "company": "dell",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "8e85b947088e7cb1": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Retirement Benefits Specialist / Especialista en Beneficios de Retiro (US and CA",
+    "company": "The Hershey Company",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b7f0f328e3b5e618": {
+    "firstSeen": "2026-12-17T21:02:45.503Z",
+    "lastSeen": "2026-12-17T21:02:45.503Z",
+    "title": "Senior .NET Engineer",
+    "company": "Description Ciklum",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }

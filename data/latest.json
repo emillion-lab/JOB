@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:42:52.116Z",
+  "generatedAt": "2026-12-17T21:02:45.509Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 193,
+      "collected": 188,
       "status": "ok"
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "source": "jobtech",
-      "collected": 89,
+      "collected": 88,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 241,
+      "collected": 239,
       "status": "ok"
     },
     {
@@ -125,75 +125,65 @@
       "source": "recruitee",
       "collected": 0,
       "status": "ok"
-    }
-  ],
-  "totalCollected": 195,
-  "totalBeforeLanguageFilter": 461,
-  "byLanguage": {
-    "de": 209,
-    "en": 189,
-    "unknown": 6,
-    "fr": 5,
-    "no": 52
-  },
-  "totalScored": 13,
-  "llmScored": 0,
-  "totalMatched": 28,
-  "totalNew": 2,
-  "jobs": [
-    {
-      "title": "Service Manager for Business Support Officer",
-      "company": "SAAB Aktiebolag",
-      "location": "Lund, Skåne län",
-      "remote": false,
-      "description": "Want to influence the bigger picture? At Saab, you can realise amazing innovations that keep people and societies safe. Together, we can truly make an impact - and your part matters. Your role We are looking for an experienced and people-oriented Service manager to act as Team Lead for our Business Support Office where you lead our IT support function and ensure the delivery of high-quality service across the organization. In this role, you will combine hands-on technical expertise with strong leadership skills to support, develop, and inspire a team of IT support specialists within both first, second and third line support. The team is located at our offices in Lund, Karlskrona. Linköping and Solna. You can be located at any of these locations. You will be responsible for driving operational excellence, improving support processes, and ensuring a positive end-user experience. You will work closely with stakeholders across the business and colleagues within the IT organization to identify needs, prioritize initiatives, and ensure that IT services effectively support business goals. Key Responsibilities Team lead, coach, and develop the IT Support team together with IT site Managers. Manage daily support operations and ensure service levels are met and documented according to our Business Areas need. Monitor and improve key support metrics such as SLA performance, response times, and customer satisfaction. Act as an escalation point for complex technical issues. Plan and coordinate team workloads, schedules, and resource allocation. Drive continuous improvement of support processes, documentation, and knowledge management Collaborate with infrastructure, security, and application teams to resolve incidents and implement improvements. Location: Lund, Karlskrona, Linköping or Stockholm. Your profile To succeed in this role, we believe you are a people-oriented and solution-driven leader with a genuine passion for IT and service delivery. You enjoy supporting and developing others, thrive in a dynamic environment, and have the ability to balance operational priorities with continuous improvement. You are a strong communicator who builds trust and collaboration across teams and stakeholders. To thrive in this role, we believe you have the following skills and experience: Strong background in IT support, service desk, or technical support roles. Previous experience leading, mentoring, or coordinating a support team. Excellent problem-solving and organizational skills. Strong communication skills and customer-focused mindset. Ability to prioritize effectively in a fast-paced environment. Good understanding of Business applications and integrations as well as technical, infrastructural platforms. Fluent in Swedish and English, both written and spoken. The position may require a security clearance. If so, you must undergo and pass security vetting, including a records check, in accordance with applicable protective security regulations before commencing employment. What you will be part of Explore a wealth of possibilities. Take on challenges, create smart inventions, and grow beyond. This is a place for curious minds, brave pioneers, and everyone in between. Together, we achieve the extraordinary, each bringing our unique perspectives. Your part matters. Saab is a leading defense and security company with an enduring purpose, to help nations keep their people and society safe. Empowered by talented people, Saab constantly pushes the boundaries of technology to create a safer and more sustainable world. Saab designs, manufactures and maintains advanced systems in aeronautics, weapons, command and control, sensors and underwater systems. Saab is headquartered in Sweden. It has major operations all over the world and is part of the domestic defense capability of several nations. Read more about us here. Please note that the selection process will begin after the application deadline",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31864495",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-17T10:48:54.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31864495",
-      "query": "service manager",
-      "id": "22c3bece25a43e40",
-      "sources": [
-        "jobtech"
-      ],
-      "isNew": true,
-      "score": 65,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "scoredBy": "prefilter",
-      "keywordScore": 65
     },
     {
-      "title": "Collections Business Service Manager - all genders",
-      "company": "Cembra Money Bank AG",
-      "location": "Zürich",
-      "remote": false,
-      "description": "Collections Business Service Manager - all genders (80-100%) Collections Business Service Manager - all genders (80-100%) What exactly you will do here: Own the Collections platform’s business configuration and prioritize the improvement backlog Map workflows with frontline teams, from first missed payment through recovery and identify where AI or automation can help Write business requirements for routing and reminders. Define the data needed, business rules and acceptance criteria Make paymen…",
-      "url": "https://www.adzuna.ch/details/6007124062?utm_medium=api&utm_source=8209e0ff",
+      "source": "remotive",
+      "collected": 120,
+      "status": "ok"
+    },
+    {
+      "source": "jobicy",
+      "collected": 150,
+      "status": "ok"
+    },
+    {
+      "source": "remoteok",
+      "collected": 100,
+      "status": "ok"
+    },
+    {
+      "source": "himalayas",
+      "collected": 20,
+      "status": "ok"
+    }
+  ],
+  "totalCollected": 422,
+  "totalBeforeLanguageFilter": 684,
+  "byLanguage": {
+    "de": 202,
+    "en": 416,
+    "unknown": 6,
+    "fr": 6,
+    "no": 53,
+    "it": 1
+  },
+  "totalScored": 27,
+  "llmScored": 0,
+  "totalMatched": 27,
+  "totalNew": 1,
+  "jobs": [
+    {
+      "title": "Staff Technical Program Manager - Incident Management and Risk",
+      "company": "Lightspeed Commerce",
+      "location": "Canada",
+      "remote": true,
+      "description": "Hi there! Thanks for stopping by 👋 Are you actively looking for a new opportunity? Or just checking the market? Well… you might just be in the right place! We're looking for a Staff Technical Program Manager (TPM) - Incident Management and Risk to join our Product & Technology (P&T) Operations team, partnering directly with our Incident & Technology Risk Operations Manager. In this role, you will drive the execution, cross-functional coordination, and delivery of the programs that keep Product & Technology resilient. While the Incident Manager defines the overarching operating mechanisms and risk strategy, you will turn those frameworks into actionable project plans, manage dependencies, track milestones, and help ensure smooth operational adoption across engineering and security verticals. You’ll work as a high-impact individual contributor at the intersection of P&T Operations, Engineering, SRE, and Security. We’re looking for a technically fluent TPM who thrives on bringing order to complex engineering environments and turning operational goals into steady, measurable progress across distributed teams. You will bring structure and tooling alignment to deliver real results without heavy-handed processes. What you’ll be doing: Tooling & Platform Alignment: Partner with SRE and engineering leads to roll out a unified service catalog with clear ownership. Manage the evaluation, dependency mapping, and adoption roadmaps for incident management tooling across engineering verticals. Track rollout blockers and coordinate workflow cleanups to keep response tooling consistent across teams. Incident Management & Follow-Through: Drive the rollout of updated incident management frameworks, including standardized severity scales, escalation paths, and response workflows. Partner with the Incident Manager to build, schedule, and roll out training programs for engineering and incident response teams. Partner with engineering and operations teams to implement workflow improvements that help reduce incident mitigation times. Drive the rollout and tooling setup for a standardized post-incident action item process across engineering teams. Program Governance & Reporting: Partner with tooling and data owners to automate metric collection from source systems, reducing manual reporting work. Maintain program roadmaps, dependency logs, and status reports to track progress across all operational initiatives. Surface program blockers and timeline risks early to keep cross-team deliverables on schedule. What you need to bring: Technical Program Management: Proven track record leading cross-functional technical programs across engineering, SRE, security, or infrastructure teams. Execution & Dependency Management: Ability to turn operational strategies into clear project plans, milestones, and adoption roadmaps across distributed teams. Incident & Service Tooling Fluency: Hands-on familiarity with modern incident management, alerting, and tracking tools (such as PagerDuty, Jira, and service catalogs) and how engineering teams use them day-to-day. Program Reporting & Metrics: Experience defining program metrics, partnering with data or tooling teams to automate reporting, and maintaining clear status updates, dependency logs, and risk registers. Cross-Functional Influence: Ability to keep engineering and security stakeholders aligned on timelines and deliverables through structured follow-through rather than direct authority. Clear, Structured Communication: Concise written and verbal communication skills, with the ability to translate complex technical dependencies into clear updates for peers and leadership. As a global company with employees and clients outside of Quebec, fluency in English as a working language is required for this position. Be a changemaker You’ll enjoy: A flexible work environment that empowers you to do your best work A culture that celebrates performance The chance to make an impact in a team that’s big enough for career growth",
+      "url": "https://jobicy.com/jobs/169533-staff-technical-program-manager-incident-management-and-risk",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
-      "posted": "2026-12-16T20:49:56.000Z",
+      "posted": "2026-12-17T10:15:32.000Z",
       "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "6007124062",
-      "query": "service manager",
-      "id": "073ac782e7a35316",
+      "country": null,
+      "source": "jobicy",
+      "sourceId": "169533",
+      "query": "service delivery manager",
+      "id": "7fada5ffe7324c8a",
       "sources": [
-        "adzuna"
+        "jobicy"
       ],
       "isNew": true,
-      "score": 55,
+      "score": 50,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -201,7 +191,7 @@
       "reason": "",
       "next_action": "",
       "scoredBy": "prefilter",
-      "keywordScore": 55
+      "keywordScore": 50
     },
     {
       "title": "Digital Workplace Service Manager",
@@ -262,6 +252,37 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-11-26T15:20:10.511Z",
+      "isNew": false,
+      "keywordScore": 65
+    },
+    {
+      "title": "Service Manager for Business Support Officer",
+      "company": "SAAB Aktiebolag",
+      "location": "Lund, Skåne län",
+      "remote": false,
+      "description": "Want to influence the bigger picture? At Saab, you can realise amazing innovations that keep people and societies safe. Together, we can truly make an impact - and your part matters. Your role We are looking for an experienced and people-oriented Service manager to act as Team Lead for our Business Support Office where you lead our IT support function and ensure the delivery of high-quality service across the organization. In this role, you will combine hands-on technical expertise with strong leadership skills to support, develop, and inspire a team of IT support specialists within both first, second and third line support. The team is located at our offices in Lund, Karlskrona. Linköping and Solna. You can be located at any of these locations. You will be responsible for driving operational excellence, improving support processes, and ensuring a positive end-user experience. You will work closely with stakeholders across the business and colleagues within the IT organization to identify needs, prioritize initiatives, and ensure that IT services effectively support business goals. Key Responsibilities Team lead, coach, and develop the IT Support team together with IT site Managers. Manage daily support operations and ensure service levels are met and documented according to our Business Areas need. Monitor and improve key support metrics such as SLA performance, response times, and customer satisfaction. Act as an escalation point for complex technical issues. Plan and coordinate team workloads, schedules, and resource allocation. Drive continuous improvement of support processes, documentation, and knowledge management Collaborate with infrastructure, security, and application teams to resolve incidents and implement improvements. Location: Lund, Karlskrona, Linköping or Stockholm. Your profile To succeed in this role, we believe you are a people-oriented and solution-driven leader with a genuine passion for IT and service delivery. You enjoy supporting and developing others, thrive in a dynamic environment, and have the ability to balance operational priorities with continuous improvement. You are a strong communicator who builds trust and collaboration across teams and stakeholders. To thrive in this role, we believe you have the following skills and experience: Strong background in IT support, service desk, or technical support roles. Previous experience leading, mentoring, or coordinating a support team. Excellent problem-solving and organizational skills. Strong communication skills and customer-focused mindset. Ability to prioritize effectively in a fast-paced environment. Good understanding of Business applications and integrations as well as technical, infrastructural platforms. Fluent in Swedish and English, both written and spoken. The position may require a security clearance. If so, you must undergo and pass security vetting, including a records check, in accordance with applicable protective security regulations before commencing employment. What you will be part of Explore a wealth of possibilities. Take on challenges, create smart inventions, and grow beyond. This is a place for curious minds, brave pioneers, and everyone in between. Together, we achieve the extraordinary, each bringing our unique perspectives. Your part matters. Saab is a leading defense and security company with an enduring purpose, to help nations keep their people and society safe. Empowered by talented people, Saab constantly pushes the boundaries of technology to create a safer and more sustainable world. Saab designs, manufactures and maintains advanced systems in aeronautics, weapons, command and control, sensors and underwater systems. Saab is headquartered in Sweden. It has major operations all over the world and is part of the domestic defense capability of several nations. Read more about us here. Please note that the selection process will begin after the application deadline",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31864495",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-17T10:48:54.000Z",
+      "language": "en",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31864495",
+      "query": "service manager",
+      "id": "22c3bece25a43e40",
+      "sources": [
+        "jobtech"
+      ],
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-12-17T11:42:52.106Z",
       "isNew": false,
       "keywordScore": 65
     },
@@ -386,37 +407,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-12-11T22:00:14.826Z",
-      "isNew": false,
-      "keywordScore": 60
-    },
-    {
-      "title": "ServiceNow Programme Manager",
-      "company": "Manpower",
-      "location": "Zürich",
-      "remote": false,
-      "description": "Manpower ​ Experis® is a global leader in IT professional resourcing, permanent recruitment, project solutions, and managed services. With over 25 years of experience in Switzerland and offices in Zürich, Basel, and Geneva, we connect top IT talent with leading companies. Our mission is to help professionals unlock their potential and thrive in dynamic, future-ready careers. ​ Location: Zurich Start date: ASAP Duration: 12 months - with possibility of extension Responsibilities - Manage the Ser…",
-      "url": "https://www.adzuna.ch/details/5969038166?utm_medium=api&utm_source=8209e0ff",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-11-17T14:16:17.000Z",
-      "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "5969038166",
-      "query": "it service management",
-      "id": "cae3273a77c0f49e",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 60,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-11-17T14:27:59.782Z",
       "isNew": false,
       "keywordScore": 60
     },
@@ -576,6 +566,37 @@
       "keywordScore": 60
     },
     {
+      "title": "Collections Business Service Manager - all genders",
+      "company": "Cembra Money Bank AG",
+      "location": "Zürich",
+      "remote": false,
+      "description": "Collections Business Service Manager - all genders (80-100%) Collections Business Service Manager - all genders (80-100%) What exactly you will do here: Own the Collections platform’s business configuration and prioritize the improvement backlog Map workflows with frontline teams, from first missed payment through recovery and identify where AI or automation can help Write business requirements for routing and reminders. Define the data needed, business rules and acceptance criteria Make paymen…",
+      "url": "https://www.adzuna.ch/details/6007124062?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-16T20:49:56.000Z",
+      "language": "en",
+      "country": "ch",
+      "source": "adzuna",
+      "sourceId": "6007124062",
+      "query": "service manager",
+      "id": "073ac782e7a35316",
+      "sources": [
+        "adzuna"
+      ],
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-12-17T11:42:52.106Z",
+      "isNew": false,
+      "keywordScore": 55
+    },
+    {
       "title": "Automotive Technical Service Manager English / German / French",
       "company": "MG Motor Switzerland GmbH",
       "location": "Zürich",
@@ -665,37 +686,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
-      "keywordScore": 55
-    },
-    {
-      "title": "Incident Manager - Detection & Response",
-      "company": "Job-Room",
-      "location": "Zürich",
-      "remote": false,
-      "description": "About AnthropicAnthropic-s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems. About the Role The Detection & Response (D&R) team protects our systems, users, and data from security threats. We-re looking for a Technical Program Manager to o…",
-      "url": "https://www.adzuna.ch/details/5985009626?utm_medium=api&utm_source=8209e0ff",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-01T18:56:26.000Z",
-      "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "5985009626",
-      "query": "incident manager",
-      "id": "b75b210d5b3dab66",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 55,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-12-03T05:05:05.775Z",
       "isNew": false,
       "keywordScore": 55
     },
