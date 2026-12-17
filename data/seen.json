@@ -23020,5 +23020,226 @@
       "reason": "",
       "next_action": ""
     }
+  },
+  "22c3bece25a43e40": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Service Manager for Business Support Officer",
+    "company": "SAAB Aktiebolag",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 65,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "073ac782e7a35316": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Collections Business Service Manager - all genders",
+    "company": "Cembra Money Bank AG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "431ec566f94e1f4d": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Senior IT Service Desk Specialist – Office & Retail Support",
+    "company": "Veritaz AB",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d55d66c819b95262": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Engineering Manager, Infrastructure & Operations (all genders)",
+    "company": "Distribusion Technologies",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 15,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "16c97aeea33e98bd": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Head of Vehicle Engineering & Safety - Europe (m/w/d)",
+    "company": "Navflex",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "5dc2363014ece638": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Founding GTM, DACH",
+    "company": "Gigs",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d1cb9206c5190a4e": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Sales Engineer (DACH Region)",
+    "company": "Fortanix",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "82b60309056058dc": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Project Manager / Solutions Architect (m/w/d)",
+    "company": "A2Mac1",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "2fab4e4d78d37810": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Senior Finance Systems Accountant",
+    "company": "Oviva",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "686ff090d02cac01": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Senior Security Engineer (f/x/d)",
+    "company": "Enpal",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "14c2e0dac9a37360": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Junior Relationship Manager - South Africa desk",
+    "company": "Swissquote",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "efe2118e2ae42785": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Junior Relationship Manager - South Africa desk",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c69527b06ea479cd": {
+    "firstSeen": "2026-12-17T11:42:52.106Z",
+    "lastSeen": "2026-12-17T11:42:52.106Z",
+    "title": "Senior IT System Engineer (Microsoft) & Berufsbildung (a)",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 5,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
   }
 }

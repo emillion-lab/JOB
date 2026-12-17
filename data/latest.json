@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:59:59.590Z",
+  "generatedAt": "2026-12-17T11:42:52.116Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 197,
+      "collected": 193,
       "status": "ok"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 273,
+      "collected": 241,
       "status": "ok"
     },
     {
@@ -127,42 +127,42 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 220,
-  "totalBeforeLanguageFilter": 495,
+  "totalCollected": 195,
+  "totalBeforeLanguageFilter": 461,
   "byLanguage": {
-    "de": 219,
-    "en": 215,
-    "unknown": 5,
-    "fr": 3,
-    "no": 53
+    "de": 209,
+    "en": 189,
+    "unknown": 6,
+    "fr": 5,
+    "no": 52
   },
-  "totalScored": 4,
+  "totalScored": 13,
   "llmScored": 0,
-  "totalMatched": 27,
-  "totalNew": 1,
+  "totalMatched": 28,
+  "totalNew": 2,
   "jobs": [
     {
-      "title": "Service Delivery Manager",
-      "company": "Orange Cyberdefense",
-      "location": "Aubing-Lochhausen-Langwied, München",
+      "title": "Service Manager for Business Support Officer",
+      "company": "SAAB Aktiebolag",
+      "location": "Lund, Skåne län",
       "remote": false,
-      "description": "As our business in Germany expands at a fast pace we are looking to strengthen our team with a driven, adaptable and resilient Service Delivery Manager. Join an established team of experienced specialists that together manage over 160 security services for a varied portfolio of customers. You will own your accounts and build long-term relationships with the clients, acting as the main point of contact while being supported by technical experts when required. While we value your previous experie…",
-      "url": "https://www.adzuna.de/details/6005649641?utm_medium=api&utm_source=8209e0ff",
+      "description": "Want to influence the bigger picture? At Saab, you can realise amazing innovations that keep people and societies safe. Together, we can truly make an impact - and your part matters. Your role We are looking for an experienced and people-oriented Service manager to act as Team Lead for our Business Support Office where you lead our IT support function and ensure the delivery of high-quality service across the organization. In this role, you will combine hands-on technical expertise with strong leadership skills to support, develop, and inspire a team of IT support specialists within both first, second and third line support. The team is located at our offices in Lund, Karlskrona. Linköping and Solna. You can be located at any of these locations. You will be responsible for driving operational excellence, improving support processes, and ensuring a positive end-user experience. You will work closely with stakeholders across the business and colleagues within the IT organization to identify needs, prioritize initiatives, and ensure that IT services effectively support business goals. Key Responsibilities Team lead, coach, and develop the IT Support team together with IT site Managers. Manage daily support operations and ensure service levels are met and documented according to our Business Areas need. Monitor and improve key support metrics such as SLA performance, response times, and customer satisfaction. Act as an escalation point for complex technical issues. Plan and coordinate team workloads, schedules, and resource allocation. Drive continuous improvement of support processes, documentation, and knowledge management Collaborate with infrastructure, security, and application teams to resolve incidents and implement improvements. Location: Lund, Karlskrona, Linköping or Stockholm. Your profile To succeed in this role, we believe you are a people-oriented and solution-driven leader with a genuine passion for IT and service delivery. You enjoy supporting and developing others, thrive in a dynamic environment, and have the ability to balance operational priorities with continuous improvement. You are a strong communicator who builds trust and collaboration across teams and stakeholders. To thrive in this role, we believe you have the following skills and experience: Strong background in IT support, service desk, or technical support roles. Previous experience leading, mentoring, or coordinating a support team. Excellent problem-solving and organizational skills. Strong communication skills and customer-focused mindset. Ability to prioritize effectively in a fast-paced environment. Good understanding of Business applications and integrations as well as technical, infrastructural platforms. Fluent in Swedish and English, both written and spoken. The position may require a security clearance. If so, you must undergo and pass security vetting, including a records check, in accordance with applicable protective security regulations before commencing employment. What you will be part of Explore a wealth of possibilities. Take on challenges, create smart inventions, and grow beyond. This is a place for curious minds, brave pioneers, and everyone in between. Together, we achieve the extraordinary, each bringing our unique perspectives. Your part matters. Saab is a leading defense and security company with an enduring purpose, to help nations keep their people and society safe. Empowered by talented people, Saab constantly pushes the boundaries of technology to create a safer and more sustainable world. Saab designs, manufactures and maintains advanced systems in aeronautics, weapons, command and control, sensors and underwater systems. Saab is headquartered in Sweden. It has major operations all over the world and is part of the domestic defense capability of several nations. Read more about us here. Please note that the selection process will begin after the application deadline",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31864495",
       "salary_min": null,
       "salary_max": null,
       "salary_text": null,
-      "posted": "2026-12-16T02:29:23.000Z",
+      "posted": "2026-12-17T10:48:54.000Z",
       "language": "en",
-      "country": "de",
-      "source": "adzuna",
-      "sourceId": "6005649641",
-      "query": "service delivery manager",
-      "id": "9615968b807c7ced",
+      "country": "se",
+      "source": "jobtech",
+      "sourceId": "31864495",
+      "query": "service manager",
+      "id": "22c3bece25a43e40",
       "sources": [
-        "adzuna"
+        "jobtech"
       ],
       "isNew": true,
-      "score": 60,
+      "score": 65,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -170,7 +170,38 @@
       "reason": "",
       "next_action": "",
       "scoredBy": "prefilter",
-      "keywordScore": 60
+      "keywordScore": 65
+    },
+    {
+      "title": "Collections Business Service Manager - all genders",
+      "company": "Cembra Money Bank AG",
+      "location": "Zürich",
+      "remote": false,
+      "description": "Collections Business Service Manager - all genders (80-100%) Collections Business Service Manager - all genders (80-100%) What exactly you will do here: Own the Collections platform’s business configuration and prioritize the improvement backlog Map workflows with frontline teams, from first missed payment through recovery and identify where AI or automation can help Write business requirements for routing and reminders. Define the data needed, business rules and acceptance criteria Make paymen…",
+      "url": "https://www.adzuna.ch/details/6007124062?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-16T20:49:56.000Z",
+      "language": "en",
+      "country": "ch",
+      "source": "adzuna",
+      "sourceId": "6007124062",
+      "query": "service manager",
+      "id": "073ac782e7a35316",
+      "sources": [
+        "adzuna"
+      ],
+      "isNew": true,
+      "score": 55,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 55
     },
     {
       "title": "Digital Workplace Service Manager",
@@ -270,7 +301,7 @@
       "company": "Veritaz AB",
       "location": "Göteborg, Västra Götalands län",
       "remote": false,
-      "description": "Assignment Description We are looking for an IT Operations Specialist to support the operation and maintenance of applications used in a manufacturing environment. The position is based in Goteborg, with the work arrangement to be agreed. You will be part of the operations team and work alongside Service Managers and technical support functions to keep manufacturing systems well maintained, secure and compliant with internal IT framework and security requirements. You will investigate technical issues, guide local IT teams and implement measures that improve application performance and security. You will manage incoming ServiceNow tickets, assess priorities, route cases to the right teams and make sure they are resolved within agreed service levels. You will also follow up incidents, escalations and root cause investigations with external vendors. Together with project teams, infrastructure teams and vendors, you will assist with application migrations and coordinate system changes, upgrades and deployments. The environment includes ServiceNow, SQL databases, Windows Server and close cooperation with international teams, second-line support and subject matter experts. What You Will Work On Support the operation and maintenance of applications used in a manufacturing environment. Investigate technical issues and implement measures to improve application performance and security. Assist and guide local IT teams with troubleshooting and technical questions. Manage incoming ServiceNow tickets, assess priorities and direct cases to the appropriate teams. Ensure incidents and requests are resolved within agreed service levels. Follow up incidents, escalations, root cause investigations and pending actions with external vendors. Assist with application migrations together with project teams, infrastructure teams and vendors. Review and coordinate system modifications, upgrades and deployments. Contribute to IT auditing, risk management, security compliance and corrective measures. Support processes for data backup, restoration, disaster recovery and system resilience. Participate in the handling of major incidents and technical escalations. Maintain system administration documentation, recovery procedures and knowledge base articles. What You Bring Academic degree in Engineering, Information Technology or Computer Science, or equivalent practical experience. At least three years of experience in IT operations, service management or application support. Experience with ServiceNow or a comparable ITSM solution. Good understanding of ITSM and ITIL practices for service requests, changes, incidents and problems. Good technical understanding of databases and SQL, networking, Windows Server, application interfaces and troubleshooting. Experience with data backup and restoration, disaster recovery and resilience testing, including documentation. Experience coordinating activities involving business stakeholders, external vendors, subject matter experts and support functions. Understanding of IT security, compliance, risk and auditing requirements. Ability to work independently, take ownership of issues and drive actions through to resolution. Fluency in Swedish and English. Meritorious Experience with product traceability (Track & Trace) and serialization. Experience with manufacturing execution systems (MES) or other IT solutions that support manufacturing operations. ITIL certification. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
+      "description": "Job Description We are looking for an IT Operations Specialist to support the operation and maintenance of applications used in a manufacturing environment. The position is based in Goteborg, with the work arrangement to be agreed. You will be part of the operations team and work alongside Service Managers and technical support functions to keep manufacturing systems well maintained, secure and compliant with internal IT framework and security requirements. You will investigate technical issues, guide local IT teams and implement measures that improve application performance and security. You will manage incoming ServiceNow tickets, assess priorities, route cases to the right teams and make sure they are resolved within agreed service levels. You will also follow up incidents, escalations and root cause investigations with external vendors. Together with project teams, infrastructure teams and vendors, you will assist with application migrations and coordinate system changes, upgrades and deployments. The environment includes ServiceNow, SQL databases, Windows Server and close cooperation with international teams, second-line support and subject matter experts. What You Will Work On Support the operation and maintenance of applications used in a manufacturing environment. Investigate technical issues and implement measures to improve application performance and security. Assist and guide local IT teams with troubleshooting and technical questions. Manage incoming ServiceNow tickets, assess priorities and direct cases to the appropriate teams. Ensure incidents and requests are resolved within agreed service levels. Follow up incidents, escalations, root cause investigations and pending actions with external vendors. Assist with application migrations together with project teams, infrastructure teams and vendors. Review and coordinate system modifications, upgrades and deployments. Contribute to IT auditing, risk management, security compliance and corrective measures. Support processes for data backup, restoration, disaster recovery and system resilience. Participate in the handling of major incidents and technical escalations. Maintain system administration documentation, recovery procedures and knowledge base articles. What You Bring Academic degree in Engineering, Information Technology or Computer Science, or equivalent practical experience. At least three years of experience in IT operations, service management or application support. Experience with ServiceNow or a comparable ITSM solution. Good understanding of ITSM and ITIL practices for service requests, changes, incidents and problems. Good technical understanding of databases and SQL, networking, Windows Server, application interfaces and troubleshooting. Experience with data backup and restoration, disaster recovery and resilience testing, including documentation. Experience coordinating activities involving business stakeholders, external vendors, subject matter experts and support functions. Understanding of IT security, compliance, risk and auditing requirements. Ability to work independently, take ownership of issues and drive actions through to resolution. Fluency in Swedish and English. Meritorious Experience with product traceability (Track & Trace) and serialization. Experience with manufacturing execution systems (MES) or other IT solutions that support manufacturing operations. ITIL certification. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
       "url": "https://arbetsformedlingen.se/platsbanken/annonser/31850623",
       "salary_min": null,
       "salary_max": null,
@@ -293,37 +324,6 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-12-14T22:44:28.314Z",
-      "isNew": false,
-      "keywordScore": 65
-    },
-    {
-      "title": "Senior ServiceNow Consultant – Security Operations & Vulnerability Response",
-      "company": "Veritaz AB",
-      "location": "Stockholm, Stockholms län",
-      "remote": false,
-      "description": "Assignment Description We are looking for a Senior ServiceNow Consultant to maintain and develop the Security Operations capabilities of a ServiceNow platform at a financial services organisation. The assignment is hybrid and based in Stockholm. You will support several cybersecurity initiatives in parallel, with a focus on Vulnerability Response, platform upgrades, integrations, regression testing and custom application development. You will work with security specialists, platform developers and business stakeholders to keep the ServiceNow environment secure, stable and maintainable. What You Will Work On Maintain and develop ServiceNow Security Operations (SecOps). Configure and improve Vulnerability Response and related security workflows. Carry out platform upgrades for ServiceNow SecOps products. Develop and maintain integrations with Microsoft Defender, Azure and other security platforms. Contribute to the development of custom ServiceNow Scoped Applications. Test platform changes and run regression tests during upgrades. Work with the configuration management database (CMDB) and help implement Common Service Data Model (CSDM) v5. Work with security, IT and business teams to improve security operations processes. Take ownership of activities from analysis through delivery and uphold quality standards within agile development teams. What You Bring Fluent Swedish required. Extensive experience with the ServiceNow platform. Strong hands-on experience with ServiceNow Security Operations (SecOps). Experience with Vulnerability Response or advanced ServiceNow platform expertise. Experience with ServiceNow platform upgrades and regression testing. Experience integrating ServiceNow with external systems. Experience developing and customising ServiceNow solutions. Experience working in agile development teams. Good communication skills in English. Meritorious Experience with Security Incident Response (SIR) or in-depth experience with Vulnerability Response. Experience integrating with Microsoft Defender or Azure, or experience with Microsoft Defender Vulnerability Management (MDVM). Experience developing Scoped Applications in ServiceNow. Experience with CMDB and CSDM v5. Experience with ServiceNow IT Service Management (ITSM) or Automated Test Framework (ATF). Experience in large organisations with complex security and IT environments, or experience in banking or financial services. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31838557",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-10T16:30:17.000Z",
-      "language": "en",
-      "country": "se",
-      "source": "jobtech",
-      "sourceId": "31838557",
-      "query": "servicenow consultant",
-      "id": "55638eb2438656ea",
-      "sources": [
-        "jobtech"
-      ],
-      "score": 65,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "firstSeen": "2026-12-10T20:55:29.978Z",
       "isNew": false,
       "keywordScore": 65
     },
@@ -417,6 +417,37 @@
       "reason": "",
       "next_action": "",
       "firstSeen": "2026-11-17T14:27:59.782Z",
+      "isNew": false,
+      "keywordScore": 60
+    },
+    {
+      "title": "Service Delivery Manager",
+      "company": "Orange Cyberdefense",
+      "location": "Aubing-Lochhausen-Langwied, München",
+      "remote": false,
+      "description": "As our business in Germany expands at a fast pace we are looking to strengthen our team with a driven, adaptable and resilient Service Delivery Manager. Join an established team of experienced specialists that together manage over 160 security services for a varied portfolio of customers. You will own your accounts and build long-term relationships with the clients, acting as the main point of contact while being supported by technical experts when required. While we value your previous experie…",
+      "url": "https://www.adzuna.de/details/6005649641?utm_medium=api&utm_source=8209e0ff",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-16T02:29:23.000Z",
+      "language": "en",
+      "country": "de",
+      "source": "adzuna",
+      "sourceId": "6005649641",
+      "query": "service delivery manager",
+      "id": "9615968b807c7ced",
+      "sources": [
+        "adzuna"
+      ],
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "firstSeen": "2026-12-16T15:59:59.582Z",
       "isNew": false,
       "keywordScore": 60
     },
@@ -518,7 +549,7 @@
       "company": "Veritaz AB",
       "location": "Stockholm, Stockholms län",
       "remote": false,
-      "description": "Assignment Description We are looking for an experienced ServiceNow Developer to join a newly started agile team within banking and finance in Stockholm. The focus is on maintaining and further developing solutions in Strategic Portfolio Management (SPM). The role covers both new development and continued development, and you will help shape the team's ways of working, solutions and technical direction from the start. You will work closely with product owners, platform owners and different parts of the business. You will design, build and configure solutions on the ServiceNow platform, from identified need to delivery in production. The work is based on the platform's standard functionality, with a focus on technical solutions that remain upgradeable over time. The environment is the ServiceNow platform, with integrations towards other systems and automation of business processes. The assignment is performed on site or hybrid as agreed with the client, and the working language is Swedish and English. What You Will Work On Design, build and configure solutions on the ServiceNow platform. Develop and extend Strategic Portfolio Management (SPM) solutions. Take solutions from identified need through to delivery in production. Develop integrations towards other systems. Automate business processes on the platform. Ensure the quality of data and information flows. Analyse and challenge requirements together with product owners and the business. Help establish routines and technical direction for the new maintenance team. Build on standard platform functionality to keep solutions upgradeable over time. Collaborate closely with product owners, platform owners and business stakeholders. What You Bring Fluent Swedish required. Several years of solid experience in development and configuration in ServiceNow. Experience of integration development and process automation. Experience working as a developer in maintenance or implementation assignments. Deep understanding of the structure and functionality of the ServiceNow platform. Experience of at least one ServiceNow module, for example ITSM, ITOM, CSM, HRSD, GRC or SPM. Very good command of Swedish and English, both spoken and written. A team-player attitude: you take responsibility, share your knowledge and keep up to date with how the platform evolves. Meritorious Experience of Strategic Portfolio Management (SPM) and knowledge of the Common Service Data Model. ServiceNow certifications, for example system administrator, implementation specialist, Data Foundation or other specialist and micro-certifications. Experience of large ServiceNow installations or self-hosted environments. Experience from the banking and finance sector. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
+      "description": "Job Description We are looking for an experienced ServiceNow Developer to join a newly started agile team within banking and finance in Stockholm. The focus is on maintaining and further developing solutions in Strategic Portfolio Management (SPM). The role covers both new development and continued development, and you will help shape the team's ways of working, solutions and technical direction from the start. You will work closely with product owners, platform owners and different parts of the business. You will design, build and configure solutions on the ServiceNow platform, from identified need to delivery in production. The work is based on the platform's standard functionality, with a focus on technical solutions that remain upgradeable over time. The environment is the ServiceNow platform, with integrations towards other systems and automation of business processes. The role is performed on site or hybrid as agreed with the company, and the working language is Swedish and English. What You Will Work On Design, build and configure solutions on the ServiceNow platform. Develop and extend Strategic Portfolio Management (SPM) solutions. Take solutions from identified need through to delivery in production. Develop integrations towards other systems. Automate business processes on the platform. Ensure the quality of data and information flows. Analyse and challenge requirements together with product owners and the business. Help establish routines and technical direction for the new maintenance team. Build on standard platform functionality to keep solutions upgradeable over time. Collaborate closely with product owners, platform owners and business stakeholders. What You Bring Fluent Swedish required. Several years of solid experience in development and configuration in ServiceNow. Experience of integration development and process automation. Experience working as a developer in maintenance or implementation projects. Deep understanding of the structure and functionality of the ServiceNow platform. Experience of at least one ServiceNow module, for example ITSM, ITOM, CSM, HRSD, GRC or SPM. Very good command of Swedish and English, both spoken and written. A team-player attitude: you take responsibility, share your knowledge and keep up to date with how the platform evolves. Meritorious Experience of Strategic Portfolio Management (SPM) and knowledge of the Common Service Data Model. ServiceNow certifications, for example system administrator, implementation specialist, Data Foundation or other specialist and micro-certifications. Experience of large ServiceNow installations or self-hosted environments. Experience from the banking and finance sector. Eligibility: We are currently considering applications from candidates who are eligible to work in Sweden. Thank you for your understanding.",
       "url": "https://arbetsformedlingen.se/platsbanken/annonser/31850644",
       "salary_min": null,
       "salary_max": null,
