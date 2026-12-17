@@ -5,7 +5,7 @@ import { collectAll } from './sources/index.mjs';
 import { dedupe, isFresh } from './normalize.mjs';
 import { languageAllowed } from './language.mjs';
 import { prefilter } from './prefilter.mjs';
-import { matchJobs, keywordVerdict } from './match.mjs';
+import { matchJobs, keywordVerdict, matchStats } from './match.mjs';
 import { loadState, splitSeen, rehydrate, saveState } from './state.mjs';
 import { writeReport, digest } from './report.mjs';
 
@@ -92,6 +92,7 @@ const report = {
   byLanguage,
   totalScored: scored.length,
   llmScored: scored.filter(j => j.scoredBy === 'llm').length,
+  llm: { ...matchStats, sentToModel: toScore.length, floor },
   totalMatched: all.length,
   totalNew: all.filter(j => j.isNew).length,
   jobs: all.map(({ prefilter: pf, ...j }) => redactJob({ ...j, keywordScore: pf?.score ?? null }))
