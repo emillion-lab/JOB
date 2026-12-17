@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:02:45.509Z",
+  "generatedAt": "2026-12-17T21:10:58.511Z",
   "settings": {
     "markets": [
       {
@@ -73,7 +73,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 188,
+      "collected": 191,
       "status": "ok"
     },
     {
@@ -147,52 +147,20 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 422,
-  "totalBeforeLanguageFilter": 684,
+  "totalCollected": 427,
+  "totalBeforeLanguageFilter": 687,
   "byLanguage": {
-    "de": 202,
-    "en": 416,
-    "unknown": 6,
+    "de": 201,
+    "en": 422,
+    "unknown": 5,
     "fr": 6,
-    "no": 53,
-    "it": 1
+    "no": 53
   },
-  "totalScored": 27,
+  "totalScored": 80,
   "llmScored": 0,
   "totalMatched": 27,
-  "totalNew": 1,
+  "totalNew": 0,
   "jobs": [
-    {
-      "title": "Staff Technical Program Manager - Incident Management and Risk",
-      "company": "Lightspeed Commerce",
-      "location": "Canada",
-      "remote": true,
-      "description": "Hi there! Thanks for stopping by 👋 Are you actively looking for a new opportunity? Or just checking the market? Well… you might just be in the right place! We're looking for a Staff Technical Program Manager (TPM) - Incident Management and Risk to join our Product & Technology (P&T) Operations team, partnering directly with our Incident & Technology Risk Operations Manager. In this role, you will drive the execution, cross-functional coordination, and delivery of the programs that keep Product & Technology resilient. While the Incident Manager defines the overarching operating mechanisms and risk strategy, you will turn those frameworks into actionable project plans, manage dependencies, track milestones, and help ensure smooth operational adoption across engineering and security verticals. You’ll work as a high-impact individual contributor at the intersection of P&T Operations, Engineering, SRE, and Security. We’re looking for a technically fluent TPM who thrives on bringing order to complex engineering environments and turning operational goals into steady, measurable progress across distributed teams. You will bring structure and tooling alignment to deliver real results without heavy-handed processes. What you’ll be doing: Tooling & Platform Alignment: Partner with SRE and engineering leads to roll out a unified service catalog with clear ownership. Manage the evaluation, dependency mapping, and adoption roadmaps for incident management tooling across engineering verticals. Track rollout blockers and coordinate workflow cleanups to keep response tooling consistent across teams. Incident Management & Follow-Through: Drive the rollout of updated incident management frameworks, including standardized severity scales, escalation paths, and response workflows. Partner with the Incident Manager to build, schedule, and roll out training programs for engineering and incident response teams. Partner with engineering and operations teams to implement workflow improvements that help reduce incident mitigation times. Drive the rollout and tooling setup for a standardized post-incident action item process across engineering teams. Program Governance & Reporting: Partner with tooling and data owners to automate metric collection from source systems, reducing manual reporting work. Maintain program roadmaps, dependency logs, and status reports to track progress across all operational initiatives. Surface program blockers and timeline risks early to keep cross-team deliverables on schedule. What you need to bring: Technical Program Management: Proven track record leading cross-functional technical programs across engineering, SRE, security, or infrastructure teams. Execution & Dependency Management: Ability to turn operational strategies into clear project plans, milestones, and adoption roadmaps across distributed teams. Incident & Service Tooling Fluency: Hands-on familiarity with modern incident management, alerting, and tracking tools (such as PagerDuty, Jira, and service catalogs) and how engineering teams use them day-to-day. Program Reporting & Metrics: Experience defining program metrics, partnering with data or tooling teams to automate reporting, and maintaining clear status updates, dependency logs, and risk registers. Cross-Functional Influence: Ability to keep engineering and security stakeholders aligned on timelines and deliverables through structured follow-through rather than direct authority. Clear, Structured Communication: Concise written and verbal communication skills, with the ability to translate complex technical dependencies into clear updates for peers and leadership. As a global company with employees and clients outside of Quebec, fluency in English as a working language is required for this position. Be a changemaker You’ll enjoy: A flexible work environment that empowers you to do your best work A culture that celebrates performance The chance to make an impact in a team that’s big enough for career growth",
-      "url": "https://jobicy.com/jobs/169533-staff-technical-program-manager-incident-management-and-risk",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-17T10:15:32.000Z",
-      "language": "en",
-      "country": null,
-      "source": "jobicy",
-      "sourceId": "169533",
-      "query": "service delivery manager",
-      "id": "7fada5ffe7324c8a",
-      "sources": [
-        "jobicy"
-      ],
-      "isNew": true,
-      "score": 50,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "scoredBy": "prefilter",
-      "keywordScore": 50
-    },
     {
       "title": "Digital Workplace Service Manager",
       "company": "Telenor Sverige Aktiebolag",
@@ -213,6 +181,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 75,
       "fit": "unscored",
       "matched": [],
@@ -220,8 +189,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-11-27T15:08:12.029Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 75
     },
     {
@@ -244,6 +212,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 65,
       "fit": "unscored",
       "matched": [],
@@ -251,8 +220,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-11-26T15:20:10.511Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 65
     },
     {
@@ -275,6 +243,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 65,
       "fit": "unscored",
       "matched": [],
@@ -282,8 +251,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-17T11:42:52.106Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 65
     },
     {
@@ -306,6 +274,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 65,
       "fit": "unscored",
       "matched": [],
@@ -313,8 +282,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 65
     },
     {
@@ -337,6 +305,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 65,
       "fit": "unscored",
       "matched": [],
@@ -344,8 +313,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-14T22:44:28.314Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 65
     },
     {
@@ -368,6 +336,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 65,
       "fit": "unscored",
       "matched": [],
@@ -375,8 +344,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-11-02T13:32:35.183Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 65
     },
     {
@@ -399,6 +367,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 60,
       "fit": "unscored",
       "matched": [],
@@ -406,8 +375,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-11T22:00:14.826Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 60
     },
     {
@@ -430,6 +398,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 60,
       "fit": "unscored",
       "matched": [],
@@ -437,8 +406,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-16T15:59:59.582Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 60
     },
     {
@@ -461,6 +429,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 60,
       "fit": "unscored",
       "matched": [],
@@ -468,8 +437,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-07T17:03:58.047Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 60
     },
     {
@@ -492,6 +460,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 60,
       "fit": "unscored",
       "matched": [],
@@ -499,8 +468,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-10-01T11:39:00.267Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 60
     },
     {
@@ -523,6 +491,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 60,
       "fit": "unscored",
       "matched": [],
@@ -530,8 +499,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 60
     },
     {
@@ -554,6 +522,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 60,
       "fit": "unscored",
       "matched": [],
@@ -561,8 +530,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-14T22:44:28.314Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 60
     },
     {
@@ -585,6 +553,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -592,8 +561,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-17T11:42:52.106Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -616,6 +584,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -623,8 +592,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -647,6 +615,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -654,8 +623,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-01T23:55:28.415Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -678,6 +646,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -685,8 +654,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-09T18:59:50.601Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -709,6 +677,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -716,8 +685,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-14T22:44:28.314Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -740,6 +708,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -747,8 +716,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-04T05:59:11.142Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -771,6 +739,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -778,8 +747,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-10-26T11:09:35.482Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -802,6 +770,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -809,8 +778,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-10-26T11:09:35.482Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -833,6 +801,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -840,8 +809,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-11-06T12:58:43.178Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -864,6 +832,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -871,8 +840,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-11-09T13:56:33.805Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
     },
     {
@@ -895,6 +863,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 55,
       "fit": "unscored",
       "matched": [],
@@ -902,9 +871,39 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-07T17:03:58.047Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 55
+    },
+    {
+      "title": "Staff Technical Program Manager - Incident Management and Risk",
+      "company": "Lightspeed Commerce",
+      "location": "Canada",
+      "remote": true,
+      "description": "Hi there! Thanks for stopping by 👋 Are you actively looking for a new opportunity? Or just checking the market? Well… you might just be in the right place! We're looking for a Staff Technical Program Manager (TPM) - Incident Management and Risk to join our Product & Technology (P&T) Operations team, partnering directly with our Incident & Technology Risk Operations Manager. In this role, you will drive the execution, cross-functional coordination, and delivery of the programs that keep Product & Technology resilient. While the Incident Manager defines the overarching operating mechanisms and risk strategy, you will turn those frameworks into actionable project plans, manage dependencies, track milestones, and help ensure smooth operational adoption across engineering and security verticals. You’ll work as a high-impact individual contributor at the intersection of P&T Operations, Engineering, SRE, and Security. We’re looking for a technically fluent TPM who thrives on bringing order to complex engineering environments and turning operational goals into steady, measurable progress across distributed teams. You will bring structure and tooling alignment to deliver real results without heavy-handed processes. What you’ll be doing: Tooling & Platform Alignment: Partner with SRE and engineering leads to roll out a unified service catalog with clear ownership. Manage the evaluation, dependency mapping, and adoption roadmaps for incident management tooling across engineering verticals. Track rollout blockers and coordinate workflow cleanups to keep response tooling consistent across teams. Incident Management & Follow-Through: Drive the rollout of updated incident management frameworks, including standardized severity scales, escalation paths, and response workflows. Partner with the Incident Manager to build, schedule, and roll out training programs for engineering and incident response teams. Partner with engineering and operations teams to implement workflow improvements that help reduce incident mitigation times. Drive the rollout and tooling setup for a standardized post-incident action item process across engineering teams. Program Governance & Reporting: Partner with tooling and data owners to automate metric collection from source systems, reducing manual reporting work. Maintain program roadmaps, dependency logs, and status reports to track progress across all operational initiatives. Surface program blockers and timeline risks early to keep cross-team deliverables on schedule. What you need to bring: Technical Program Management: Proven track record leading cross-functional technical programs across engineering, SRE, security, or infrastructure teams. Execution & Dependency Management: Ability to turn operational strategies into clear project plans, milestones, and adoption roadmaps across distributed teams. Incident & Service Tooling Fluency: Hands-on familiarity with modern incident management, alerting, and tracking tools (such as PagerDuty, Jira, and service catalogs) and how engineering teams use them day-to-day. Program Reporting & Metrics: Experience defining program metrics, partnering with data or tooling teams to automate reporting, and maintaining clear status updates, dependency logs, and risk registers. Cross-Functional Influence: Ability to keep engineering and security stakeholders aligned on timelines and deliverables through structured follow-through rather than direct authority. Clear, Structured Communication: Concise written and verbal communication skills, with the ability to translate complex technical dependencies into clear updates for peers and leadership. As a global company with employees and clients outside of Quebec, fluency in English as a working language is required for this position. Be a changemaker You’ll enjoy: A flexible work environment that empowers you to do your best work A culture that celebrates performance The chance to make an impact in a team that’s big enough for career growth",
+      "url": "https://jobicy.com/jobs/169533-staff-technical-program-manager-incident-management-and-risk",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-17T10:15:32.000Z",
+      "language": "en",
+      "country": null,
+      "source": "jobicy",
+      "sourceId": "169533",
+      "query": "service delivery manager",
+      "id": "7fada5ffe7324c8a",
+      "sources": [
+        "jobicy"
+      ],
+      "isNew": false,
+      "score": 50,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "scoredBy": "prefilter",
+      "keywordScore": 50
     },
     {
       "title": "Service Process Manager - Germany",
@@ -926,6 +925,7 @@
       "sources": [
         "adzuna"
       ],
+      "isNew": false,
       "score": 45,
       "fit": "unscored",
       "matched": [],
@@ -933,8 +933,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-07T17:03:58.047Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 45
     },
     {
@@ -957,6 +956,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 40,
       "fit": "unscored",
       "matched": [],
@@ -964,8 +964,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-11T22:00:14.826Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 40
     },
     {
@@ -988,6 +987,7 @@
       "sources": [
         "jobtech"
       ],
+      "isNew": false,
       "score": 40,
       "fit": "unscored",
       "matched": [],
@@ -995,8 +995,7 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "firstSeen": "2026-12-11T22:00:14.826Z",
-      "isNew": false,
+      "scoredBy": "prefilter",
       "keywordScore": 40
     }
   ]
