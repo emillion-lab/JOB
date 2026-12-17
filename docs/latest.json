@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:10:58.511Z",
+  "generatedAt": "2026-12-17T21:16:22.556Z",
   "settings": {
     "markets": [
       {
@@ -93,7 +93,7 @@
     },
     {
       "source": "arbeitnow",
-      "collected": 239,
+      "collected": 240,
       "status": "ok"
     },
     {
@@ -158,6 +158,14 @@
   },
   "totalScored": 80,
   "llmScored": 0,
+  "llm": {
+    "provider": "openai",
+    "batches": 2,
+    "failed": 2,
+    "firstError": "LLM request failed (openai/gpt-4.1-mini)",
+    "sentToModel": 20,
+    "floor": 40
+  },
   "totalMatched": 27,
   "totalNew": 0,
   "jobs": [
