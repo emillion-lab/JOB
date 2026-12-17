@@ -17,7 +17,7 @@ if (!haveProfile && !willUseLlm) {
   problems.push('useLlm is false, so the profile cannot be built from a CV. Fill in config/profile.json by hand.');
 }
 if (willUseLlm && !process.env.LLM_API_KEY) {
-  problems.push('useLlm is true but LLM_API_KEY is not set. Add the secret, or set "useLlm": false in config/settings.json for keyword-only scoring.');
+  log('No LLM_API_KEY: scoring with the free open model through AI Workshop (Cloudflare Workers AI).');
 }
 
 const sources = Object.entries(settings.sources || {}).filter(([, c]) => c?.enabled).map(([id]) => id);
