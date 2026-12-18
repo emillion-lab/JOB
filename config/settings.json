@@ -72,15 +72,22 @@
     },
     "greenhouse": {
       "enabled": true,
-      "boards": []
+      "boards": [
+        "datadog",
+        "canonical"
+      ]
     },
     "lever": {
       "enabled": true,
-      "boards": []
+      "boards": [
+        "companial"
+      ]
     },
     "ashby": {
       "enabled": true,
-      "boards": []
+      "boards": [
+        "ashby"
+      ]
     },
     "workable": {
       "enabled": true,
@@ -110,6 +117,14 @@
     },
     "himalayas": {
       "enabled": true
+    },
+    "personio": {
+      "enabled": true,
+      "boards": []
+    },
+    "teamtailor": {
+      "enabled": true,
+      "feeds": []
     }
   },
   "salary": {
