@@ -8,6 +8,8 @@ import { prefilter } from './prefilter.mjs';
 import { matchJobs, keywordVerdict, matchStats } from './match.mjs';
 import { loadState, splitSeen, rehydrate, saveState } from './state.mjs';
 import { writeReport, digest } from './report.mjs';
+import { enrich, languageMentions } from './enrich.mjs';
+import { salaryCheck } from './salary.mjs';
 
 const settings = await loadSettings();
 
@@ -67,6 +69,8 @@ const toScore = settings.useLlm === false
 const cheap = candidates.filter(j => !toScore.includes(j));
 log(`Model scoring ${toScore.length}, keyword-only ${cheap.length}`);
 
+if (toScore.length) await enrich(toScore);
+
 const scored = [
   ...(toScore.length ? await matchJobs(toScore, profile, { maxJobs: toScore.length }) : []),
   ...cheap.map(j => keywordVerdict(j))
@@ -76,6 +80,11 @@ await saveState(state, scored, { redact: settings.publicReport === true });
 
 const all = [...scored, ...reused]
   .filter(j => (j.score || 0) >= settings.minimumScore)
+  .map(j => ({
+    ...j,
+    languageMentions: j.languageMentions || languageMentions(`${j.title} ${j.description}`),
+    ...salaryCheck(j, settings.salary)
+  }))
   .sort((a, b) => (b.isNew === a.isNew ? 0 : b.isNew ? 1 : -1) || (b.score || 0) - (a.score || 0));
 
 const report = {
