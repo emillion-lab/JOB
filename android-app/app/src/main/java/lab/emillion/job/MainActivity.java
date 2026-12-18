@@ -68,6 +68,8 @@ public class MainActivity extends Activity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private LinearLayout root;
+    private LinearLayout panel;
+    private Button panelToggle;
     private EditText urlsInput;
     private WebView browser;
     private TextView status;
@@ -144,7 +146,7 @@ public class MainActivity extends Activity {
     private LinearLayout row() {
         LinearLayout line = new LinearLayout(this);
         line.setOrientation(LinearLayout.HORIZONTAL);
-        root.addView(line, new LinearLayout.LayoutParams(-1, -2));
+        panel.addView(line, new LinearLayout.LayoutParams(-1, -2));
         return line;
     }
 
@@ -154,11 +156,39 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.rgb(10, 21, 33));
         setContentView(root);
 
-        TextView title = text("JOB  /  MOBILE COLLECTOR", 19, Color.rgb(55, 235, 167));
-        title.setTypeface(null, 1);
-        root.addView(title);
-        status = text("Готово. Избери режим и източник.", 12, Color.WHITE);
-        root.addView(status);
+        // Always-visible one-line bar: the browser keeps almost the whole screen,
+        // so the user can watch every page the run opens.
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(4), dp(2), dp(4), dp(2));
+        root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        TextView brand = text("JOB", 15, Color.rgb(55, 235, 167));
+        brand.setTypeface(null, android.graphics.Typeface.BOLD);
+        bar.addView(brand);
+        status = text("Готово. ☰ отваря панела.", 12, Color.WHITE);
+        status.setMaxLines(2);
+        status.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        status.setOnClickListener(v -> toast(status.getText().toString()));
+        bar.addView(status, new LinearLayout.LayoutParams(0, -2, 1));
+        Button barStart = barButton("▶", bar);
+        barStart.setOnClickListener(v -> begin());
+        Button barStop = barButton("■", bar);
+        barStop.setOnClickListener(v -> stop("Спряно от теб."));
+        panelToggle = barButton("☰", bar);
+        panelToggle.setOnClickListener(v -> setPanel(panel.getVisibility() != View.VISIBLE));
+
+        panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        ScrollView panelScroll = new ScrollView(this);
+        panelScroll.addView(panel);
+        // Capped height: even open, the panel never hides the whole browser.
+        root.addView(panelScroll, new LinearLayout.LayoutParams(-1, -2));
+        panelScroll.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            int cap = (int) (getResources().getDisplayMetrics().heightPixels * 0.55);
+            ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
+            if (panelScroll.getHeight() > cap && lp.height != cap) { lp.height = cap; panelScroll.setLayoutParams(lp); }
+        });
 
         urlsInput = new EditText(this);
         urlsInput.setTextColor(Color.WHITE);
@@ -170,7 +200,7 @@ public class MainActivity extends Activity {
         urlsInput.setMaxLines(3);
         urlsInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         urlsInput.setTextSize(14);
-        root.addView(urlsInput, new LinearLayout.LayoutParams(-1, -2));
+        panel.addView(urlsInput, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout sourceRow = row();
         button("JOB табло", sourceRow).setOnClickListener(v -> openManual(JOB_HOME));
@@ -185,7 +215,7 @@ public class MainActivity extends Activity {
         searchInput.setHintTextColor(Color.LTGRAY);
         searchInput.setHint("Google: позиция, фирма, държава или site:работодател.com");
         searchInput.setText("\"service delivery manager\" OR \"IT operations\" remote Europe");
-        root.addView(searchInput, new LinearLayout.LayoutParams(-1, dp(43)));
+        panel.addView(searchInput, new LinearLayout.LayoutParams(-1, dp(43)));
         LinearLayout discovery = row();
         button("Google", discovery).setOnClickListener(v -> searchEngine("google"));
         button("Bing", discovery).setOnClickListener(v -> searchEngine("bing"));
@@ -198,10 +228,10 @@ public class MainActivity extends Activity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         mode.setAdapter(adapter);
         mode.setBackgroundColor(Color.rgb(220, 236, 242));
-        root.addView(mode, new LinearLayout.LayoutParams(-1, dp(42)));
+        panel.addView(mode, new LinearLayout.LayoutParams(-1, dp(42)));
 
         delayLabel = text("Пауза между разрешени страници: 4 секунди", 12, Color.WHITE);
-        root.addView(delayLabel);
+        panel.addView(delayLabel);
         SeekBar delay = new SeekBar(this);
         delay.setMax(26);
         delay.setProgress(0);
@@ -213,7 +243,7 @@ public class MainActivity extends Activity {
             public void onStartTrackingTouch(SeekBar bar) { }
             public void onStopTrackingTouch(SeekBar bar) { }
         });
-        root.addView(delay, new LinearLayout.LayoutParams(-1, dp(35)));
+        panel.addView(delay, new LinearLayout.LayoutParams(-1, dp(35)));
 
         LinearLayout actions = row();
         button("▶ Старт", actions).setOnClickListener(v -> begin());
@@ -237,10 +267,29 @@ public class MainActivity extends Activity {
             "Human assisted: ти скролваш, попълваш и потвърждаваш всяка стъпка. " +
             "Отказан source не се опитва повторно автоматично.",
             11, Color.rgb(172, 188, 202));
-        root.addView(disclosure);
+        panel.addView(disclosure);
 
         browser = new WebView(this);
         root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
+        setPanel(false);
+    }
+
+    private Button barButton(String caption, LinearLayout parent) {
+        Button b = new Button(this);
+        b.setText(caption);
+        b.setAllCaps(false);
+        b.setTextSize(16);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setPadding(0, 0, 0, 0);
+        parent.addView(b, new LinearLayout.LayoutParams(dp(46), dp(42)));
+        return b;
+    }
+
+    private void setPanel(boolean show) {
+        ((View) panel.getParent()).setVisibility(show ? View.VISIBLE : View.GONE);
+        panel.setVisibility(show ? View.VISIBLE : View.GONE);
+        panelToggle.setText(show ? "▲" : "☰");
     }
 
     private void configureBrowser() {
@@ -387,6 +436,8 @@ public class MainActivity extends Activity {
                 for (String url : checked) siteResults.add(new SiteResult(url));
                 saveReport();
                 queueIndex = 0; collected = 0; running = true;
+                setPanel(false);
+                getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 deniedHosts.clear();
                 fullSpeedSession = !assisted;
                 reviewingHA = false;
@@ -473,6 +524,7 @@ public class MainActivity extends Activity {
             }
         }
         running = false;
+        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         reviewingHA = false;
         captchaPaused = false;
         sourceDenied = false;
@@ -1008,6 +1060,7 @@ public class MainActivity extends Activity {
 
     private void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_LONG).show(); }
     @Override public void onBackPressed() {
+        if (panel != null && panel.getVisibility() == View.VISIBLE) { setPanel(false); return; }
         if (running) {
             new AlertDialog.Builder(this).setMessage("Сканирането е активно. Спри го?")
                 .setPositiveButton("Стоп", (d,w) -> stop("Спряно от теб."))
