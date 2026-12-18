@@ -78,10 +78,13 @@ const scored = [
 
 await saveState(state, scored, { redact: settings.publicReport === true });
 
+const spoken = new Set((profile.languages || []).map(l => String(l).toLowerCase()));
 const all = [...scored, ...reused]
   .filter(j => (j.score || 0) >= settings.minimumScore)
   .map(j => ({
     ...j,
+    // The model sometimes echoes the candidate's own languages back as demands.
+    languages_required: (j.languages_required || []).filter(l => !spoken.has(String(l.language).toLowerCase())),
     languageMentions: j.languageMentions || languageMentions(`${j.title} ${j.description}`),
     ...salaryCheck(j, settings.salary)
   }))
