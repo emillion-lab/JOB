@@ -13,7 +13,7 @@ Matching rules:
 - Respect the candidate's stated constraints (location, work permit, language, seniority). A broken constraint caps the score at 30.
 - reason: max 2 sentences, concrete. next_action: one imperative sentence.
 - Never assess protected traits (age, gender, nationality, health, family status).
-Facts about the advertisement itself (read only the advertisement, never guess):
+Facts about the advertisement itself (read only the advertisement text, never guess; the candidate's own languages are irrelevant here):
 - languages: every language other than English the advertisement asks for, level "required" or "preferred". An advertisement written in German counts as German required. [] if none is asked for.
 - work_mode: "remote", "hybrid", "onsite" or "unknown". remote_region: where remote work is allowed ("EU", "Switzerland only", "worldwide"), "" if not stated.
 - salary: {"min","max","currency","period":"year|month|day|hour","basis":"gross|net|unknown"} only if the advertisement states pay, else null.
