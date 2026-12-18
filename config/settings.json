@@ -24,7 +24,7 @@
   "minimumScore": 40,
   "useLlm": true,
   "llmMinKeywordScore": 40,
-  "maxLlmJobs": 30,
+  "maxLlmJobs": 60,
   "publicReport": true,
   "excludedTerms": [
     "internship",
