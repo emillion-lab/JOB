@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOB — Разглеждане на обяви</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e3e6eb;--ok:#137a3b;--warn:#b54708;--bad:#b42318;--acc:#1d4ed8}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:14px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px}
+  header p{margin:4px 0 0;color:var(--mute);font-size:13px}
+  header a{color:var(--acc)}
+  .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .bar label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+  select,input[type=search],button{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  button{cursor:pointer;width:auto}
+  main{padding:12px 16px;max-width:980px;margin:0 auto}
+  .count{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 10px;color:var(--mute);font-size:13px}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .job.rejected{opacity:.55}
+  .top{display:flex;gap:10px;align-items:flex-start}
+  .score{min-width:42px;text-align:center;font-weight:700;border-radius:8px;padding:6px 0;background:#eef2ff;color:var(--acc)}
+  .title{font-weight:650;font-size:16px;margin:0}
+  .meta{color:var(--mute);font-size:13px;margin-top:2px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .b{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:#fafafa}
+  .b.lang{border-color:#f5c2be;background:#fef3f2;color:var(--bad);font-weight:600}
+  .b.ok{border-color:#abefc6;background:#ecfdf3;color:var(--ok)}
+  .b.warn{border-color:#fedf89;background:#fffaeb;color:var(--warn)}
+  .b.new{border-color:#b2ccff;background:#eff4ff;color:var(--acc)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .open{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+  .acts select{width:auto}
+  details{margin-top:8px;font-size:14px}
+  summary{cursor:pointer;color:var(--mute)}
+  ul{margin:6px 0 0 18px;padding:0}
+  .note{font-size:12px;color:var(--mute);margin-top:6px}
+  .empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>JOB — разглеждане на обяви</h1>
+  <p id="meta">Зареждане…</p>
+  <p><a href="index.html">← към таблото</a></p>
+</header>
+
+<div class="bar">
+  <label>Търсене<input type="search" id="q" placeholder="заглавие, фирма, текст"></label>
+  <label>Държава<select id="country"></select></label>
+  <label>Източник<select id="source"></select></label>
+  <label>Съвпадение<select id="fit"></select></label>
+  <label>Език в текста
+    <select id="lang">
+      <option value="">Всички</option>
+      <option value="none">Без споменат език в откъса</option>
+      <option value="de">Споменат немски</option>
+      <option value="other">Споменат друг език (не немски)</option>
+      <option value="any">Споменат какъвто и да е език</option>
+    </select>
+  </label>
+  <label>Мое решение
+    <select id="status">
+      <option value="">Всички</option>
+      <option value="open">Без решение</option>
+      <option value="saved">Запазени</option>
+      <option value="applied">Кандидатствано</option>
+      <option value="rejected">Отхвърлени</option>
+    </select>
+  </label>
+  <label>Дистанционно
+    <select id="remote"><option value="">Всички</option><option value="yes">Само дистанционни</option><option value="no">Само на място</option></select>
+  </label>
+  <label>Мин. резултат
+    <select id="min"><option value="0">0</option><option value="40">40</option><option value="55">55</option><option value="70">70</option><option value="80">80</option></select>
+  </label>
+  <label>Подреди по
+    <select id="sort"><option value="score">Резултат</option><option value="posted">Дата</option><option value="company">Фирма</option></select>
+  </label>
+  <label>Нови<select id="isnew"><option value="">Всички</option><option value="yes">Само нови</option></select></label>
+</div>
+
+<main>
+  <div class="count"><span id="count"></span><button id="csv" type="button">Свали CSV</button></div>
+  <div id="list"></div>
+  <p class="note">Описанията от източниците са съкратени. Ако в откъса не е споменат език, това не значи, че не се изисква — отвори обявата и провери.</p>
+</main>
+
+<script id="embedded-note" type="text/plain"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const LANGS = {
+  de: ['Немски', /\b(german|deutsch\w*|deutschkenntnisse)\b/i],
+  fr: ['Френски', /\b(french|französisch\w*|francais|français)\b/i],
+  it: ['Италиански', /\b(italian|italienisch\w*|italiano)\b/i],
+  no: ['Норвежки', /\b(norwegian|norsk|norwegisch\w*)\b/i],
+  sv: ['Шведски', /\b(swedish|svenska|schwedisch\w*)\b/i],
+  nl: ['Нидерландски', /\b(dutch|nederlands|niederländisch\w*)\b/i]
+};
+const FIT = { strong: 'Силно', good: 'Добро', possible: 'Възможно', weak: 'Слабо' };
+
+let jobs = [];
+let state = {};
+try { state = JSON.parse(localStorage.getItem('job-browse') || '{}'); } catch (e) { state = {}; }
+const saveState = () => { try { localStorage.setItem('job-browse', JSON.stringify(state)); } catch (e) {} };
+
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    if (k === 'class') el.className = v; else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) el.append(kid instanceof Node ? kid : String(kid ?? ''));
+  return el;
+}
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } };
+const list = v => v == null ? [] : [].concat(v).map(String).filter(Boolean);
+
+function langInfo(j) {
+  const text = [j.title, j.description, j.reason, ...list(j.gaps), ...list(j.disqualifiers)].join(' ');
+  const found = new Set();
+  for (const [code, [, re]] of Object.entries(LANGS)) if (re.test(text)) found.add(code);
+  const adLang = j.language && !['en', 'unknown'].includes(j.language) ? j.language : null;
+  if (adLang && LANGS[adLang]) found.add(adLang);
+  return { found, adLang };
+}
+
+function fillSelect(id, label, values, fmt = x => x) {
+  const el = $(id);
+  el.replaceChildren(h('option', { value: '' }, label));
+  for (const v of [...new Set(values.filter(Boolean))].sort()) el.append(h('option', { value: v }, fmt(v)));
+}
+
+function passes(j) {
+  const f = {
+    q: $('q').value.trim().toLowerCase(), country: $('country').value, source: $('source').value,
+    fit: $('fit').value, lang: $('lang').value, status: $('status').value, remote: $('remote').value,
+    min: +$('min').value, isnew: $('isnew').value
+  };
+  if (f.q && !`${j.title} ${j.company} ${j.location} ${j.description}`.toLowerCase().includes(f.q)) return false;
+  if (f.country && j.country !== f.country) return false;
+  if (f.source && j.source !== f.source) return false;
+  if (f.fit && j.fit !== f.fit) return false;
+  if ((j.score || 0) < f.min) return false;
+  if (f.remote === 'yes' && !j.remote) return false;
+  if (f.remote === 'no' && j.remote) return false;
+  if (f.isnew === 'yes' && !j.isNew) return false;
+  const st = state[j.id] || '';
+  if (f.status === 'open' && st) return false;
+  if (f.status && f.status !== 'open' && st !== f.status) return false;
+  const { found } = j._lang;
+  if (f.lang === 'none' && found.size) return false;
+  if (f.lang === 'de' && !found.has('de')) return false;
+  if (f.lang === 'other' && ![...found].some(c => c !== 'de')) return false;
+  if (f.lang === 'any' && !found.size) return false;
+  return true;
+}
+
+function sorter() {
+  const s = $('sort').value;
+  if (s === 'posted') return (a, b) => String(b.posted || '').localeCompare(String(a.posted || ''));
+  if (s === 'company') return (a, b) => String(a.company || '').localeCompare(String(b.company || ''));
+  return (a, b) => (b.score || 0) - (a.score || 0);
+}
+
+function card(j) {
+  const url = safeUrl(j.url);
+  const { found, adLang } = j._lang;
+  const st = state[j.id] || '';
+  const badges = [];
+  if (j.isNew) badges.push(h('span', { class: 'b new' }, 'Нова'));
+  if (j.fit) badges.push(h('span', { class: 'b' }, FIT[j.fit] || j.fit));
+  for (const c of found) badges.push(h('span', { class: 'b lang' }, `${LANGS[c][0]} в текста`));
+  if (adLang && !LANGS[adLang]) badges.push(h('span', { class: 'b lang' }, `Обява на „${adLang}“`));
+  if (!found.size) badges.push(h('span', { class: 'b warn' }, 'Език: не е споменат в откъса'));
+  if (j.remote) badges.push(h('span', { class: 'b ok' }, 'Дистанционно'));
+  if (j.country) badges.push(h('span', { class: 'b' }, String(j.country).toUpperCase()));
+  if (j.source) badges.push(h('span', { class: 'b' }, j.source));
+  if (j.salary_text) badges.push(h('span', { class: 'b' }, j.salary_text));
+
+  const sel = h('select', { 'aria-label': 'Решение' },
+    ...[['', 'Без решение'], ['saved', 'Запази'], ['applied', 'Кандидатствано'], ['rejected', 'Отхвърли']]
+      .map(([v, t]) => h('option', { value: v, selected: v === st ? 'selected' : false }, t)));
+  sel.addEventListener('change', () => { state[j.id] = sel.value; if (!sel.value) delete state[j.id]; saveState(); render(); });
+
+  const matched = list(j.matched), gaps = list(j.gaps), dq = list(j.disqualifiers);
+  const more = (matched.length || gaps.length || dq.length || j.reason || j.next_action || j.description)
+    ? h('details', {}, h('summary', {}, 'Повече'),
+        j.reason && h('p', {}, j.reason),
+        matched.length ? h('div', {}, 'Съвпада: ', h('ul', {}, matched.map(x => h('li', {}, x)))) : '',
+        gaps.length ? h('div', {}, 'Липсва: ', h('ul', {}, gaps.map(x => h('li', {}, x)))) : '',
+        dq.length ? h('div', {}, 'Пречи: ', h('ul', {}, dq.map(x => h('li', {}, x)))) : '',
+        j.next_action && h('p', {}, 'Следваща стъпка: ' + j.next_action),
+        j.description && h('p', { class: 'note' }, j.description))
+    : '';
+
+  return h('div', { class: 'job' + (st === 'rejected' ? ' rejected' : '') },
+    h('div', { class: 'top' },
+      h('div', { class: 'score' }, j.score ?? '–'),
+      h('div', {},
+        h('p', { class: 'title' }, j.title || '(без заглавие)'),
+        h('div', { class: 'meta' }, [j.company, j.location, j.posted ? String(j.posted).slice(0, 10) : ''].filter(Boolean).join(' · ')))),
+    h('div', { class: 'badges' }, badges),
+    h('div', { class: 'acts' },
+      url ? h('a', { class: 'open', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Отвори обявата ↗') : h('span', { class: 'b warn' }, 'Няма валиден линк'),
+      sel),
+    more);
+}
+
+function render() {
+  const shown = jobs.filter(passes).sort(sorter());
+  $('count').textContent = `Показани ${shown.length} от ${jobs.length}`;
+  $('list').replaceChildren(...(shown.length ? shown.map(card) : [h('div', { class: 'empty' }, 'Няма обяви с тези филтри.')]));
+  render.shown = shown;
+}
+
+function toCsv() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['score', 'title', 'company', 'location', 'country', 'source', 'posted', 'languages_in_text', 'status', 'url']];
+  for (const j of render.shown || []) rows.push([j.score, j.title, j.company, j.location, j.country, j.source, j.posted, [...j._lang.found].join('+'), state[j.id] || '', j.url]);
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: 'job-list.csv' });
+  document.body.append(a); a.click(); a.remove();
+}
+
+async function init() {
+  try {
+    const r = await fetch('latest.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    jobs = (data.jobs || []).map(j => ({ ...j, _lang: langInfo(j) }));
+    $('meta').textContent = `Данни от ${String(data.generatedAt || '').slice(0, 16).replace('T', ' ')} UTC · събрани ${data.totalCollected ?? '?'} · над прага ${data.totalMatched ?? jobs.length}`;
+  } catch (e) {
+    $('meta').textContent = 'Не успях да заредя latest.json: ' + e.message;
+  }
+  fillSelect('country', 'Всички', jobs.map(j => j.country), c => String(c).toUpperCase());
+  fillSelect('source', 'Всички', jobs.map(j => j.source));
+  fillSelect('fit', 'Всички', jobs.map(j => j.fit), f => FIT[f] || f);
+  for (const id of ['q', 'country', 'source', 'fit', 'lang', 'status', 'remote', 'min', 'sort', 'isnew']) {
+    $(id).addEventListener(id === 'q' ? 'input' : 'change', render);
+  }
+  $('csv').addEventListener('click', toCsv);
+  render();
+}
+init();
+</script>
+</body>
+</html>
