@@ -155,18 +155,27 @@ public class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.rgb(10, 21, 33));
         setContentView(root);
+        // Android 15 draws apps edge-to-edge: keep the bar below the status bar
+        // and the browser above the navigation bar.
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
 
         // Always-visible one-line bar: the browser keeps almost the whole screen,
         // so the user can watch every page the run opens.
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(4), dp(2), dp(4), dp(2));
+        bar.setPadding(dp(6), 0, dp(2), 0);
         root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
-        TextView brand = text("JOB", 15, Color.rgb(55, 235, 167));
+        TextView brand = text("JOB", 14, Color.rgb(55, 235, 167));
+        brand.setPadding(dp(4), 0, dp(6), 0);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
         bar.addView(brand);
-        status = text("Готово. ☰ отваря панела.", 12, Color.WHITE);
+        status = text("Готово. ☰ отваря панела.", 11, Color.WHITE);
+        status.setPadding(dp(4), 0, dp(4), 0);
         status.setMaxLines(2);
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
         status.setOnClickListener(v -> toast(status.getText().toString()));
@@ -278,11 +287,15 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(caption);
         b.setAllCaps(false);
-        b.setTextSize(16);
+        b.setTextSize(18);
+        b.setTextColor(Color.rgb(55, 235, 167));
+        b.setBackgroundColor(Color.TRANSPARENT);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
+        b.setMinHeight(0);
+        b.setMinimumHeight(0);
         b.setPadding(0, 0, 0, 0);
-        parent.addView(b, new LinearLayout.LayoutParams(dp(46), dp(42)));
+        parent.addView(b, new LinearLayout.LayoutParams(dp(38), dp(36)));
         return b;
     }
 
