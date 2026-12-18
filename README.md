@@ -97,3 +97,9 @@ npm test   # offline: normalization, dedupe, pre-filter, state
   and the prompt forbids assessing protected traits.
 - The keyword pre-filter can drop a good role described in unusual words. Raise
   `prefilterKeep` if you would rather pay more and see more.
+
+## Android companion (experimental)
+
+The separate [Android browser project](android-app/README.md) keeps this established JOB engine unchanged while adding an opt-in mobile collector: Google/Bing manual discovery, direct employer careers, Full speed authorized URL batches (up to 250 entries), per-site failure reports, and sequential Resume HA for CAPTCHA, redirects and inaccessible sites. It does not disguise automation, bypass site protections, or silently claim a whole employer board was read. The `.github/workflows/android-apk.yml` workflow builds a development APK from source on a GitHub-hosted Android SDK runner.
+
+The existing job-feed pipeline now also supports **Personio** opt-in XML and **Teamtailor** RSS through independently configurable adapters. Direct employer public board examples for Datadog, Canonical, Companial and Ashby are enabled for integration checks; configure/disable according to the current availability of each board.
