@@ -179,3 +179,21 @@ test('a small source salary is not read as annual pay', () => {
   assert.equal(salaryCheck({ country: 'ch', salary_min: 300, salary_max: 400 }, salaryCfg).salary_check, 'unknown');
   assert.equal(salaryCheck({ country: 'ch', salary_min: 140000, salary_max: 160000 }, salaryCfg).salary_check, 'meets');
 });
+
+const { parsePersonioXml } = await import('../src/sources/personio.mjs');
+const { parseTeamtailorRss } = await import('../src/sources/teamtailor.mjs');
+test('Personio authorized public XML becomes employer jobs', () => {
+  const xml = '<workzag-jobs><position><id>42</id><name>IT Service Delivery Lead</name><office>Sofia</office><jobdescriptions><jobdescription><value><![CDATA[<p>ITIL / ServiceNow</p>]]></value></jobdescription></jobdescriptions></position></workzag-jobs>';
+  const jobs = parsePersonioXml(xml, 'Acme', 'acme');
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].title, 'IT Service Delivery Lead');
+  assert.equal(jobs[0].description, 'ITIL / ServiceNow');
+  assert.equal(jobs[0].url, 'https://acme.jobs.personio.de/job/42');
+});
+test('Teamtailor authorized RSS yields job link and employer', () => {
+  const xml = '<rss><channel><item><title>Incident Manager</title><link>https://example.teamtailor.com/jobs/25</link><description><![CDATA[ITSM incident role]]></description></item></channel></rss>';
+  const jobs = parseTeamtailorRss(xml, 'Example');
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].company, 'Example');
+  assert.equal(jobs[0].url, 'https://example.teamtailor.com/jobs/25');
+});
