@@ -33,9 +33,13 @@ export function salaryCheck(job, cfg = {}) {
   return { salary_check: monthly >= floor ? 'meets' : 'below', salary_net_eur_month: monthly, salary_floor: floor };
 }
 
-/** Adzuna sends annual gross figures in the market's currency. */
+/**
+ * Adzuna sends figures without saying the period; small ones are monthly,
+ * hourly or estimates. Only a clearly annual figure is trusted.
+ */
 function fromSource(job) {
   if (job.salary_min == null && job.salary_max == null) return null;
+  if ((job.salary_max ?? job.salary_min) < 20000) return null;
   const currency = { ch: 'CHF', de: 'EUR', at: 'EUR', gb: 'GBP', us: 'USD' }[job.country] || 'EUR';
   return { min: job.salary_min, max: job.salary_max, currency, period: 'year', basis: 'gross' };
 }
