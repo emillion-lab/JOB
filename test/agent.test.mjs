@@ -174,3 +174,8 @@ test('an old model verdict without advertisement facts is scored once more', () 
   state[job.id].facts = { work_mode: 'remote', factsBy: 'llm' };
   assert.equal(rehydrate(job, state, { wantLlm: true }).work_mode, 'remote');
 });
+
+test('a small source salary is not read as annual pay', () => {
+  assert.equal(salaryCheck({ country: 'ch', salary_min: 300, salary_max: 400 }, salaryCfg).salary_check, 'unknown');
+  assert.equal(salaryCheck({ country: 'ch', salary_min: 140000, salary_max: 160000 }, salaryCfg).salary_check, 'meets');
+});
