@@ -14554,13 +14554,13 @@
   },
   "0455ecfc2f38f25e": {
     "firstSeen": "2026-10-28T11:22:20.760Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Technical Account Manager- DACH",
     "company": "Camunda",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 10,
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -14809,13 +14809,13 @@
   },
   "fc4d667dfed73860": {
     "firstSeen": "2026-10-29T11:33:05.023Z",
-    "lastSeen": "2026-10-29T11:33:05.023Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Senior Site Reliability Engineer (f/m/d)",
     "company": "Upvest",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 15,
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -16611,7 +16611,7 @@
   },
   "cca83c54b99341e5": {
     "firstSeen": "2026-11-11T12:44:55.716Z",
-    "lastSeen": "2026-11-11T12:44:55.716Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Senior Incident & Problem Manager 100% (f/m/d)",
     "company": "Julius Baer",
     "by": "prefilter",
@@ -21048,14 +21048,14 @@
   },
   "2d0d369bf0a97bc8": {
     "firstSeen": "2026-12-07T17:03:58.047Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Service Delivery Manager (m/w/d)",
     "company": "NTT America, Inc.",
-    "by": "llm",
+    "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 80,
-      "fit": "strong",
+      "score": 60,
+      "fit": "unscored",
       "matched": [],
       "gaps": [],
       "disqualifiers": [],
@@ -22952,14 +22952,14 @@
   },
   "9615968b807c7ced": {
     "firstSeen": "2026-12-16T15:59:59.582Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Service Delivery Manager",
     "company": "Orange Cyberdefense",
-    "by": "llm",
+    "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 85,
-      "fit": "strong",
+      "score": 60,
+      "fit": "unscored",
       "matched": [],
       "gaps": [],
       "disqualifiers": [],
@@ -23088,13 +23088,13 @@
   },
   "16c97aeea33e98bd": {
     "firstSeen": "2026-12-17T11:42:52.106Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Head of Vehicle Engineering & Safety - Europe (m/w/d)",
     "company": "Navflex",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 10,
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -23122,13 +23122,13 @@
   },
   "d1cb9206c5190a4e": {
     "firstSeen": "2026-12-17T11:42:52.106Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Sales Engineer (DACH Region)",
     "company": "Fortanix",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 10,
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -23241,13 +23241,13 @@
   },
   "7fada5ffe7324c8a": {
     "firstSeen": "2026-12-17T21:02:45.503Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Staff Technical Program Manager - Incident Management and Risk",
     "company": "Lightspeed Commerce",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 50,
+      "score": 27,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -23275,13 +23275,13 @@
   },
   "405bc6e271e71336": {
     "firstSeen": "2026-12-17T21:02:45.503Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Operations Manager",
     "company": "Getyourguide",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 15,
+      "score": 25,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -23292,13 +23292,13 @@
   },
   "db705e65960b0cda": {
     "firstSeen": "2026-12-17T21:02:45.503Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "Large Enterprise Account Executive",
     "company": "Staffbase",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 15,
+      "score": 25,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -23632,13 +23632,13 @@
   },
   "9c0091272a8a9084": {
     "firstSeen": "2026-12-17T21:02:45.503Z",
-    "lastSeen": "2026-12-17T21:22:50.607Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
     "title": "AI Software Engineer",
     "company": "Ensono",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 10,
+      "score": 25,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -23758,6 +23758,1622 @@
     "v": 4,
     "match": {
       "score": 10,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "763b223fb2e055ac": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "IT Service Manager (Monitoring & Observability)",
+    "company": "Noir",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "Italian",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": {
+        "min": 100000,
+        "max": 130000,
+        "currency": "CHF",
+        "period": "year",
+        "basis": "unknown"
+      },
+      "ai": true,
+      "ai_note": "AI-driven observability automation",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "Italian",
+          "context": "Salary: CHF 100,000 - CHF 130,000 Location: Bioggio, Switzerland Languages: C1 Italian and English Candidates must live and have the right to work in Switzerlan"
+        }
+      ]
+    },
+    "match": {
+      "score": 20,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "30c9a0a12c2c8876": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Head of AI Governance & Compliance",
+    "company": "Genentech",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "unknown",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI governance leadership",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": []
+    },
+    "match": {
+      "score": 65,
+      "fit": "plausible",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "23d2e0ca18d8354d": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Head of AI Governance & Compliance",
+    "company": "Roche",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "unknown",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI governance leadership",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": []
+    },
+    "match": {
+      "score": 65,
+      "fit": "plausible",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "73f5ddf4f8876684": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager (English, German)",
+    "company": "D-ploy",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Service Delivery Manager (English, German) D-ploy is an IT and Engineering Solutions company with operations throughout the EMEA region including Switzerland, G"
+        }
+      ]
+    },
+    "match": {
+      "score": 20,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6ba5d2f63182b2a7": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior AI Program Manager",
+    "company": "tesa SE",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "unknown",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI transformation program",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 20,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "53a722fd21a9dbbb": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Program Manager (m/f/d)",
+    "company": "Liebherr-Digital Development Center GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI program management",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "dbba2860a64b4e1c": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Ai Program Manager",
+    "company": "tesa SE",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI program management",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "654218ba88f88f8e": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Ai Program Manager (m/f/d)",
+    "company": "Liebherr-Digital Development Center GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI program management",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "13b482168faa1ed9": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Program Manager (m/f/d)",
+    "company": "Liebherr",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI program management",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Your qualifications University degree in Computer Science, Business Informatics, Engineering, Business Administration, or a comparable field Experience supporti"
+        }
+      ]
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "703c766bef1e48b0": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Program Manager (m/f/d)",
+    "company": "Liebherr-Digital Development Center GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI program management",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Your qualifications University degree in Computer Science, Business Informatics, Engineering, Business Administration, or a comparable field Experience supporti"
+        }
+      ]
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b597738266cbeba7": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Transformation Manager",
+    "company": "RWE",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI transformation role",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": []
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e4084d36b9d66d15": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Transformation Manager (m/f/d)",
+    "company": "www.polarise.eu",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI enablement role",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Fluent German and English skills (C1 level in both), written and spoken."
+        }
+      ]
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "66054d517d19fdeb": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Adoption & Enablement Specialist (f/m/d)",
+    "company": "Freudenberg",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI adoption specialist",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Responsibilities: Develop and maintain practical guidance, best practices, quick-reference materials and success stories for AI-powered productivity scenarios P"
+        }
+      ]
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a90040aa332194ed": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Head of Data & AI Governance (gn)",
+    "company": "Control Expert GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI governance role",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "baa21444fb6fff72": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Head Of Data & Ai Governance (gn)",
+    "company": "Control Expert GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI governance role",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1364c58fd7f61af7": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Head of Data & AI Governance (gn)",
+    "company": "ControlExpert",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "Bulgarian",
+          "level": "preferred"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI governance role",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Head of Data & AI Governance (gn) Head of Data & AI Governance (gn) Full Time | Langenfeld (Rheinland), Deutschland | With Professional Experience Solvd Group i"
+        }
+      ]
+    },
+    "match": {
+      "score": 20,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b90fa21d5eaf5d58": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Intern Consultant AI Governance & Strategy (m/f/d)* - Inklusiver Job",
+    "company": "Unknown company",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "Bulgarian",
+          "level": "preferred"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI governance focus",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Students from countries outside the EU require a German residence-/work permit."
+        }
+      ]
+    },
+    "match": {
+      "score": 10,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1ce5d6e4f17414de": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "IT Workplace & Service Delivery Manager (m/f/d)",
+    "company": "Lease a Bike Deutschland GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "Bulgarian",
+          "level": "preferred"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "683e2c2ec005e848": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "IT Workplace & Service Delivery Manager (m/f/d)",
+    "company": "Lease a Bike Deutschland GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "Bulgarian",
+          "level": "preferred"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b36256b39afd8fa2": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager - MUC",
+    "company": "Quality & Reliability S.A.",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "Bulgarian",
+          "level": "preferred"
+        }
+      ],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "747588a8c1f58bda": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "IT Workplace & Service Delivery Manager (m/f/d) - Cloppenburg",
+    "company": "Lease a Bike Deutschland GmbH",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "82935390aba39fb8": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager (m/w/d)",
+    "company": "NTT",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Sie kommunizieren verhandlungssicher auf Deutsch und Englisch."
+        }
+      ]
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "eb35e8f34b9582c6": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager (m/w/d)",
+    "company": "NTT America, Inc.",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Sie kommunizieren verhandlungssicher auf Deutsch und Englisch."
+        }
+      ]
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "75c6301683687365": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager (m/w/d)",
+    "company": "NTT America, Inc.",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Sie kommunizieren verhandlungssicher auf Deutsch und Englisch."
+        }
+      ]
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "257e9e099893e034": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager (m/w/d)",
+    "company": "NTT America, Inc.",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Sie kommunizieren verhandlungssicher auf Deutsch und Englisch."
+        }
+      ]
+    },
+    "match": {
+      "score": 5,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3973bab656048b18": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Delivery Manager (m/w/d)",
+    "company": "NTT America, Inc.",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a11f7a40cbc170d7": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Transformation Manager (w/m/d)",
+    "company": "Flinn",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7f0f8cbe076d7b14": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior DevOps Engineer (Azure, AI Adoption) F/M/X",
+    "company": "Acuity Analytics",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 60,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "16575631a5079191": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Owner / Technical Product Owner P2P Systems",
+    "company": "Job-Room",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "* You communicate fluently in English; German is an advantage."
+        }
+      ]
+    },
+    "match": {
+      "score": 70,
+      "fit": "plausible",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "835b9787e223017e": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI & Digital Transformation Manager (m/f/d)",
+    "company": "Hochtief",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 50,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "951dc03d7019eb0e": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Director AI Transformation & Adoption (gn)",
+    "company": "Projekt 3T GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 50,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6cf63da4857f5a56": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI@Operations Program Manager (m/w/d) Job Details | komaxag",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a4cd4249a9735f0c": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Experience & Adoption Lead",
+    "company": "Lonza",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c8161315dbb1ea9a": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI & Privacy Governance Manager",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "cd0c58096b3cb164": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Technical Program Manager, AI Delivery for Public Sector & Defense, Germany",
+    "company": "Cohere",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f668c0c86aef2bff": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Program Manager – AI Strategy & Transformation (f/m/x)",
+    "company": "ZEISS",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b077a3e2a7f36288": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Technical Program Manager (AI/ML)",
+    "company": "CuspAI",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "77b0a4e0e2c3bdb2": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Director AI Transformation & Adoption (gn)",
+    "company": "Projekt 3T GmbH",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f4d0c5b6ed9f4be4": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Manager, Problem Management",
+    "company": "Solera",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a54e056b7b6d79df": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Training & Adoption Specialist (f/m/d)",
+    "company": "AVILOO",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6ba722d0d2261520": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Adoption Strategy Manager - AI Expertise",
+    "company": "SAP",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "611bc41df63153b5": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "GTM AI & Technology Adoption Manager",
+    "company": "Quantum Metric",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 45,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "47488464960da3c6": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Sr. IT Business Technology Delivery Lead (m/f/d)",
+    "company": "Clarios",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 40,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b0afd2d50d390e69": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior IT Engineer",
+    "company": "typeform",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 35,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a849c1d76d9e37d6": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "System Engineer - Telecommunications & Mobility - 6 to 12 Months Contract",
+    "company": "Belmont Lavan Ltd",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 35,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c7fe84162b5e81c0": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Teamcenter Application Support Engineer",
+    "company": "Unisys",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 35,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "6e7591342081c07e": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Support engineer (UK)",
+    "company": "Writer",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 30,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "bd9d99ccca624529": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Technical Architect & Developer – Marketing Automation",
+    "company": "Sonarsource",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "8ef30f6792078538": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Staff Product Manager - AI Agents",
+    "company": "Sonarsource",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ed9c1af056ec28e0": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Principal DevOps Engineer",
+    "company": "Cision",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "df4c06224f3a5259": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Service Operations Lead",
+    "company": "Valsoft Corporation",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b950d6d2e734bcdf": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "LLM Deployment Engineer",
+    "company": "Destinus",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "77eef0322a83278f": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "AI Enablement & Automation Engineer 80-100%",
+    "company": "Job-Room",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "139ad67813fc59c4": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Cloud Solution Architect",
+    "company": "Hsogroupbv",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "8ef0f00af6fcdd48": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Legal Counsel - Remote - UK",
+    "company": "Pencil",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7cedfa640e667d57": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Value Engineer FSI",
+    "company": "celonis",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ba506e6dda072440": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Value Engineer Automotive & Manufacturing",
+    "company": "celonis",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "c52c035415751c07": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Product Manager - Agent Experience (Fluency in French & English required)",
+    "company": "Kaluza",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ad48f9f70b922af9": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Equipment Engineering Lead",
+    "company": "Quantware",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3ffeaba5a2675ed9": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior AI Engineer – Agentic AI & Business Automation (m/f/d)",
+    "company": "autoscout24",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4bf656b7da8bf60a": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Security Engineer, Detection & Response (f/m/d)",
+    "company": "Moss",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0f2123f83ab2f387": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Machine Learning Engineer, AI Platform",
+    "company": "Smartly",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "2e29adb19cba6add": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Machine Learning Engineer for AI Engines",
+    "company": "Qonto",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "26ffccbf5e8cecad": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior VAT Accountant",
+    "company": "Norgine 2",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "b2171c732bcee78e": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Sales Director – Physical & Edge AI (Northern Europe)",
+    "company": "Axelera AI",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "bb86f85002ef2efa": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Sales Director – AI Infrastructure & Enterprise (Northern Europe)",
+    "company": "Axelera AI",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9fd29491390b4d94": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Programmatic Campaign Manager",
+    "company": "Jellyfish",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f16044e3df18aeb3": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "IT Support Engineer",
+    "company": "Alta Ares",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "05506da29086f6ae": {
+    "firstSeen": "2026-12-18T10:59:15.671Z",
+    "lastSeen": "2026-12-18T10:59:15.671Z",
+    "title": "Senior Billing & Sales Administrator (ADV)",
+    "company": "Brevo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],

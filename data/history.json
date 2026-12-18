@@ -5806,5 +5806,79 @@
         "status": "ok"
       }
     ]
+  },
+  {
+    "at": "2026-12-18T10:59:15.679Z",
+    "collected": 1144,
+    "matched": 23,
+    "new": 20,
+    "llmCalls": 26,
+    "sources": [
+      {
+        "source": "adzuna",
+        "collected": 867,
+        "status": "ok"
+      },
+      {
+        "source": "arbeitsagentur",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "arbeitnow",
+        "collected": 900,
+        "status": "ok"
+      },
+      {
+        "source": "greenhouse",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "lever",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "ashby",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "workable",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "smartrecruiters",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "recruitee",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "remotive",
+        "collected": 195,
+        "status": "ok"
+      },
+      {
+        "source": "jobicy",
+        "collected": 250,
+        "status": "ok"
+      },
+      {
+        "source": "remoteok",
+        "collected": 100,
+        "status": "ok"
+      },
+      {
+        "source": "himalayas",
+        "collected": 20,
+        "status": "ok"
+      }
+    ]
   }
 ]
