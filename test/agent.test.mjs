@@ -125,3 +125,52 @@ test('without an API key the free open model is used; a key keeps the paid provi
   assert.equal(providerName(), 'anthropic');
   for (const [k, v] of [['LLM_API_KEY', save.k], ['LLM_PROVIDER', save.p], ['LLM_MODEL', save.m]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
 });
+
+import { adFacts } from '../src/match.mjs';
+import { salaryCheck } from '../src/salary.mjs';
+import { jsonLdDescription, pageText, languageMentions } from '../src/enrich.mjs';
+
+const salaryCfg = { floorEurNetMonth: { ch: 6500, default: 4000 }, fx: { EUR: 1, CHF: 1.06 }, netFactor: { ch: 0.8, bg: 0.78, default: 0.65 } };
+
+test('model facts are normalised and English is never a demand', () => {
+  const f = adFacts({ languages: [{ language: 'German', level: 'required' }, { language: 'English', level: 'required' }, { language: 'French', level: 'nice' }],
+    work_mode: 'hybrid', salary: { min: 120000, max: 140000, currency: 'chf', period: 'year', basis: 'gross' }, ai: true, ai_note: 'LLM rollout' });
+  assert.deepEqual(f.languages_required, [{ language: 'German', level: 'required' }, { language: 'French', level: 'preferred' }]);
+  assert.equal(f.work_mode, 'hybrid');
+  assert.equal(f.salary_stated.currency, 'CHF');
+  assert.equal(f.ai, true);
+  assert.equal(adFacts({ salary: { min: null, max: null } }).salary_stated, null);
+});
+
+test('Swiss pay is checked against the Swiss floor, remote pay against the Sofia floor', () => {
+  const zurich = { country: 'ch', location: 'Zürich', work_mode: 'hybrid', salary_stated: { min: 110000, max: 130000, currency: 'CHF', period: 'year', basis: 'gross' } };
+  const r = salaryCheck(zurich, salaryCfg);
+  assert.equal(r.salary_floor, 6500);
+  assert.equal(r.salary_net_eur_month, Math.round(130000 / 12 * 1.06 * 0.8));
+  assert.equal(r.salary_check, 'meets');
+  const remote = { country: 'de', location: 'Remote', work_mode: 'remote', salary_stated: { min: 45000, max: 50000, currency: 'EUR', period: 'year', basis: 'gross' } };
+  assert.equal(salaryCheck(remote, salaryCfg).salary_floor, 4000);
+  assert.equal(salaryCheck(remote, salaryCfg).salary_check, 'below');
+  assert.equal(salaryCheck({ country: 'ch' }, salaryCfg).salary_check, 'unknown');
+});
+
+test('the JobPosting description is preferred over page chrome', () => {
+  const html = '<nav>Menu</nav><script type="application/ld+json">{"@graph":[{"@type":"JobPosting","description":"<p>Fluent German is required.</p>"}]}</script><p>Cookie banner</p>';
+  assert.equal(jsonLdDescription(html), 'Fluent German is required.');
+  assert.doesNotMatch(pageText('<nav>Menu</nav><p>Body</p><script>x()</script>'), /Menu|x\(\)/);
+});
+
+test('language mentions carry their sentence so a person can judge them', () => {
+  const m = languageMentions('We work in English. Fluent in Swedish and English, both written and spoken. Great team.');
+  assert.equal(m.length, 1);
+  assert.equal(m[0].language, 'Swedish');
+  assert.match(m[0].context, /Fluent in Swedish/);
+});
+
+test('an old model verdict without advertisement facts is scored once more', () => {
+  const job = ad();
+  const state = { [job.id]: { firstSeen: '2026-01-01', lastSeen: '2026-01-02', by: 'llm', match: { score: 70 } } };
+  assert.equal(rehydrate(job, state, { wantLlm: true }), null);
+  state[job.id].facts = { work_mode: 'remote', factsBy: 'llm' };
+  assert.equal(rehydrate(job, state, { wantLlm: true }).work_mode, 'remote');
+});
