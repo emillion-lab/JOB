@@ -52,14 +52,20 @@
   <label>Държава<select id="country"></select></label>
   <label>Източник<select id="source"></select></label>
   <label>Съвпадение<select id="fit"></select></label>
-  <label>Език в текста
+  <label>Друг език
     <select id="lang">
       <option value="">Всички</option>
-      <option value="none">Без споменат език в откъса</option>
-      <option value="de">Споменат немски</option>
-      <option value="other">Споменат друг език (не немски)</option>
-      <option value="any">Споменат какъвто и да е език</option>
+      <option value="ok">Не искат друг език</option>
+      <option value="req">Изискват друг език</option>
+      <option value="de">Немски (задължителен или желан)</option>
+      <option value="unchecked">Непроверени от модела</option>
     </select>
+  </label>
+  <label>Заплата
+    <select id="pay"><option value="">Всички</option><option value="meets">Над моя праг</option><option value="below">Под моя праг</option><option value="unknown">Не е посочена</option></select>
+  </label>
+  <label>AI в ролята
+    <select id="ai"><option value="">Всички</option><option value="yes">Само с AI</option></select>
   </label>
   <label>Мое решение
     <select id="status">
@@ -85,21 +91,16 @@
 <main>
   <div class="count"><span id="count"></span><button id="csv" type="button">Свали CSV</button></div>
   <div id="list"></div>
-  <p class="note">Описанията от източниците са съкратени. Ако в откъса не е споменат език, това не значи, че не се изисква — отвори обявата и провери.</p>
+  <p class="note">Езикът, режимът на работа и заплатата идват от модела, който е чел пълния текст на обявата. При „непроверени“ е видян само откъс — отвори обявата. Заплатата е груба сметка към евро нето на месец.</p>
 </main>
 
-<script id="embedded-note" type="text/plain"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
-const LANGS = {
-  de: ['Немски', /\b(german|deutsch\w*|deutschkenntnisse)\b/i],
-  fr: ['Френски', /\b(french|französisch\w*|francais|français)\b/i],
-  it: ['Италиански', /\b(italian|italienisch\w*|italiano)\b/i],
-  no: ['Норвежки', /\b(norwegian|norsk|norwegisch\w*)\b/i],
-  sv: ['Шведски', /\b(swedish|svenska|schwedisch\w*)\b/i],
-  nl: ['Нидерландски', /\b(dutch|nederlands|niederländisch\w*)\b/i]
-};
-const FIT = { strong: 'Силно', good: 'Добро', possible: 'Възможно', weak: 'Слабо' };
+const BG = { German: 'немски', French: 'френски', Italian: 'италиански', Swedish: 'шведски', Norwegian: 'норвежки', Dutch: 'нидерландски', Danish: 'датски', Finnish: 'фински', Polish: 'полски', Spanish: 'испански' };
+const bg = l => BG[l] || String(l).toLowerCase();
+const FIT = { strong: 'Силно', plausible: 'Правдоподобно', stretch: 'Разтягане', weak: 'Слабо', unscored: 'Само ключови думи', unrated: 'Без оценка' };
+const MODE = { remote: 'Дистанционно', hybrid: 'Хибридно', onsite: 'На място' };
+const FILTERS = ['q', 'country', 'source', 'fit', 'lang', 'pay', 'ai', 'status', 'remote', 'min', 'sort', 'isnew'];
 
 let jobs = [];
 let state = {};
@@ -112,20 +113,22 @@ function h(tag, attrs = {}, ...kids) {
     if (v === false || v == null) continue;
     if (k === 'class') el.className = v; else el.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) el.append(kid instanceof Node ? kid : String(kid ?? ''));
+  for (const kid of kids.flat()) if (kid !== '' && kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
   return el;
 }
 const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } };
 const list = v => v == null ? [] : [].concat(v).map(String).filter(Boolean);
+const eur = n => '€' + Math.round(n).toLocaleString('bg-BG');
 
+/** Model verdict when there is one; otherwise only sentences that mention a language. */
 function langInfo(j) {
-  const text = [j.title, j.description, j.reason, ...list(j.gaps), ...list(j.disqualifiers)].join(' ');
-  const found = new Set();
-  for (const [code, [, re]] of Object.entries(LANGS)) if (re.test(text)) found.add(code);
-  const adLang = j.language && !['en', 'unknown'].includes(j.language) ? j.language : null;
-  if (adLang && LANGS[adLang]) found.add(adLang);
-  return { found, adLang };
+  if (j.factsBy === 'llm') {
+    const langs = Array.isArray(j.languages_required) ? j.languages_required : [];
+    return { checked: true, required: langs.filter(l => l.level === 'required'), preferred: langs.filter(l => l.level !== 'required'), mentions: [] };
+  }
+  return { checked: false, required: [], preferred: [], mentions: Array.isArray(j.languageMentions) ? j.languageMentions : [] };
 }
+const remoteOf = j => j.work_mode ? j.work_mode === 'remote' : !!j.remote;
 
 function fillSelect(id, label, values, fmt = x => x) {
   const el = $(id);
@@ -134,27 +137,26 @@ function fillSelect(id, label, values, fmt = x => x) {
 }
 
 function passes(j) {
-  const f = {
-    q: $('q').value.trim().toLowerCase(), country: $('country').value, source: $('source').value,
-    fit: $('fit').value, lang: $('lang').value, status: $('status').value, remote: $('remote').value,
-    min: +$('min').value, isnew: $('isnew').value
-  };
-  if (f.q && !`${j.title} ${j.company} ${j.location} ${j.description}`.toLowerCase().includes(f.q)) return false;
+  const f = Object.fromEntries(FILTERS.map(id => [id, $(id).value]));
+  const q = f.q.trim().toLowerCase();
+  if (q && !`${j.title} ${j.company} ${j.location} ${j.description}`.toLowerCase().includes(q)) return false;
   if (f.country && j.country !== f.country) return false;
   if (f.source && j.source !== f.source) return false;
   if (f.fit && j.fit !== f.fit) return false;
-  if ((j.score || 0) < f.min) return false;
-  if (f.remote === 'yes' && !j.remote) return false;
-  if (f.remote === 'no' && j.remote) return false;
+  if ((j.score || 0) < +f.min) return false;
+  if (f.remote === 'yes' && !remoteOf(j)) return false;
+  if (f.remote === 'no' && remoteOf(j)) return false;
   if (f.isnew === 'yes' && !j.isNew) return false;
+  if (f.ai === 'yes' && !j.ai) return false;
+  if (f.pay && (j.salary_check || 'unknown') !== f.pay) return false;
   const st = state[j.id] || '';
   if (f.status === 'open' && st) return false;
   if (f.status && f.status !== 'open' && st !== f.status) return false;
-  const { found } = j._lang;
-  if (f.lang === 'none' && found.size) return false;
-  if (f.lang === 'de' && !found.has('de')) return false;
-  if (f.lang === 'other' && ![...found].some(c => c !== 'de')) return false;
-  if (f.lang === 'any' && !found.size) return false;
+  const L = j._lang;
+  if (f.lang === 'ok' && !(L.checked && !L.required.length)) return false;
+  if (f.lang === 'req' && !L.required.length) return false;
+  if (f.lang === 'de' && ![...L.required, ...L.preferred, ...L.mentions].some(x => x.language === 'German')) return false;
+  if (f.lang === 'unchecked' && L.checked) return false;
   return true;
 }
 
@@ -165,36 +167,46 @@ function sorter() {
   return (a, b) => (b.score || 0) - (a.score || 0);
 }
 
+function badges(j) {
+  const out = [];
+  const L = j._lang;
+  if (j.isNew) out.push(h('span', { class: 'b new' }, 'Нова'));
+  if (j.fit) out.push(h('span', { class: 'b' }, FIT[j.fit] || j.fit));
+  for (const l of L.required) out.push(h('span', { class: 'b lang' }, `${bg(l.language)}: задължителен`));
+  for (const l of L.preferred) out.push(h('span', { class: 'b warn' }, `${bg(l.language)}: желан`));
+  if (L.checked && !L.required.length && !L.preferred.length) out.push(h('span', { class: 'b ok' }, 'Друг език не се иска'));
+  if (!L.checked) {
+    for (const m of L.mentions) out.push(h('span', { class: 'b warn', title: m.context }, `споменат ${bg(m.language)}`));
+    out.push(h('span', { class: 'b' }, 'Езикът не е проверен — отвори обявата'));
+  }
+  if (j.work_mode && MODE[j.work_mode]) out.push(h('span', { class: 'b' + (j.work_mode === 'remote' ? ' ok' : '') }, MODE[j.work_mode] + (j.remote_region ? ` (${j.remote_region})` : '')));
+  else if (j.remote) out.push(h('span', { class: 'b ok' }, 'Дистанционно'));
+  if (j.salary_check === 'meets') out.push(h('span', { class: 'b ok' }, `≈ ${eur(j.salary_net_eur_month)} нето/мес · праг ${eur(j.salary_floor)}`));
+  else if (j.salary_check === 'below') out.push(h('span', { class: 'b lang' }, `≈ ${eur(j.salary_net_eur_month)} нето/мес · под прага ${eur(j.salary_floor)}`));
+  else out.push(h('span', { class: 'b' }, 'Заплата: не е посочена'));
+  if (j.ai) out.push(h('span', { class: 'b new' }, 'AI' + (j.ai_note ? ': ' + j.ai_note : '')));
+  if (j.country) out.push(h('span', { class: 'b' }, String(j.country).toUpperCase()));
+  if (j.source) out.push(h('span', { class: 'b' }, j.source));
+  return out;
+}
+
 function card(j) {
   const url = safeUrl(j.url);
-  const { found, adLang } = j._lang;
   const st = state[j.id] || '';
-  const badges = [];
-  if (j.isNew) badges.push(h('span', { class: 'b new' }, 'Нова'));
-  if (j.fit) badges.push(h('span', { class: 'b' }, FIT[j.fit] || j.fit));
-  for (const c of found) badges.push(h('span', { class: 'b lang' }, `${LANGS[c][0]} в текста`));
-  if (adLang && !LANGS[adLang]) badges.push(h('span', { class: 'b lang' }, `Обява на „${adLang}“`));
-  if (!found.size) badges.push(h('span', { class: 'b warn' }, 'Език: не е споменат в откъса'));
-  if (j.remote) badges.push(h('span', { class: 'b ok' }, 'Дистанционно'));
-  if (j.country) badges.push(h('span', { class: 'b' }, String(j.country).toUpperCase()));
-  if (j.source) badges.push(h('span', { class: 'b' }, j.source));
-  if (j.salary_text) badges.push(h('span', { class: 'b' }, j.salary_text));
-
   const sel = h('select', { 'aria-label': 'Решение' },
     ...[['', 'Без решение'], ['saved', 'Запази'], ['applied', 'Кандидатствано'], ['rejected', 'Отхвърли']]
       .map(([v, t]) => h('option', { value: v, selected: v === st ? 'selected' : false }, t)));
-  sel.addEventListener('change', () => { state[j.id] = sel.value; if (!sel.value) delete state[j.id]; saveState(); render(); });
+  sel.addEventListener('change', () => { if (sel.value) state[j.id] = sel.value; else delete state[j.id]; saveState(); render(); });
 
+  const L = j._lang;
   const matched = list(j.matched), gaps = list(j.gaps), dq = list(j.disqualifiers);
-  const more = (matched.length || gaps.length || dq.length || j.reason || j.next_action || j.description)
-    ? h('details', {}, h('summary', {}, 'Повече'),
-        j.reason && h('p', {}, j.reason),
-        matched.length ? h('div', {}, 'Съвпада: ', h('ul', {}, matched.map(x => h('li', {}, x)))) : '',
-        gaps.length ? h('div', {}, 'Липсва: ', h('ul', {}, gaps.map(x => h('li', {}, x)))) : '',
-        dq.length ? h('div', {}, 'Пречи: ', h('ul', {}, dq.map(x => h('li', {}, x)))) : '',
-        j.next_action && h('p', {}, 'Следваща стъпка: ' + j.next_action),
-        j.description && h('p', { class: 'note' }, j.description))
-    : '';
+  const more = h('details', {}, h('summary', {}, 'Повече'),
+    L.mentions.length ? h('div', {}, 'Изречения за език: ', h('ul', {}, L.mentions.map(m => h('li', {}, m.context)))) : '',
+    j.reason ? h('p', {}, j.reason) : '',
+    matched.length ? h('div', {}, 'Съвпада: ', h('ul', {}, matched.map(x => h('li', {}, x)))) : '',
+    gaps.length ? h('div', {}, 'Липсва: ', h('ul', {}, gaps.map(x => h('li', {}, x)))) : '',
+    dq.length ? h('div', {}, 'Пречи: ', h('ul', {}, dq.map(x => h('li', {}, x)))) : '',
+    j.description ? h('p', { class: 'note' }, (j.fullText ? 'Пълен текст: ' : 'Откъс: ') + j.description.slice(0, 1500)) : '');
 
   return h('div', { class: 'job' + (st === 'rejected' ? ' rejected' : '') },
     h('div', { class: 'top' },
@@ -202,7 +214,7 @@ function card(j) {
       h('div', {},
         h('p', { class: 'title' }, j.title || '(без заглавие)'),
         h('div', { class: 'meta' }, [j.company, j.location, j.posted ? String(j.posted).slice(0, 10) : ''].filter(Boolean).join(' · ')))),
-    h('div', { class: 'badges' }, badges),
+    h('div', { class: 'badges' }, badges(j)),
     h('div', { class: 'acts' },
       url ? h('a', { class: 'open', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Отвори обявата ↗') : h('span', { class: 'b warn' }, 'Няма валиден линк'),
       sel),
@@ -218,8 +230,12 @@ function render() {
 
 function toCsv() {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const rows = [['score', 'title', 'company', 'location', 'country', 'source', 'posted', 'languages_in_text', 'status', 'url']];
-  for (const j of render.shown || []) rows.push([j.score, j.title, j.company, j.location, j.country, j.source, j.posted, [...j._lang.found].join('+'), state[j.id] || '', j.url]);
+  const rows = [['score', 'title', 'company', 'location', 'country', 'work_mode', 'languages_required', 'languages_preferred', 'net_eur_month', 'salary_check', 'ai', 'status', 'url']];
+  for (const j of render.shown || []) {
+    const L = j._lang;
+    rows.push([j.score, j.title, j.company, j.location, j.country, j.work_mode || '', L.required.map(x => x.language).join('+'),
+      L.preferred.map(x => x.language).join('+'), j.salary_net_eur_month ?? '', j.salary_check || 'unknown', j.ai ? 'yes' : '', state[j.id] || '', j.url]);
+  }
   const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = h('a', { href: URL.createObjectURL(blob), download: 'job-list.csv' });
   document.body.append(a); a.click(); a.remove();
@@ -238,9 +254,7 @@ async function init() {
   fillSelect('country', 'Всички', jobs.map(j => j.country), c => String(c).toUpperCase());
   fillSelect('source', 'Всички', jobs.map(j => j.source));
   fillSelect('fit', 'Всички', jobs.map(j => j.fit), f => FIT[f] || f);
-  for (const id of ['q', 'country', 'source', 'fit', 'lang', 'status', 'remote', 'min', 'sort', 'isnew']) {
-    $(id).addEventListener(id === 'q' ? 'input' : 'change', render);
-  }
+  for (const id of FILTERS) $(id).addEventListener(id === 'q' ? 'input' : 'change', render);
   $('csv').addEventListener('click', toCsv);
   render();
 }
