@@ -1,0 +1,55 @@
+name: Build JOB Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android-apk.yml'
+permissions:
+  contents: write   # to publish the APK as a release asset
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Install Android SDK platform
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JOB-Browser-debug-APK
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      # A release asset downloads on the phone without a GitHub login, unlike an artifact.
+      # Stable link: https://github.com/emillion-lab/JOB/releases/latest/download/JOB-Browser.apk
+      - name: Publish as release
+        if: github.ref == 'refs/heads/main'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" android-app/app/build.gradle)
+          TAG="android-v${VERSION}"
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk JOB-Browser.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" JOB-Browser.apk --clobber
+          else
+            gh release create "$TAG" JOB-Browser.apk --title "JOB Browser ${VERSION}" \
+              --notes "Debug build from ${GITHUB_SHA::7}. Not a Play Store release. Not yet tested on a device."
+          fi
