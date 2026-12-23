@@ -14979,13 +14979,13 @@
   },
   "36e3f876f520fb90": {
     "firstSeen": "2026-10-30T11:26:05.564Z",
-    "lastSeen": "2026-10-30T11:26:05.564Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Senior iOS Developer (f/m/d)",
     "company": "adjoe",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 10,
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -25407,7 +25407,7 @@
   },
   "b950d6d2e734bcdf": {
     "firstSeen": "2026-12-18T10:59:15.671Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "LLM Deployment Engineer",
     "company": "Destinus",
     "by": "prefilter",
@@ -25424,7 +25424,7 @@
   },
   "77eef0322a83278f": {
     "firstSeen": "2026-12-18T10:59:15.671Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "AI Enablement & Automation Engineer 80-100%",
     "company": "Job-Room",
     "by": "prefilter",
@@ -26261,7 +26261,7 @@
   },
   "fbdeb50b22c3c8c6": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Nexthink Experience Delivery Lead",
     "company": "Unisys",
     "by": "prefilter",
@@ -26278,7 +26278,7 @@
   },
   "1a405802ebac1918": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Incident and Escalations Manager 3 - US-West",
     "company": "Datadog",
     "by": "prefilter",
@@ -26295,7 +26295,7 @@
   },
   "5f8ae49ed8723956": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Senior Incident and Escalations Manager",
     "company": "Datadog",
     "by": "prefilter",
@@ -26312,7 +26312,7 @@
   },
   "93865b7f3c0e54d2": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Developer Advocate - Service Management",
     "company": "Datadog",
     "by": "prefilter",
@@ -26329,7 +26329,7 @@
   },
   "f1885b45aec2d666": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Senior Enablement Program Associate - Technical Solutions Enablement",
     "company": "Datadog",
     "by": "prefilter",
@@ -26346,7 +26346,7 @@
   },
   "30a06f931ff5699c": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Senior Product Manager, Chat, Video, and Collaboration Integrations",
     "company": "Datadog",
     "by": "prefilter",
@@ -26754,7 +26754,7 @@
   },
   "a5fd83634931c1f8": {
     "firstSeen": "2026-12-22T12:44:06.992Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Director, AI Solutions - Sales",
     "company": "Five9",
     "by": "prefilter",
@@ -26771,7 +26771,7 @@
   },
   "4ec49dddefdd9e0b": {
     "firstSeen": "2026-12-22T12:44:06.992Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Regional HR Manager",
     "company": "Act",
     "by": "prefilter",
@@ -26856,7 +26856,7 @@
   },
   "59a304ae09281795": {
     "firstSeen": "2026-12-22T12:44:06.992Z",
-    "lastSeen": "2026-12-22T12:44:06.992Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
     "title": "Backend Engineer, GenAI Platform",
     "company": "DPG Media",
     "by": "prefilter",
@@ -26961,6 +26961,397 @@
     "lastSeen": "2026-12-22T12:44:06.992Z",
     "title": "Agentic AI Software Engineer",
     "company": "Machine Learning Reply",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "e97801bc3145b508": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "IT O&M Service Delivery Manager",
+    "company": "General Dynamics Information Technology",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "+ **Must be able to meet German TESA requirements.** A bachelor's degree plus 3 years of recent specialized experience, OR; An associates degree plus 7 years of"
+        }
+      ]
+    },
+    "match": {
+      "score": 20,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1fe50985064937f4": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Senior AI Adoption Consultant",
+    "company": "nice",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI adoption focus",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 15,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d6af6ca499c95b37": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Digital Customer Success Operations Manager – AI & Automation- Switzerland & Austria (m/f/d)",
+    "company": "Matrix42",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [
+        {
+          "language": "German",
+          "level": "required"
+        }
+      ],
+      "work_mode": "hybrid",
+      "remote_region": "worldwide",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI‑enabled automation",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "Fluency in English and German ."
+        }
+      ]
+    },
+    "match": {
+      "score": 30,
+      "fit": "stretch",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "075b303497adb03d": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Service Level Manager (SLAs, KPIs, ITSM, ITIL) for NATO with security clearance",
+    "company": "WLG",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": []
+    },
+    "match": {
+      "score": 18,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "a76b97e5693430ce": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "(Senior) IT Support Specialist",
+    "company": "Lyft",
+    "by": "llm",
+    "v": 4,
+    "facts": {
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": false,
+      "ai_note": "",
+      "factsBy": "llm",
+      "languageMentions": []
+    },
+    "match": {
+      "score": 12,
+      "fit": "weak",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ab01054b798d00ce": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Senior Global Mobility and Immigration Specialist",
+    "company": "Instacart",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 35,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "eb13f04aeaa51cb7": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Incident and Security Operations Lead",
+    "company": "Xsolla",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 35,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "0b6ba0b42fe3c0b1": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "IT Support Engineer",
+    "company": "Nsc Global",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 30,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3db7f534cbf42466": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "IT Support Engineer",
+    "company": "Nsc Global",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 30,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3e46250c903b6744": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "IT Support Engineer",
+    "company": "Nsc Global",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 30,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ef89805d8bfa148d": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Identity & Access Management Engineer",
+    "company": "Sonarsource",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "69d1d53bd7aa215a": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Senior Business Transformation Advisor - Planning & Materials Management",
+    "company": "Intersnack Group GmbH & Co. KG",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1756bae540cd29f3": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "IT Business Process Engineer (AMOS)",
+    "company": "OnTarget Communications",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "ce461fbaa1585695": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Senior In Store Marketing Manager",
+    "company": "OLIVER",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1433ca3d6c68ab2f": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Senior/Lead Python Engineer - Remote (UK)",
+    "company": "Mimica",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "de50794d4970c578": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "AI4ENG Data Quality Analyst",
+    "company": "Mistral.ai",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "18a541eb3db4def7": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Senior Software Engineer (f/m/d)- AI Services",
+    "company": "Luware",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7e23a1b23b4e8498": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "Technical Product Owner (f/m/d)",
+    "company": "adjoe",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f82f5d792c11c80a": {
+    "firstSeen": "2026-12-23T12:21:57.313Z",
+    "lastSeen": "2026-12-23T12:21:57.313Z",
+    "title": "AI & IT specialist (x/f/m)",
+    "company": "NewClimate Institute",
     "by": "prefilter",
     "v": 4,
     "match": {

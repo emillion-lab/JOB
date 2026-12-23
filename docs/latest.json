@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:44:06.999Z",
+  "generatedAt": "2026-12-23T12:21:57.320Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 837,
+      "collected": 826,
       "status": "ok"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 715,
+      "collected": 706,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "source": "ashby",
-      "collected": 61,
+      "collected": 58,
       "status": "ok"
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "source": "remotive",
-      "collected": 195,
+      "collected": 180,
       "status": "ok"
     },
     {
@@ -109,7 +109,7 @@
     },
     {
       "source": "remoteok",
-      "collected": 99,
+      "collected": 100,
       "status": "ok"
     },
     {
@@ -128,34 +128,34 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 1509,
-  "totalBeforeLanguageFilter": 2331,
+  "totalCollected": 1573,
+  "totalBeforeLanguageFilter": 2321,
   "byLanguage": {
-    "de": 659,
-    "en": 1503,
-    "unknown": 6,
-    "no": 51,
-    "fr": 112
+    "de": 608,
+    "en": 1562,
+    "unknown": 11,
+    "no": 60,
+    "fr": 80
   },
-  "totalScored": 28,
-  "llmScored": 4,
+  "totalScored": 31,
+  "llmScored": 5,
   "llm": {
     "provider": "openai",
     "batches": 1,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 4,
+    "sentToModel": 5,
     "floor": 40
   },
-  "totalMatched": 9,
-  "totalNew": 1,
+  "totalMatched": 8,
+  "totalNew": 0,
   "jobs": [
     {
       "title": "AI Transformation Manager (f/m/d)",
       "company": "Hitachi",
       "location": "Schweiz",
       "remote": false,
-      "description": "Location: Zurich, Zurich, Switzerland Job ID: R0147574 Date Posted: 2026-12-21 Company Name: HITACHI ENERGY LTD Profession (Job Category): Project/Program Management Job Schedule: Full time Remote: No Job Description: The opportunity At Hitachi Energy, we are looking for an AI Transformation Manager to drive the implementation and adoption of Artificial Intelligence (AI) technologies across our Service Unit in Switzerland. In this role, you will lead our AI transformation initiatives, turning innovative ideas into practical business solutions that improve operational efficiency, drive growth and enhance customer experience. Working closely with business stakeholders, IT and Digital teams, and AI experts across Hitachi Energy, you will play a key role in shaping our AI journey and delivering measurable business value. This is an exciting opportunity for a proactive and forward-thinking professional who combines strategic thinking with hands-on experience and a passion for driving digital transformation. How you’ll make an impact Lead AI transformation initiatives across our Service Units in Switzerland, collaborating with business stakeholders and AI experts across Hitachi Energy Identify and develop AI use cases that improve productivity, process quality, automation and access to knowledge Build and manage a pipeline of AI projects, prioritizing initiatives based on business value, strategic relevance and feasibility Drive AI and automation projects from initial concept and process analysis through prototyping, testing, implementation and continuous improvement Define success criteria, monitor project outcomes and ensure AI solutions deliver measurable business value Ensure AI applications comply with internal requirements for cybersecurity, data protection, data governance and ethical standards Act as a key contact for AI-related topics, connecting business teams with IT, Digital and AI stakeholders across the organization Promote AI adoption, strengthen AI capabilities across the organization and support the development of effective data governance practices Your background Bachelor's or Master's degree in Engineering, Business, Economics, Information Technology or a related field, or equivalent practical experience Min. 3 years in experience Hands-on experience with generative AI tools such as Microsoft Copilot, Copilot Studio, Claude or similar enterprise AI solutions Strong understanding of AI technologies, business processes and automation, with experience translating business needs into practical AI solutions Experience with process automation platforms such as Microsoft Power Automate, Power Apps or comparable tools Basic programming knowledge and experience with API integrations; hands-on experience developing AI prototypes or implementing digital solutions is an advantage Strong project management, stakeholder management and communication skills, combined with a structured approach to problem-solving Proactive and independent working style, with an operational excellence mindset and the ability to drive change across different business functions Fluent in English; German language skills and knowledge of the energy industry or Service business are an advantage More about us Our flexible working practices help you optimize personal and business performance while creating an environment where all employees can develop their skills and grow. Accessibility and reasonable accommodation Qualified individuals with a disability may request a reasonable accommodation if you are unable or limited in your ability to use or access the Hitachi Energy career site as a result of your disability. You may request reasonable accommodations by completing a general inquiry form on our website. Please include your contact information and specific details about your required accommodation to support you during the job application process. This is solely for job seekers with disabilities requiring accessibility assistance or an accommodation in the job application process. Messages left for other purposes will not receive a response. Use of Al and automated tools in recruitment As part of our recruitment process, Hitachi Energy uses digital and automated tools, including Al-supported solutions, to assist with activities such as application screening, job matching, and interview scheduling. These tools are designed to support our recruiters and do not replace human decision-making. Candidate data is processed in accordance with applicable data protection and employment laws as well as Hitachi's Global Data Privacy Notice. Background Screening and Security Checks As part of the hiring process, Hitachi Energy conducts pre-employment background checks that may include verification of employment history, education, criminal records, and other relevant information, in accordance with applicable laws. For certain roles—particularly those involving access to sensitive information, financial responsibilities, client data, regulated environments, or security-sensitive functions—additional or more comprehensive background or security screenings may be required. These may include, but are not limited to, enhanced criminal history checks, credit history reviews (where legally permissible), sanctions screening, or other due diligence measures aligned with the responsibilities of the position. The scope and depth of any background or security review will be determined based on the nature of the role and business necessity, and will always be conducted in compliance with applicable federal, state, and local laws. Candidates will be notified and, where required, asked to provide consent prior to the initiation of any such checks.",
+      "description": "Location: Zurich, Zurich, Switzerland Job ID: R0147574 Date Posted: 2026-12-21 Company Name: HITACHI ENERGY LTD Profession (Job Category): Project/Program Management Job Schedule: Full time Remote: No Job Description: The opportunity At Hitachi Energy, we are looking for an AI Transformation Manager to drive the implementation and adoption of Artificial Intelligence (AI) technologies across our Service Unit in Switzerland. In this role, you will lead our AI transformation initiatives, turning i…",
       "url": "https://www.adzuna.ch/details/6016539164?utm_medium=api&utm_source=8209e0ff",
       "salary_min": null,
       "salary_max": null,
@@ -170,15 +170,6 @@
       "sources": [
         "adzuna"
       ],
-      "isNew": true,
-      "fullText": true,
-      "adLanguage": "en",
-      "languageMentions": [
-        {
-          "language": "German",
-          "context": "3 years in experience Hands-on experience with generative AI tools such as Microsoft Copilot, Copilot Studio, Claude or similar enterprise AI solutions Strong u"
-        }
-      ],
       "score": 85,
       "fit": "strong",
       "matched": [],
@@ -186,7 +177,6 @@
       "disqualifiers": [],
       "reason": "",
       "next_action": "",
-      "scoredBy": "llm",
       "languages_required": [],
       "work_mode": "onsite",
       "remote_region": "",
@@ -194,6 +184,15 @@
       "ai": true,
       "ai_note": "AI transformation across service units",
       "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "3 years in experience Hands-on experience with generative AI tools such as Microsoft Copilot, Copilot Studio, Claude or similar enterprise AI solutions Strong u"
+        }
+      ],
+      "firstSeen": "2026-12-22T12:44:06.992Z",
+      "isNew": false,
       "salary_check": "unknown",
       "salary_net_eur_month": null,
       "salary_floor": 6500,
@@ -246,49 +245,6 @@
       "salary_net_eur_month": null,
       "salary_floor": 6500,
       "keywordScore": 55
-    },
-    {
-      "title": "AI Experience & Adoption Lead",
-      "company": "Lonza",
-      "location": "Schweiz",
-      "remote": false,
-      "description": "The actual location of this job is in Basel, Switzerland. Relocation assistance is available for eligible candidates and their families, if needed. Every day, our teams across the world work together to turn scientific breakthroughs into life-changing medicines that reach up to 100 million patients a year. Lonza is a place where people can make a unique impact, grow their careers and belong. This is an office‑first role. Working together in person supports close, real‑time collaboration and tea…",
-      "url": "https://www.adzuna.ch/details/6005749298?utm_medium=api&utm_source=8209e0ff",
-      "salary_min": 5200,
-      "salary_max": 5200,
-      "salary_text": null,
-      "posted": "2026-12-16T05:01:37.000Z",
-      "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "6005749298",
-      "query": "ai adoption",
-      "id": "a4cd4249a9735f0c",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 78,
-      "fit": "plausible",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "languages_required": [],
-      "work_mode": "hybrid",
-      "remote_region": "",
-      "salary_stated": null,
-      "ai": true,
-      "ai_note": "focus on AI adoption and transformation",
-      "factsBy": "llm",
-      "fullText": true,
-      "languageMentions": [],
-      "firstSeen": "2026-12-18T10:59:15.671Z",
-      "isNew": false,
-      "salary_check": "unknown",
-      "salary_net_eur_month": null,
-      "salary_floor": 6500,
-      "keywordScore": 45
     },
     {
       "title": "AI Transformation Manager E-Commerce (m/w/d)",
