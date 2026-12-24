@@ -197,3 +197,24 @@ test('Teamtailor authorized RSS yields job link and employer', () => {
   assert.equal(jobs[0].company, 'Example');
   assert.equal(jobs[0].url, 'https://example.teamtailor.com/jobs/25');
 });
+
+test('jobswithoutgerman cards give title, employer, city, language label and date', async () => {
+  const { parseJobsWithoutGerman } = await import('../src/sources/jobswithoutgerman.mjs');
+  const html = `
+    <article><a href="https://www.jobswithoutgerman.de/job/team-lead-invoices-blp-digital-b6a66aa0/">Team Lead - Invoices</a>
+      <a href="https://www.jobswithoutgerman.de/employer/blp-digital/">BLP Digital</a>
+      <a href="https://www.jobswithoutgerman.de/jobs/zurich/">Zurich</a> No German asked for <span>New</span> First seen 24 Dec</article>
+    <article><a href="/job/it-project-manager-crypto-finance-be25/"><img alt=""></a><a href="/job/it-project-manager-crypto-finance-be25/">IT Project Manager</a>
+      <a href="/employer/crypto-finance/">Crypto Finance</a>
+      <a href="/jobs/zurich/">Zürich</a><a href="/jobs/remote/">Remote</a> English works, German helps First seen 23 Dec</article>`;
+  const jobs = parseJobsWithoutGerman(html, new Date('2026-12-24T12:00:00Z'));
+  assert.equal(jobs.length, 2);
+  assert.equal(jobs[0].company, 'BLP Digital');
+  assert.match(jobs[0].description, /No German asked for/);
+  assert.equal(jobs[0].posted.slice(0, 10), '2026-12-24');
+  assert.equal(jobs[1].title, 'IT Project Manager');
+  assert.equal(jobs[1].remote, true);
+  assert.equal(jobs[1].country, 'ch');
+  assert.match(jobs[1].description, /English works, German helps/);
+  assert.deepEqual(parseJobsWithoutGerman('<html>nothing</html>'), []);
+});
