@@ -86,7 +86,8 @@
     "ashby": {
       "enabled": true,
       "boards": [
-        "ashby"
+        "ashby",
+        "mistral.ai"
       ]
     },
     "workable": {
@@ -125,6 +126,10 @@
     "teamtailor": {
       "enabled": true,
       "feeds": []
+    },
+    "jobswithoutgerman": {
+      "enabled": true,
+      "pages": 10
     }
   },
   "salary": {
