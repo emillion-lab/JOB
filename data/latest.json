@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:21:57.320Z",
+  "generatedAt": "2026-12-24T11:04:46.350Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 826,
+      "collected": 865,
       "status": "ok"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 706,
+      "collected": 698,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "source": "ashby",
-      "collected": 58,
+      "collected": 347,
       "status": "ok"
     },
     {
@@ -126,25 +126,31 @@
       "source": "teamtailor",
       "collected": 0,
       "status": "ok"
+    },
+    {
+      "source": "jobswithoutgerman",
+      "collected": 0,
+      "status": "error: page 1 not reachable"
     }
   ],
-  "totalCollected": 1573,
-  "totalBeforeLanguageFilter": 2321,
+  "totalCollected": 1726,
+  "totalBeforeLanguageFilter": 2513,
   "byLanguage": {
-    "de": 608,
-    "en": 1562,
+    "de": 643,
+    "en": 1715,
     "unknown": 11,
-    "no": 60,
-    "fr": 80
+    "no": 65,
+    "fr": 78,
+    "it": 1
   },
-  "totalScored": 31,
-  "llmScored": 5,
+  "totalScored": 36,
+  "llmScored": 7,
   "llm": {
     "provider": "openai",
-    "batches": 1,
+    "batches": 2,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 5,
+    "sentToModel": 7,
     "floor": 40
   },
   "totalMatched": 8,
