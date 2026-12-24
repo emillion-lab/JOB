@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:07:56.207Z",
+  "generatedAt": "2026-12-24T12:30:27.953Z",
   "settings": {
     "markets": [
       {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 698,
+      "collected": 697,
       "status": "ok"
     },
     {
@@ -133,78 +133,29 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 1842,
-  "totalBeforeLanguageFilter": 2629,
+  "totalCollected": 1840,
+  "totalBeforeLanguageFilter": 2624,
   "byLanguage": {
-    "de": 643,
-    "en": 1731,
+    "de": 641,
+    "en": 1729,
     "unknown": 111,
     "no": 65,
-    "fr": 78,
+    "fr": 77,
     "it": 1
   },
-  "totalScored": 29,
-  "llmScored": 1,
+  "totalScored": 28,
+  "llmScored": 0,
   "llm": {
-    "provider": "openai",
-    "batches": 1,
+    "provider": "",
+    "batches": 0,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 1,
+    "sentToModel": 0,
     "floor": 40
   },
   "totalMatched": 9,
-  "totalNew": 1,
+  "totalNew": 0,
   "jobs": [
-    {
-      "title": "Client Engagement Manager - AI-Driven Transformation & Process Intelligence ( (Pharma/Life-Sciences)",
-      "company": "Celonis",
-      "location": "Zürich",
-      "remote": false,
-      "description": "Client Engagement Manager - AI-Driven… – Celonis Skip to the listings Client Engagement Manager - AI-Driven Transformation & Process Intelligence ( (Pharma/Life-Sciences). Celonis · Zürich, Switzerland. No German asked for . From the advert The Client Value Partner, your role is a key addition to our broader Value Engineering team and will play a crucial role in Celonis’ growth strategy. As a CVP, you will spearhead our mission of AI-driven business transformations with our most strategic customers. You will lead extensive teams of…. This is a short extract, not the whole advert. The full posting is on Celonis's own site.. . Why this is labelled \"No German asked for\". This role is advertised in English and does not ask for German anywhere in the advert. That usually means none is needed — but the advert does not say so outright, so neither do we.. We read the whole advert, not only the extract above. It is written in English.. It does not ask for German at any level.. It does not name German as a plus either.. Read on Celonis' own job board, most recently on 24 Dec 2026 .. How this list is made &middot; What the three labels mean . More Engineering & IT jobs in Zurich. IT Project Manager Crypto Finance · English works, German helps . Head of Product Cradle · No German asked for . Software Engineer - Expenses Team BLP Digital · No German asked for . Senior PCB Design Engineer Destinus · No German asked for . All 124 &rarr; Before you apply: working in Switzerland. Permits, pay and tax: working in Switzerland, in plain English . Something wrong with this listing?. If this role asks for German, the label looks wrong, the link is broken, or the job has been filled — tell us and we'll fix it or take it down. Employers don't have to give a reason.. Report this listing What we can help with . Jobs without German is not involved in hiring and takes no applications. This role was advertised by Celonis; we found it on their own job board and labelled how the advert talks about German.. Apply on Celonis' site &rarr; Opens in a new tab, so this page stays where it is. Applications happen on the employer's site — never here.. . . The facts. Employer Celonis . Where Zürich, Switzerland . German No German asked for . Kind of work Engineering & IT . First seen here 9 Dec 2026 &middot; up for 15 days . Last checked 24 Dec 2026 . . More at Celonis. 16 adverts in English right now, in Munich, Aachen and Zurich. We have been reading their job board since 30 Aug 2026 .. Working Student - Query Engine / Database Systems English works, German helps . Working Student - Master's Thesis in Process Intelligence English works, German helps . Associate Principal Product Manager, Process Management English works, German helps . All 16 at Celonis &rarr; . Elsewhere. Zurich 193 . Engineering & IT 1,672 . . . . Back to top",
-      "url": "https://www.jobswithoutgerman.de/job/client-engagement-manager-ai-driven-transformation-process-intelligence-pharma-l-8228381003/",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-09T00:00:00.000Z",
-      "language": "unknown",
-      "country": "ch",
-      "source": "jobswithoutgerman",
-      "sourceId": "client-engagement-manager-ai-driven-transformation-process-intelligence-pharma-l-8228381003",
-      "query": null,
-      "id": "6f59edc25aff729a",
-      "sources": [
-        "jobswithoutgerman"
-      ],
-      "isNew": true,
-      "fullText": true,
-      "adLanguage": "en",
-      "languageMentions": [
-        {
-          "language": "German",
-          "context": "No German asked for ."
-        }
-      ],
-      "score": 70,
-      "fit": "plausible",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "scoredBy": "llm",
-      "languages_required": [],
-      "work_mode": "onsite",
-      "remote_region": "",
-      "salary_stated": null,
-      "ai": true,
-      "ai_note": "AI-driven business transformation",
-      "factsBy": "llm",
-      "salary_check": "unknown",
-      "salary_net_eur_month": null,
-      "salary_floor": 6500,
-      "keywordScore": 40
-    },
     {
       "title": "AI Transformation Manager (f/m/d)",
       "company": "Hitachi",
@@ -396,6 +347,54 @@
       "salary_net_eur_month": null,
       "salary_floor": 6500,
       "keywordScore": 55
+    },
+    {
+      "title": "Client Engagement Manager - AI-Driven Transformation & Process Intelligence ( (Pharma/Life-Sciences)",
+      "company": "Celonis",
+      "location": "Zürich",
+      "remote": false,
+      "description": "Language label (jobswithoutgerman.de): No German asked for Engineering & IT AI & machine. Celonis · Zürich , Switzerland No German asked for Engineering & IT AI & machine learning First seen 9 Dec A",
+      "url": "https://www.jobswithoutgerman.de/job/client-engagement-manager-ai-driven-transformation-process-intelligence-pharma-l-8228381003/",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_text": null,
+      "posted": "2026-12-09T00:00:00.000Z",
+      "language": "unknown",
+      "country": "ch",
+      "source": "jobswithoutgerman",
+      "sourceId": "client-engagement-manager-ai-driven-transformation-process-intelligence-pharma-l-8228381003",
+      "query": null,
+      "id": "6f59edc25aff729a",
+      "sources": [
+        "jobswithoutgerman"
+      ],
+      "score": 70,
+      "fit": "plausible",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": "",
+      "languages_required": [],
+      "work_mode": "onsite",
+      "remote_region": "",
+      "salary_stated": null,
+      "ai": true,
+      "ai_note": "AI-driven business transformation",
+      "factsBy": "llm",
+      "fullText": true,
+      "languageMentions": [
+        {
+          "language": "German",
+          "context": "No German asked for ."
+        }
+      ],
+      "firstSeen": "2026-12-24T11:07:56.199Z",
+      "isNew": false,
+      "salary_check": "unknown",
+      "salary_net_eur_month": null,
+      "salary_floor": 6500,
+      "keywordScore": 40
     },
     {
       "title": "Head of AI Governance & Compliance",
