@@ -1,4 +1,4 @@
-import { getText, clean, sleep, warn } from '../lib.mjs';
+import { clean, sleep, warn } from '../lib.mjs';
 import { toJob } from '../normalize.mjs';
 
 /**
@@ -63,24 +63,39 @@ export function parseJobsWithoutGerman(html, now = new Date()) {
   return jobs;
 }
 
+/** Own fetch so a refusal shows up as "HTTP 403" in the run stats instead of a bare null. */
+async function page(url) {
+  const r = await fetch(url, {
+    headers: { 'user-agent': 'universal-career-agent/0.7', accept: 'text/html,application/xhtml+xml', 'accept-language': 'en' },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status} for ${new URL(url).pathname}`);
+  return r.text();
+}
+
 export default {
   id: 'jobswithoutgerman',
   country: 'ch',
   async collect({ config }) {
     const pages = Math.max(1, Math.min(config.pages ?? 10, 12));
     const jobs = [];
-    for (let page = 1; page <= pages; page++) {
-      const html = await getText(`${BASE}/switzerland/${page > 1 ? `page/${page}/` : ''}`,
-        { label: `jobswithoutgerman:p${page}`, retries: 1 });
-      if (!html) { if (page === 1) throw new Error('page 1 not reachable'); break; }
+    for (let n = 1; n <= pages; n++) {
+      let html;
+      try {
+        html = await page(`${BASE}/switzerland/${n > 1 ? `page/${n}/` : ''}`);
+      } catch (e) {
+        if (n === 1) throw e;
+        warn(`jobswithoutgerman: page ${n} failed (${e.message}), stopping`);
+        break;
+      }
       const found = parseJobsWithoutGerman(html);
       if (!found.length) {
-        if (page === 1) throw new Error('no job links found on page 1, the page layout may have changed');
-        warn(`jobswithoutgerman: page ${page} had no jobs, stopping`);
+        if (n === 1) throw new Error('no job links found on page 1, the page layout may have changed');
+        warn(`jobswithoutgerman: page ${n} had no jobs, stopping`);
         break;
       }
       jobs.push(...found);
-      if (page < pages) await sleep(1000);
+      if (n < pages) await sleep(1000);
     }
     return jobs;
   }
