@@ -11,11 +11,12 @@ import arbeitsagentur from './arbeitsagentur.mjs';
 import francetravail from './francetravail.mjs';
 import teamtailor from './teamtailor.mjs';
 import personio from './personio.mjs';
+import jobswithoutgerman from './jobswithoutgerman.mjs';
 import { atsSource, vendors } from './ats.mjs';
 import { warn, log } from '../lib.mjs';
 
 const REGISTRY = Object.fromEntries(
-  [adzuna, remotive, arbeitnow, nav, jobtech, arbeitsagentur, francetravail, feeds, jobicy, remoteok, himalayas, personio, teamtailor, ...vendors.map(atsSource)]
+  [adzuna, remotive, arbeitnow, nav, jobtech, arbeitsagentur, francetravail, feeds, jobicy, remoteok, himalayas, personio, teamtailor, jobswithoutgerman, ...vendors.map(atsSource)]
     .map(s => [s.id, s])
 );
 
