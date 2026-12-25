@@ -65,7 +65,7 @@ public class MainActivity extends Activity implements Agent.Host {
     private static final Set<String> MANUAL_ONLY_HOSTS = new HashSet<>(Arrays.asList(
         "linkedin.com", "indeed.com", "glassdoor.com", "stepstone.de", "xing.com",
         "google.com", "google.bg", "bing.com", "jobs.ch", "jobup.ch", "jobscout24.ch", "monster.com", "monster.ch",
-        "wellfound.com", "glassdoor.de", "glassdoor.ch", "indeed.ch", "jobs.bg", "swissdevjobs.ch"
+        "wellfound.com", "glassdoor.de", "glassdoor.ch", "indeed.ch", "swissdevjobs.ch"
     ));
 
     private final Handler handler = new Handler(Looper.getMainLooper());
