@@ -9,7 +9,7 @@ h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 10px}.sum{color
 a.go{display:block;margin-top:12px;padding:11px;text-align:center;border-radius:8px;background:#37eba7;color:#06281b;font-weight:700;text-decoration:none}
 .no a.go{background:#26394d;color:#e8eef4}details summary{padding:12px 0;font-size:17px;font-weight:700}
 .empty{color:#a9bac9}
-</style></head><body><h1>Какво намери ИИ</h1><p class="sum" id="sum"></p><div id="out"></div>
+</style></head><body><h1>Какво намери ИИ</h1><p class="sum" id="who"></p><p class="sum" id="sum"></p><div id="out"></div>
 <script>
 var DATA=/*DATA*/{"note":"","jobs":[]}/*END*/;
 (function(){
@@ -27,6 +27,7 @@ var card=function(j,v){var c=el('div','card '+v);c.appendChild(el('div','t',j.ti
  if(j.reason)c.appendChild(el('p','r',j.reason));
  if(/^https:\/\//.test(j.url)){var a=el('a','go','Отвори обявата');a.href=j.url;c.appendChild(a)}return c};
 var yes=pick('yes'),maybe=pick('maybe'),no=pick('no');
+document.getElementById('who').textContent=DATA.profile?'Профил: '+DATA.profile:'';
 document.getElementById('sum').textContent=(DATA.note?DATA.note+'\n\n':'')+'Общо прочетени: '+jobs.length+'. ИИ може да греши, прочети обявата, преди да решиш.';
 out.appendChild(el('h2',null,'✅ Подходящи ('+yes.length+')'));
 if(!yes.length)out.appendChild(el('p','empty','Засега няма. Виж тези за проверка.'));
