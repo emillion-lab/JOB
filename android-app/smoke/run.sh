@@ -22,6 +22,7 @@ adb shell settings put global hide_error_dialogs 1   # the emulator's own launch
 command adb logcat -v time -s JOBAgent:V > "$OUT/agent.log" 2>/dev/null < /dev/null & LOG1=$!
 command adb logcat -v time -b crash > "$OUT/crash.log" 2>/dev/null < /dev/null & LOG2=$!
 command adb logcat -v time -s ActivityManager:I chromium:W cr_:W DEBUG:F libc:F lowmemorykiller:I AndroidRuntime:E > "$OUT/system.log" 2>/dev/null < /dev/null & LOG3=$!
+command adb logcat -v time -b events -s am_proc_died:I am_kill:I am_crash:I am_anr:I > "$OUT/events.log" 2>/dev/null < /dev/null & LOG4=$!
 adb shell am start -W -n "$PKG/.MainActivity"
 step launched
 sleep 15; shot 00-start
@@ -50,12 +51,13 @@ tap "Стоп"; sleep 3
 # Slow mobile network from here on: the agent must wait for the new page, never reread the old one.
 step "slow network: $(adb emu network delay 2000:3000 | tr -d "\r\n") $(adb emu network speed umts | tr -d "\r\n")"
 tap "Старт на ИИ агента"          # must go on with waiting jobs or new lists, not repeat the walked ones
-sleep 75
+for i in $(seq 8); do sleep 10; adb shell echo yes >/dev/null 2>&1 || { step "adb lost the emulator"; break; }; done
 step "watched the agent"
-kill $LOG3 2>/dev/null
+kill $LOG3 $LOG4 2>/dev/null
 kill $LOG1 $LOG2 2>/dev/null
 tail -n 300 "$OUT/crash.log" | grep -q "Process: $PKG" && { echo "the app crashed"; grep -A12 "Process: $PKG" "$OUT/crash.log" | head -30; exit 1; }
-step "pid: $(adb shell pidof "$PKG")"
+step "devices: $(adb devices | tail -n +2 | tr "\n" " ") emulator processes: $(pgrep -c qemu) free on the runner: $(free -m | awk '/Mem/{print $7}') MB"
+step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
 echo "agent log lines: $(wc -l < "$OUT/agent.log")"
 grep -q "Отварям" "$OUT/agent.log" || { echo "the agent opened nothing"; exit 1; }
