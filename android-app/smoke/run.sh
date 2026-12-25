@@ -24,21 +24,31 @@ command adb logcat -v time -s ActivityManager:I chromium:W cr_:W DEBUG:F libc:F 
 adb shell am start -W -n "$PKG/.MainActivity"
 step launched
 sleep 15; shot 00-start
-for try in 1 2 3 4; do
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
-  XY=$(python3 - "$OUT/ui.xml" <<'PY'
+tap() { # by content description, so a moved button is noticed
+  local xy=""
+  for try in 1 2 3 4; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys
 s = open(sys.argv[1], encoding='utf-8').read()
-m = re.search(r'content-desc="Старт на ИИ агента"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+m = re.search('content-desc="' + sys.argv[2] + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
 print((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else None
 PY
 )
-  [ -n "$XY" ] && [ "$XY" != None ] && break
-  sleep 5
-done
-step "start button at: $XY"
-adb shell input tap $XY
-for i in $(seq -w 1 24); do sleep 9; shot "$i"; done
+    [ -n "$xy" ] && [ "$xy" != None ] && break
+    sleep 4
+  done
+  step "tap $1 at: $xy"
+  [ "$xy" != None ] && adb shell input tap $xy
+}
+tap "Старт на ИИ агента"
+for i in $(seq -w 1 14); do sleep 9; shot "$i"; done
+step "watched the first run"
+tap "Стоп"; sleep 3
+# Slow mobile network from here on: the agent must wait for the new page, never reread the old one.
+step "slow network: $(adb emu network delay 2000:3000 | tr -d "\r\n") $(adb emu network speed umts | tr -d "\r\n")"
+tap "Старт на ИИ агента"          # must go on with waiting jobs or new lists, not repeat the walked ones
+sleep 75
 step "watched the agent"
 kill $LOG3 2>/dev/null
 kill $LOG1 $LOG2 2>/dev/null
