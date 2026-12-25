@@ -56,7 +56,8 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash android-app/smoke/run.sh
-      # Screenshots carry the model's opinion of the candidate, so they are published encrypted only.
+      # Public evidence: the first screenshots (before any verdict) and a log without the model's
+      # opinion of the candidate. Later screenshots stay on the runner and disappear with it.
       - name: Keep the evidence
         if: always() && github.ref == 'refs/heads/main'
         working-directory: .
@@ -64,10 +65,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [ -d /tmp/smoke ] || exit 0
-          tar czf /tmp/smoke.tgz -C /tmp smoke
-          openssl cms -encrypt -binary -aes256 -outform DER -in /tmp/smoke.tgz -out smoke.cms android-app/smoke/evidence-cert.pem
-          gh release view android-smoke >/dev/null 2>&1 || gh release create android-smoke --prerelease --title "Android smoke test evidence" --notes "Encrypted screenshots of the last emulator run. Not an app release."
-          gh release upload android-smoke smoke.cms --clobber
+          mkdir -p evidence
+          cp /tmp/smoke/00-start.png /tmp/smoke/01.png /tmp/smoke/02.png evidence/ || true
+          touch /tmp/smoke/agent.log /tmp/smoke/crash.log
+          grep -v -e 'verdict {' -e '/100' /tmp/smoke/agent.log > evidence/agent.log || true
+          echo "verdicts given: $(grep -c 'verdict {' /tmp/smoke/agent.log)" >> evidence/agent.log
+          grep -A25 'lab.emillion.job' /tmp/smoke/crash.log > evidence/crash.log || true
+          tar czf smoke.tgz evidence
+          gh release view android-smoke >/dev/null 2>&1 || gh release create android-smoke --prerelease --title "Android smoke test evidence" --notes "First screenshots and log of the last emulator run. Not an app release."
+          gh release upload android-smoke smoke.tgz --clobber
       # A release asset downloads on the phone without a GitHub login, unlike an artifact.
       # Stable link: https://github.com/emillion-lab/JOB/releases/latest/download/JOB-Browser.apk
       - name: Publish as release
