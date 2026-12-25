@@ -1,0 +1,39 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Резултати</title>
+<style>
+body{margin:0;background:#0a1521;color:#e8eef4;font:16px/1.45 sans-serif;padding:16px 14px 40px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 10px}.sum{color:#a9bac9;white-space:pre-line;margin:0 0 6px}
+.card{background:#14263a;border-left:5px solid #7a8a99;border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.yes{border-color:#25c78f}.maybe{border-color:#e8a93a}.no{border-color:#b04a56}
+.t{font-weight:700;font-size:17px}.m{color:#a9bac9;font-size:14px;margin:2px 0 8px}.r{margin:8px 0 0}
+.f{font-size:14.5px}.f b{font-weight:600;color:#fff}
+a.go{display:block;margin-top:12px;padding:11px;text-align:center;border-radius:8px;background:#37eba7;color:#06281b;font-weight:700;text-decoration:none}
+.no a.go{background:#26394d;color:#e8eef4}details summary{padding:12px 0;font-size:17px;font-weight:700}
+.empty{color:#a9bac9}
+</style></head><body><h1>Какво намери ИИ</h1><p class="sum" id="sum"></p><div id="out"></div>
+<script>
+var DATA=/*DATA*/{"note":"","jobs":[]}/*END*/;
+(function(){
+var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var out=document.getElementById('out'),jobs=DATA.jobs.slice().sort(function(a,b){return b.score-a.score});
+var pick=function(v){return jobs.filter(function(j){return v==='no'?j.verdict!=='yes'&&j.verdict!=='maybe':j.verdict===v})};
+var MODE={remote:'дистанционно',hybrid:'хибридно',onsite:'на място'};
+var fact=function(p,k,v){var d=el('div','f');d.appendChild(el('b',null,k+': '));d.appendChild(document.createTextNode(v));p.appendChild(d)};
+var card=function(j,v){var c=el('div','card '+v);c.appendChild(el('div','t',j.title||'Без заглавие'));
+ c.appendChild(el('div','m',[j.company,j.location,MODE[j.workMode]].filter(Boolean).join(' · ')));
+ fact(c,'Език',(j.language||'неясно').replace(/^Език: /,''));
+ fact(c,'Заплата',j.salary?j.salary+(j.salaryFit==='below'?' (под целта)':j.salaryFit==='meets'?' (покрива целта)':''):'не е посочена');
+ fact(c,'Работа с ИИ',j.aiRole?'да':'не');fact(c,'Оценка',j.score+' от 100');
+ if(j.partial)fact(c,'Внимание','прочетен е само откъс');
+ if(j.reason)c.appendChild(el('p','r',j.reason));
+ if(/^https:\/\//.test(j.url)){var a=el('a','go','Отвори обявата');a.href=j.url;c.appendChild(a)}return c};
+var yes=pick('yes'),maybe=pick('maybe'),no=pick('no');
+document.getElementById('sum').textContent=(DATA.note?DATA.note+'\n\n':'')+'Общо прочетени: '+jobs.length+'. ИИ може да греши, прочети обявата, преди да решиш.';
+out.appendChild(el('h2',null,'✅ Подходящи ('+yes.length+')'));
+if(!yes.length)out.appendChild(el('p','empty','Засега няма. Виж тези за проверка.'));
+yes.forEach(function(j){out.appendChild(card(j,'yes'))});
+out.appendChild(el('h2',null,'🤔 За проверка ('+maybe.length+')'));
+if(!maybe.length)out.appendChild(el('p','empty','Няма.'));
+maybe.forEach(function(j){out.appendChild(card(j,'maybe'))});
+var d=el('details');d.appendChild(el('summary',null,'❌ Отхвърлени ('+no.length+')'));no.forEach(function(j){d.appendChild(card(j,'no'))});out.appendChild(d);
+})();
+</script></body></html>
