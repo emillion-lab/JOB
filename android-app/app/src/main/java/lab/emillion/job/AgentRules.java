@@ -96,7 +96,28 @@ final class AgentRules {
      */
     static JSONObject verdict(JSONObject ai, String text, Profile who) throws JSONException {
         JSONObject out = new JSONObject();
-        int score = Math.max(0, Math.min(100, ai.optInt("score", 0)));
+        // Only what the advertisement asks for counts. A skill of the candidate that it does not mention has no field
+        // here, so it cannot lower the score.
+        JSONArray needs = ai.optJSONArray("requirements");
+        double weight = 0, covered = 0;
+        int asked = 0, met = 0;
+        List<String> missing = new ArrayList<>();
+        for (int i = 0; needs != null && i < needs.length(); i++) {
+            JSONObject n = needs.optJSONObject(i);
+            if (n == null || n.optString("need").trim().isEmpty()) continue;
+            // Languages have their own rule below.
+            if (n.optString("need").matches("(?iu).*(език|language|англий|english|немск|german|френск|french).*")) continue;
+            boolean must = n.optBoolean("must", true);
+            String have = n.optString("have").toLowerCase(Locale.ROOT);
+            double w = must ? 2 : 0.5, part = have.startsWith("yes") ? 1 : have.startsWith("part") ? 0.6 : 0;
+            weight += w; covered += w * part; asked++;
+            if (part == 1) met++;
+            if (must && part == 0) missing.add(n.optString("need").trim());
+        }
+        double coverage = weight < 4 ? 0.7 : covered / weight;   // hardly any stated requirement: neutral, not bad
+        int role = Math.max(0, Math.min(10, ai.optInt("role_fit", 0)));
+        int score = (int) Math.round(role * 5.5 + coverage * 35) + (who.wantsAi() && ai.optBoolean("ai_role", false) ? 10 : 0);
+        if (role <= 3) score = Math.min(score, 40);
         boolean partial = text.length() < SHORT_TEXT;
         List<String> required = new ArrayList<>(), preferred = new ArrayList<>(), unconfirmed = new ArrayList<>();
         JSONArray languages = ai.optJSONArray("languages");
@@ -127,6 +148,7 @@ final class AgentRules {
             : partial ? "Език: неясно, само откъс" : "Не иска друг език";
         out.put("score", score).put("verdict", verdict).put("isJob", isJob).put("partial", partial);
         out.put("language", language).put("salary", pay).put("salaryFit", payFit);
+        out.put("asked", asked).put("met", met).put("missing", String.join(", ", missing.subList(0, Math.min(4, missing.size()))));
         out.put("reason", ai.optString("reason").trim());
         out.put("workMode", ai.optString("work_mode", "unknown"));
         out.put("location", ai.optString("location").trim());
