@@ -407,6 +407,11 @@ final class Agent {
         if (active && !paused && opened && current != null) skip(hostOf(current.url) + ": не се отваря");
     }
 
+    /** The page's process died and the browser is new: leave that page and go on. */
+    void browserReplaced() {
+        if (active && !paused && current != null) skip(hostOf(current.url) + ": страницата срина браузъра");
+    }
+
     // ------------------------------------------------------------ results
     JSONArray results() {
         try { return new JSONArray(host.prefs().getString(RESULTS, "[]")); } catch (JSONException e) { return new JSONArray(); }
