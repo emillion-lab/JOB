@@ -372,6 +372,20 @@ public class MainActivity extends Activity implements Agent.Host {
                 }, 1700);
             }
 
+            // Android kills the whole app when the page's process dies and nobody answers this call.
+            @Override public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                android.util.Log.w("JOBAgent", "page process gone, crashed=" + detail.didCrash());
+                if (view != browser) return true;
+                root.removeView(browser);
+                browser.destroy();
+                browser = new WebView(MainActivity.this);
+                root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
+                configureBrowser();
+                if (agent.active()) agent.browserReplaced();
+                else stop("Страницата се срина. Браузърът е рестартиран.");
+                return true;
+            }
+
             @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
                 if (request.isForMainFrame() && agent.active()) { agent.httpError(response.getStatusCode()); return; }
                 if (request.isForMainFrame() && running && sameHost(activePage, request.getUrl().toString())) {
