@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -63,7 +64,8 @@ public class MainActivity extends Activity implements Agent.Host {
     // Not an exhaustive list. These job marketplaces are manual-only in this prototype.
     private static final Set<String> MANUAL_ONLY_HOSTS = new HashSet<>(Arrays.asList(
         "linkedin.com", "indeed.com", "glassdoor.com", "stepstone.de", "xing.com",
-        "google.com", "google.bg", "bing.com"
+        "google.com", "google.bg", "bing.com", "jobs.ch", "jobup.ch", "jobscout24.ch", "monster.com", "monster.ch",
+        "wellfound.com", "glassdoor.de", "glassdoor.ch", "indeed.ch", "jobs.bg", "swissdevjobs.ch"
     ));
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -75,6 +77,9 @@ public class MainActivity extends Activity implements Agent.Host {
     private boolean pausedByBackground;
     private boolean fromResults, onResults;
     private Button judgeButton, profileButton;
+    private boolean desktopView;
+    private String mobileAgent = "", sharedAddress;
+    private static final String MARK_URL = "https://job.local/mark";
     private static final String PROFILES = "agent_profiles_v1", PROFILE_NOW = "agent_profile_now_v1";
     private static final String RESULTS_URL = "https://job.local/results";
     private EditText urlsInput;
@@ -122,7 +127,18 @@ public class MainActivity extends Activity implements Agent.Host {
         loadReport();
         handleShare(getIntent());
         updateButtons();
+        if (sharedAddress != null) return;
         if (agent.results().length() > 0) showResults(""); else browser.loadUrl(JOB_HOME);
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        profileScreens.picked(request, result == RESULT_OK && data != null ? data.getData() : null);
+    }
+
+    void desktop(boolean on) {
+        desktopView = on;
+        ProfileScreens.desktop(browser.getSettings(), mobileAgent, on);
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -219,8 +235,23 @@ public class MainActivity extends Activity implements Agent.Host {
         LinearLayout profileRow = row();
         profileButton = button("Профили", profileRow);
         profileButton.setOnClickListener(v -> profileScreens.list());
+        button("Моето CV", profileRow).setOnClickListener(v -> profileScreens.chooseCv());
         button("LinkedIn и други", profileRow).setOnClickListener(v -> profileScreens.manualSites());
-        button("+ Този сайт", profileRow).setOnClickListener(v -> profileScreens.addOpenSite());
+        LinearLayout siteRow = row();
+        button("Провери сайтовете", siteRow).setOnClickListener(v -> {
+            if (busy()) { toast("Първо спри обхода с ■."); return; }
+            setPanel(false);
+            judgeButton.setVisibility(View.GONE);
+            agent.checkSites();
+        });
+        button("+ Този сайт", siteRow).setOnClickListener(v -> profileScreens.addOpenSite());
+        button("Настолен изглед", siteRow).setOnClickListener(v -> {
+            if (agent.active()) { toast("Първо спри обхода с ■."); return; }
+            desktop(!desktopView);
+            toast(desktopView ? "Настолен изглед" : "Мобилен изглед");
+            setPanel(false);
+            if (!onResults) browser.reload();
+        });
 
         urlsInput = new EditText(this);
         urlsInput.setTextColor(Color.WHITE);
@@ -348,12 +379,25 @@ public class MainActivity extends Activity implements Agent.Host {
         settings.setSupportMultipleWindows(false);
         CookieManager.getInstance().setAcceptThirdPartyCookies(browser, false);
         if (Build.VERSION.SDK_INT >= 26) settings.setSafeBrowsingEnabled(true);
-        browser.setWebChromeClient(new WebChromeClient());
+        mobileAgent = settings.getUserAgentString();
+        browser.setWebChromeClient(new WebChromeClient() {
+            // A site asks for a file only after the person tapped its upload button; the agent never does.
+            @Override public boolean onShowFileChooser(WebView view, android.webkit.ValueCallback<Uri[]> answer, FileChooserParams params) {
+                if (agent.active() && !agent.paused()) return false;
+                profileScreens.offerCv(answer);
+                return true;
+            }
+        });
         browser.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String target = request.getUrl().toString();
+                if (onResults && target.startsWith(MARK_URL)) {
+                    agent.mark(request.getUrl().getQueryParameter("u"), request.getUrl().getQueryParameter("m"));
+                    showResults("");
+                    return true;
+                }
                 if (!isHttps(target)) {
-                    setStatus("Небезопасна или неподдържана връзка е блокирана.");
+                    if (!"about".equals(request.getUrl().getScheme())) setStatus("Сайтът иска да отвори друго приложение. Оставам в браузъра.");
                     return true;
                 }
                 onResults = false;
@@ -368,7 +412,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
             // Also fires when a page such as LinkedIn changes its address without loading anew.
             @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
-                boolean judge = !agent.active() && isHttps(url) && !url.startsWith(RESULTS_URL) && manualOnlyHost(url);
+                boolean judge = !agent.active() && !running && !onResults && isHttps(url) && !url.startsWith(RESULTS_URL) && !url.startsWith(JOB_HOME);
                 judgeButton.setVisibility(judge ? View.VISIBLE : View.GONE);
             }
 
@@ -421,6 +465,8 @@ public class MainActivity extends Activity implements Agent.Host {
                     if (code == 403 || code == 429) {
                         deferCurrentSource("HTTP " + code + " — source отказва достъп");
                     }
+                } else if (request.isForMainFrame() && !running) {
+                    setStatus(request.getUrl().getHost() + " отговори с грешка " + response.getStatusCode() + ". Опитай ☰ → Настолен изглед.");
                 }
             }
 
@@ -428,6 +474,8 @@ public class MainActivity extends Activity implements Agent.Host {
                 if (request.isForMainFrame() && agent.active()) { agent.loadError(); return; }
                 if (request.isForMainFrame() && running && sameHost(activePage, request.getUrl().toString())) {
                     deferCurrentSource("Грешка при зареждането на source");
+                } else if (request.isForMainFrame() && !running) {
+                    setStatus("Страницата не се отвори: " + error.getDescription());
                 }
             }
         });
@@ -439,7 +487,8 @@ public class MainActivity extends Activity implements Agent.Host {
 
     boolean isHttps(String candidate) {
         try {
-            URI url = new URI(candidate.trim());
+            // Not java.net.URI: it rejects real redirects with characters such as | or {}.
+            Uri url = Uri.parse(candidate.trim());
             return "https".equalsIgnoreCase(url.getScheme()) && url.getHost() != null
                 && url.getUserInfo() == null && url.getHost().indexOf('.') > 0;
         } catch (Exception ignored) { return false; }
@@ -457,7 +506,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     boolean manualOnlyHost(String candidate) {
         try {
-            String host = new URI(candidate).getHost().toLowerCase(Locale.ROOT);
+            String host = Uri.parse(candidate).getHost().toLowerCase(Locale.ROOT);
             for (String restricted : MANUAL_ONLY_HOSTS) {
                 if (host.equals(restricted) || host.endsWith("." + restricted)) return true;
             }
@@ -1125,8 +1174,9 @@ public class MainActivity extends Activity implements Agent.Host {
         if (incoming == null) return;
         Matcher m = Pattern.compile("https://[^\\s<>\\\"]+").matcher(incoming);
         if (m.find() && isHttps(m.group())) {
-            urlsInput.setText(m.group());
-            setStatus("Получен споделен адрес. Натисни „Отвори“, за да го прегледаш ръчно.");
+            sharedAddress = m.group();
+            openManual(sharedAddress);
+            setStatus("Отворих споделената обява. Зеленият бутон долу я оценява.");
         }
     }
 
@@ -1137,6 +1187,7 @@ public class MainActivity extends Activity implements Agent.Host {
         fromResults = onResults = false;
         setPanel(false);
         judgeButton.setVisibility(View.GONE);
+        if (desktopView) desktop(false);
         agent.start(); // also pauses and resumes
     }
 
