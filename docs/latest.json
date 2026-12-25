@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T12:30:27.953Z",
+  "generatedAt": "2026-12-25T12:16:38.845Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 865,
+      "collected": 862,
       "status": "ok"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 697,
+      "collected": 694,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "source": "ashby",
-      "collected": 347,
+      "collected": 346,
       "status": "ok"
     },
     {
@@ -129,31 +129,31 @@
     },
     {
       "source": "jobswithoutgerman",
-      "collected": 235,
+      "collected": 228,
       "status": "ok"
     }
   ],
-  "totalCollected": 1840,
-  "totalBeforeLanguageFilter": 2624,
+  "totalCollected": 1878,
+  "totalBeforeLanguageFilter": 2598,
   "byLanguage": {
-    "de": 641,
-    "en": 1729,
-    "unknown": 111,
-    "no": 65,
-    "fr": 77,
+    "de": 580,
+    "en": 1774,
+    "unknown": 104,
+    "no": 67,
+    "fr": 72,
     "it": 1
   },
-  "totalScored": 28,
-  "llmScored": 0,
+  "totalScored": 30,
+  "llmScored": 3,
   "llm": {
-    "provider": "",
-    "batches": 0,
+    "provider": "openai",
+    "batches": 1,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 0,
+    "sentToModel": 3,
     "floor": 40
   },
-  "totalMatched": 9,
+  "totalMatched": 8,
   "totalNew": 0,
   "jobs": [
     {
@@ -299,54 +299,6 @@
       "salary_net_eur_month": null,
       "salary_floor": 4000,
       "keywordScore": 60
-    },
-    {
-      "title": "Service Owner / Technical Product Owner P2P Systems",
-      "company": "Job-Room",
-      "location": "Glarus",
-      "remote": false,
-      "description": "High-quality fresh chocolate - that's what the Swiss chocolate manufacturer Läderach stands for. Founded in 1962, the family business now employs over 2500 people from more than 80 countries across the group, and the trend is rising. The company's headquarters are located in the canton of Glarus. Here, against a picturesque Alpine backdrop, we produce our fresh chocolates and are constantly developing new, innovative ideas in agile teams. Our Corporate Functions business unit encompasses a wide…",
-      "url": "https://www.adzuna.ch/details/5998228841?utm_medium=api&utm_source=8209e0ff",
-      "salary_min": null,
-      "salary_max": null,
-      "salary_text": null,
-      "posted": "2026-12-10T19:01:42.000Z",
-      "language": "en",
-      "country": "ch",
-      "source": "adzuna",
-      "sourceId": "5998228841",
-      "query": "service owner",
-      "id": "16575631a5079191",
-      "sources": [
-        "adzuna"
-      ],
-      "score": 70,
-      "fit": "plausible",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": "",
-      "languages_required": [],
-      "work_mode": "onsite",
-      "remote_region": "",
-      "salary_stated": null,
-      "ai": false,
-      "ai_note": "",
-      "factsBy": "llm",
-      "fullText": true,
-      "languageMentions": [
-        {
-          "language": "German",
-          "context": "* You communicate fluently in English; German is an advantage."
-        }
-      ],
-      "firstSeen": "2026-12-18T10:59:15.671Z",
-      "isNew": false,
-      "salary_check": "unknown",
-      "salary_net_eur_month": null,
-      "salary_floor": 6500,
-      "keywordScore": 55
     },
     {
       "title": "Client Engagement Manager - AI-Driven Transformation & Process Intelligence ( (Pharma/Life-Sciences)",

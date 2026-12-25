@@ -6547,5 +6547,94 @@
         "status": "ok"
       }
     ]
+  },
+  {
+    "at": "2026-12-25T12:16:38.845Z",
+    "collected": 1878,
+    "matched": 8,
+    "new": 0,
+    "llmCalls": 3,
+    "sources": [
+      {
+        "source": "adzuna",
+        "collected": 862,
+        "status": "ok"
+      },
+      {
+        "source": "arbeitsagentur",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "arbeitnow",
+        "collected": 900,
+        "status": "ok"
+      },
+      {
+        "source": "greenhouse",
+        "collected": 694,
+        "status": "ok"
+      },
+      {
+        "source": "lever",
+        "collected": 9,
+        "status": "ok"
+      },
+      {
+        "source": "ashby",
+        "collected": 346,
+        "status": "ok"
+      },
+      {
+        "source": "workable",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "smartrecruiters",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "recruitee",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "remotive",
+        "collected": 180,
+        "status": "ok"
+      },
+      {
+        "source": "jobicy",
+        "collected": 250,
+        "status": "ok"
+      },
+      {
+        "source": "remoteok",
+        "collected": 100,
+        "status": "ok"
+      },
+      {
+        "source": "himalayas",
+        "collected": 20,
+        "status": "ok"
+      },
+      {
+        "source": "personio",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "teamtailor",
+        "collected": 0,
+        "status": "ok"
+      },
+      {
+        "source": "jobswithoutgerman",
+        "collected": 228,
+        "status": "ok"
+      }
+    ]
   }
 ]
