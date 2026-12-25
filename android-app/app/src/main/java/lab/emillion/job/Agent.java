@@ -158,7 +158,7 @@ final class Agent {
 
     void stop(String why) {
         if (!active) return;
-        if (current != null && current.kind.equals("job")) jobs.addFirst(current);
+        requeue();
         savePending();
         active = false; paused = false; run++;
         ui.removeCallbacksAndMessages(null);
@@ -167,6 +167,12 @@ final class Agent {
     }
 
     void shutdown() { stop("Затворено."); io.shutdownNow(); }
+
+    /** Puts an interrupted advertisement back, by its address on the board. */
+    private void requeue() {
+        if (current == null || current.kind.equals("listing")) return;
+        jobs.addFirst(current.kind.equals("job") ? current : new Page("job", current.pattern, current.site, "", current.title));
+    }
 
     private void finish(String why) {
         savePending();
@@ -502,14 +508,14 @@ final class Agent {
         }, (value, error) -> {
             if (error instanceof AiException && ((AiException) error).dayLimit) {
                 if (!active) { done.with(null, error); return; }
-                if (current != null && current.kind.equals("job")) jobs.addFirst(current);
+                requeue();
                 finish("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук.");
                 return;
             }
             aiFailures = error == null ? 0 : aiFailures + 1;
             // Without the model the agent would only leaf through listings: stop and say so.
             if (active && !paused && aiFailures >= 3) {
-                if (current != null && current.kind.equals("job")) jobs.addFirst(current);
+                requeue();
                 finish("ИИ не отговаря (" + error.getMessage() + "). Спрях, за да не обикалям напразно. Опитай пак след малко.");
                 return;
             }
