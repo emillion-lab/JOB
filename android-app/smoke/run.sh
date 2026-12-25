@@ -17,7 +17,9 @@ step "emulator is up: $(adb shell getprop ro.build.version.release)"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk || exit 1
 step installed
-adb logcat -c
+# Streamed from the start: "logcat -d" at the end hangs on this image.
+command adb logcat -v time -s JOBAgent:V > "$OUT/agent.log" 2>/dev/null < /dev/null & LOG1=$!
+command adb logcat -v time -b crash > "$OUT/crash.log" 2>/dev/null < /dev/null & LOG2=$!
 adb shell am start -W -n "$PKG/.MainActivity"
 step launched
 sleep 15; shot 00-start
@@ -37,8 +39,7 @@ step "start button at: $XY"
 adb shell input tap $XY
 for i in $(seq -w 1 24); do sleep 9; shot "$i"; done
 step "watched the agent"
-adb logcat -d -s JOBAgent:V > "$OUT/agent.log"
-adb logcat -d -b crash > "$OUT/crash.log"
+kill $LOG1 $LOG2 2>/dev/null
 tail -n 300 "$OUT/crash.log" | grep -q "Process: $PKG" && { echo "the app crashed"; grep -A12 "Process: $PKG" "$OUT/crash.log" | head -30; exit 1; }
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
 echo "agent log lines: $(wc -l < "$OUT/agent.log")"
