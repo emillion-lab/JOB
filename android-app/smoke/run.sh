@@ -17,6 +17,7 @@ step "emulator is up: $(adb shell getprop ro.build.version.release)"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk || exit 1
 step installed
+adb shell settings put global hide_error_dialogs 1   # the emulator's own launcher may hang and cover our buttons
 # Streamed from the start: "logcat -d" at the end hangs on this image.
 command adb logcat -v time -s JOBAgent:V > "$OUT/agent.log" 2>/dev/null < /dev/null & LOG1=$!
 command adb logcat -v time -b crash > "$OUT/crash.log" 2>/dev/null < /dev/null & LOG2=$!
@@ -36,10 +37,11 @@ print((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else None
 PY
 )
     [ -n "$xy" ] && [ "$xy" != None ] && break
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
     sleep 4
   done
   step "tap $1 at: $xy"
-  [ "$xy" != None ] && adb shell input tap $xy
+  [ -n "$xy" ] && [ "$xy" != None ] && adb shell input tap $xy
 }
 tap "Старт на ИИ агента"
 for i in $(seq -w 1 14); do sleep 9; shot "$i"; done
