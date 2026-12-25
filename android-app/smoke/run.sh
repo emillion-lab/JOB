@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Runs on the CI emulator: installs the APK, taps ▶ and watches the agent work on the real sites.
+# Fails when the app crashes or the agent never opens a page. A slow or refusing site does not fail it.
+#
+# What it proves: the APK installs and starts on Android 15, the ▶ button is where a finger can reach it,
+# the agent loads its site list, opens pages in the visible browser and survives about four minutes of work.
+# What it does not prove: behaviour on a particular phone, or that a site will answer the same way tomorrow.
+# It spends real calls of the free AI allocation (about 10 to 20 per run), so do not run it in a loop.
+# Exit code 0 lets the workflow publish the APK; anything else keeps the previous release in place.
+set -u
+PKG=lab.emillion.job
+OUT=/tmp/smoke; mkdir -p "$OUT"
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk || exit 1
+adb logcat -c
+adb shell am start -W -n "$PKG/.MainActivity"
+sleep 15; shot 00-start
+for try in 1 2 3 4; do
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  XY=$(python3 - "$OUT/ui.xml" <<'PY'
+import re, sys
+s = open(sys.argv[1], encoding='utf-8').read()
+m = re.search(r'content-desc="Старт на ИИ агента"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+print((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else None
+PY
+)
+  [ -n "$XY" ] && [ "$XY" != None ] && break
+  sleep 5
+done
+echo "start button at: $XY"
+adb shell input tap $XY
+for i in $(seq -w 1 24); do sleep 9; shot "$i"; done
+adb logcat -d -s JOBAgent:V > "$OUT/agent.log"
+adb logcat -d -b crash > "$OUT/crash.log"
+tail -n 300 "$OUT/crash.log" | grep -q "Process: $PKG" && { echo "the app crashed"; grep -A12 "Process: $PKG" "$OUT/crash.log" | head -30; exit 1; }
+adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
+echo "agent log lines: $(wc -l < "$OUT/agent.log")"
+grep -q "Отварям" "$OUT/agent.log" || { echo "the agent opened nothing"; exit 1; }
