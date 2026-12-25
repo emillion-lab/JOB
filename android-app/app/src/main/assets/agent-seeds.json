@@ -2,6 +2,11 @@
   "_note": "Listings the phone agent walks, in this order. The app reads this file from GitHub on every start, so a site can be added without a new APK. jobLink is a regular expression for the site's own job pages. searches: address templates filled with the words and countries of the chosen profile (apps from 0.5).",
   "listings": [
     {
+      "site": "Jobs.bg",
+      "url": "https://www.jobs.bg/front_job_search.php?location_sid=1&s_c%5B0%5D=1780",
+      "jobLink": "^https://www\\.jobs\\.bg/(en/)?job/\\d+/?$"
+    },
+    {
       "site": "DEV.BG",
       "url": "https://dev.bg/company/jobs/it-management/",
       "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
@@ -10,6 +15,11 @@
       "site": "Jobs Without German",
       "url": "https://www.jobswithoutgerman.de/switzerland/",
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs.bg",
+      "url": "https://www.jobs.bg/front_job_search.php?s_c%5B%5D=1786&location_sid=1",
+      "jobLink": "^https://www\\.jobs\\.bg/(en/)?job/\\d+/?$"
     },
     {
       "site": "Arbeitnow.ch",
