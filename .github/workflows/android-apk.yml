@@ -58,6 +58,8 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          cores: 3
+          ram-size: 4096M
           script: bash android-app/smoke/run.sh
       # Public evidence: the first screenshots (before any verdict) and a log without the model's
       # opinion of the candidate. Later screenshots stay on the runner and disappear with it.
@@ -75,6 +77,7 @@ jobs:
           echo "verdicts given: $(grep -c 'verdict {' /tmp/smoke/agent.log)" >> evidence/agent.log
           grep -A25 'lab.emillion.job' /tmp/smoke/crash.log > evidence/crash.log || true
           grep -e lab.emillion -e chromium -e sandboxed -e DEBUG -e libc -e lowmem /tmp/smoke/system.log | tail -200 > evidence/system.log || true
+          grep lab.emillion /tmp/smoke/events.log > evidence/events.log || true
           tar czf smoke.tgz evidence
           gh release view android-smoke >/dev/null 2>&1 || gh release create android-smoke --prerelease --title "Android smoke test evidence" --notes "First screenshots and log of the last emulator run. Not an app release."
           gh release upload android-smoke smoke.tgz --clobber
