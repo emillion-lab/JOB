@@ -29,7 +29,8 @@
       var t = bodyText();
       var wall = /just a moment|attention required|access denied|are you a robot|captcha/i.test(document.title) ||
         (t.length < 1500 && /verify (that )?you are (a )?human|complete the captcha|checking your browser|security check|unusual traffic|потвърдете, че сте човек/i.test(t));
-      return JSON.stringify({ url: location.href, length: t.length, wall: wall });
+      // __jobOld is set on the page being left, so a slow network cannot make the agent read it again.
+      return JSON.stringify({ url: location.href, length: t.length, wall: wall, old: !!window.__jobOld });
     },
 
     list: function (pattern) {
@@ -39,6 +40,8 @@
         if (!re.test(url)) return;
         var title = oneLine(a.innerText || a.getAttribute('aria-label') || a.title);
         var card = a.closest('li,article,tr,[class*="card"],[class*="job"]') || a.parentElement;
+        var heading = !title && card && card.querySelector('h1,h2,h3,h4,h5,h6');
+        if (heading) title = oneLine(heading.innerText);
         var context = oneLine(card && card.innerText).slice(0, 220);
         var known = byUrl[url];
         if (!known) { known = byUrl[url] = { url: url, title: '', context: context }; out.push(known); }
@@ -81,7 +84,7 @@
       var h1 = document.querySelector('h1');
       var text = ld.length > 600 ? seen.slice(0, 700) + '\n---\n' + ld : seen;
       return JSON.stringify({
-        url: location.href, title: oneLine((job && job.title) || (h1 && h1.innerText) || document.title).slice(0, 200),
+        url: location.href, title: oneLine((job && strip(job.title)) || (h1 && h1.innerText) || document.title).slice(0, 200),
         company: oneLine(company).slice(0, 140), place: place, pay: pay,
         text: text.replace(/[ \t\u00a0]+/g, ' ').replace(/\n\s*\n+/g, '\n').slice(0, 9000)
       });
