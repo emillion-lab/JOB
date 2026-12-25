@@ -45,7 +45,7 @@ PY
   [ -n "$xy" ] && [ "$xy" != None ] && adb shell input tap $xy
 }
 tap "Старт на ИИ агента"
-for i in $(seq -w 1 14); do sleep 9; shot "$i"; done
+for i in $(seq -w 1 10); do sleep 9; shot "$i"; done
 step "watched the first run"
 tap "Стоп"; sleep 3
 tap "Резултати"; sleep 5
@@ -57,10 +57,14 @@ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.x
 PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Опит и умения" "$OUT/profile.xml" && PROFILE=yes
 step "profile editor shown: $PROFILE"
 tap "Откажи"; sleep 2
+tap "Панел"; sleep 2; tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
+tap "Провери сайтовете"           # no AI calls: which of the sites really give advertisements
+for i in $(seq 34); do sleep 6; grep -q "Работят .* сайта" "$OUT/agent.log" && break; done
+step "sites checked: $(grep -o "Работят .* сайта" "$OUT/agent.log" | head -1)"
 # Slow mobile network from here on: the agent must wait for the new page, never reread the old one.
 step "slow network: $(adb emu network delay 2000:3000 | tr -d "\r\n") $(adb emu network speed umts | tr -d "\r\n")"
 tap "Старт на ИИ агента"          # must go on with waiting jobs or new lists, not repeat the walked ones
-for i in $(seq 8); do sleep 10; adb shell echo yes >/dev/null 2>&1 || { step "adb lost the emulator"; break; }; done
+for i in $(seq 5); do sleep 10; adb shell echo yes >/dev/null 2>&1 || { step "adb lost the emulator"; break; }; done
 step "watched the agent"
 kill $LOG3 $LOG4 2>/dev/null
 kill $LOG1 $LOG2 2>/dev/null
