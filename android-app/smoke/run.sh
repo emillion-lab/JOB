@@ -33,7 +33,7 @@ tap() { # by content description, so a moved button is noticed
     xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys
 s = open(sys.argv[1], encoding='utf-8').read()
-m = re.search('content-desc="' + sys.argv[2] + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+m = re.search('(?:content-desc|text)="' + sys.argv[2] + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
 print((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else None
 PY
 )
@@ -52,6 +52,11 @@ tap "Резултати"; sleep 5
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/results.xml" >/dev/null 2>&1
 RESULTS=no; grep -q "Какво намери ИИ" "$OUT/results.xml" && grep -q "Отвори обявата\|Отхвърлени" "$OUT/results.xml" && RESULTS=yes
 step "results page shown: $RESULTS"
+tap "Панел"; sleep 2; tap "Профили"; sleep 2; tap "● ИИ + ITSM"; sleep 2; tap "Промени"; sleep 3
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/profile.xml" >/dev/null 2>&1
+PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Опит и умения" "$OUT/profile.xml" && PROFILE=yes
+step "profile editor shown: $PROFILE"
+tap "Откажи"; sleep 2
 # Slow mobile network from here on: the agent must wait for the new page, never reread the old one.
 step "slow network: $(adb emu network delay 2000:3000 | tr -d "\r\n") $(adb emu network speed umts | tr -d "\r\n")"
 tap "Старт на ИИ агента"          # must go on with waiting jobs or new lists, not repeat the walked ones
@@ -67,10 +72,10 @@ if ! adb shell echo yes >/dev/null 2>&1; then
   READ=$(grep -c "verdict {" "$OUT/agent.log"); STARTS=$(grep -c "Зареждам сайтовете" "$OUT/agent.log")
   step "the emulator died; read $READ, starts $STARTS, results $RESULTS"
   grep -q "Process: $PKG" "$OUT/crash.log" && exit 1
-  [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && exit 0
+  [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && exit 0
   exit 1
 fi
-[ "$RESULTS" = yes ] || exit 1
+[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] || exit 1
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
 echo "agent log lines: $(wc -l < "$OUT/agent.log")"
