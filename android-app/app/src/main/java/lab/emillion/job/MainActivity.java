@@ -73,6 +73,8 @@ public class MainActivity extends Activity implements Agent.Host {
     private Button agentButton;
     private Agent agent;
     private boolean pausedByBackground;
+    private boolean fromResults, onResults;
+    private static final String RESULTS_URL = "https://job.local/results";
     private EditText urlsInput;
     private WebView browser;
     private TextView status;
@@ -118,7 +120,7 @@ public class MainActivity extends Activity implements Agent.Host {
         loadReport();
         handleShare(getIntent());
         updateButtons();
-        browser.loadUrl(JOB_HOME);
+        if (agent.results().length() > 0) showResults(""); else browser.loadUrl(JOB_HOME);
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -177,8 +179,11 @@ public class MainActivity extends Activity implements Agent.Host {
         TextView brand = text("JOB", 14, Color.rgb(55, 235, 167));
         brand.setPadding(dp(4), 0, dp(6), 0);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
-        bar.addView(brand);
-        status = text("Натисни ▶ и гледай как ИИ обикаля обявите.", 11, Color.WHITE);
+        brand.setContentDescription("Резултати");
+        brand.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        brand.setOnClickListener(v -> askForResults());
+        bar.addView(brand, new LinearLayout.LayoutParams(-2, dp(36)));
+        status = text("▶ пуска ИИ. JOB показва резултатите.", 11, Color.WHITE);
         status.setPadding(dp(4), 0, dp(4), 0);
         status.setMaxLines(2);
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -207,7 +212,7 @@ public class MainActivity extends Activity implements Agent.Host {
         });
 
         LinearLayout agentRow = row();
-        button("Резултати от ИИ", agentRow).setOnClickListener(v -> showAgentResults());
+        button("Резултати от ИИ", agentRow).setOnClickListener(v -> askForResults());
         button("ИИ: оцени тази обява", agentRow).setOnClickListener(v -> { setPanel(false); agent.readCurrent(); });
 
         urlsInput = new EditText(this);
@@ -335,6 +340,7 @@ public class MainActivity extends Activity implements Agent.Host {
                     setStatus("Небезопасна или неподдържана връзка е блокирана.");
                     return true;
                 }
+                onResults = false;
                 if (agent.active()) return agent.blocks(target, request.isRedirect());
                 // During automated batches, page links may lead off the authorized site.
                 if (running && !sameHost(activePage, target)) {
@@ -446,6 +452,7 @@ public class MainActivity extends Activity implements Agent.Host {
     }
 
     private void openManual(String url) {
+        fromResults = onResults = false;
         stop("Ръчно разглеждане.");
         browser.loadUrl(url);
         urlsInput.setText(url);
@@ -1105,6 +1112,7 @@ public class MainActivity extends Activity implements Agent.Host {
     private void toggleAgent() {
         if (running) { toast("Първо спри обхода на списъка с ■."); return; }
         reviewingHA = false;
+        fromResults = onResults = false;
         setPanel(false);
         agent.start(); // also pauses and resumes
     }
@@ -1134,48 +1142,26 @@ public class MainActivity extends Activity implements Agent.Host {
     }
 
     @Override public void finished(String summary) {
-        if (isFinishing() || isDestroyed()) return;
-        new AlertDialog.Builder(this).setTitle("Обходът приключи").setMessage(summary)
-            .setPositiveButton("Виж резултатите", (d, w) -> showAgentResults())
-            .setNegativeButton("Затвори", (d, w) -> { }).show();
+        if (!isFinishing() && !isDestroyed()) showResults(summary);
     }
 
-    private void showAgentResults() {
-        JSONArray all = agent.results();
-        ArrayList<JSONObject> rows = new ArrayList<>();
-        for (int i = 0; i < all.length(); i++) if (all.optJSONObject(i) != null) rows.add(all.optJSONObject(i));
-        if (rows.isEmpty()) { toast("Още няма прочетени обяви. Натисни ▶."); return; }
-        rows.sort((a, b) -> b.optInt("score") - a.optInt("score"));
-        String[] labels = new String[rows.size()];
-        for (int i = 0; i < labels.length; i++) {
-            JSONObject o = rows.get(i);
-            String v = o.optString("verdict");
-            labels[i] = (v.equals("yes") ? "✅ " : v.equals("maybe") ? "🤔 " : "❌ ") + o.optInt("score") + " · " + o.optString("title") +
-                (o.optString("company").isEmpty() ? "" : " · " + o.optString("company")) + "\n" + o.optString("language");
-        }
-        new AlertDialog.Builder(this).setTitle("Прочетени от ИИ · " + rows.size())
-            .setItems(labels, (d, which) -> showAgentResult(rows.get(which)))
-            .setPositiveButton("Затвори", (d, w) -> { })
-            .setNeutralButton("Сподели", (d, w) -> {
-                Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain");
-                StringBuilder text = new StringBuilder();
-                for (JSONObject o : rows) if (!"no".equals(o.optString("verdict")))
-                    text.append(o.optInt("score")).append(" · ").append(o.optString("title")).append("\n").append(o.optString("language"))
-                        .append(" · ").append(o.optString("reason")).append("\n").append(o.optString("url")).append("\n\n");
-                send.putExtra(Intent.EXTRA_TEXT, text.length() == 0 ? "Няма подходящи обяви." : text.toString());
-                startActivity(Intent.createChooser(send, "Сподели подходящите"));
-            }).show();
+    /** Results as a page in the browser itself; the back key returns here from an opened advertisement. */
+    private void showResults(String note) {
+        try {
+            String data = new JSONObject().put("note", note).put("jobs", agent.results()).toString().replace("<", "\\u003c");
+            String html = asset("results.html");
+            int from = html.indexOf("/*DATA*/"), to = html.indexOf("/*END*/");
+            setPanel(false);
+            fromResults = onResults = true;
+            browser.loadDataWithBaseURL(RESULTS_URL, html.substring(0, from) + data + html.substring(to), "text/html", "UTF-8", RESULTS_URL);
+        } catch (Exception e) { toast("Не мога да покажа резултатите."); }
     }
 
-    private void showAgentResult(JSONObject o) {
-        String pay = o.optString("salary");
-        new AlertDialog.Builder(this).setTitle(o.optString("title"))
-            .setMessage(o.optInt("score") + "/100 · " + o.optString("company") + "\n" + o.optString("location") + " · " + o.optString("workMode") +
-                "\n" + o.optString("language") + "\nЗаплата: " + (pay.isEmpty() ? "не е посочена" : pay) +
-                (o.optBoolean("partial") ? "\nПрочетен е само откъс от обявата." : "") + "\n\n" + o.optString("reason") +
-                "\n\nИИ може да греши. Прочети обявата, преди да решиш.")
-            .setPositiveButton("Отвори обявата", (d, w) -> { if (isHttps(o.optString("url"))) openManual(o.optString("url")); })
-            .setNegativeButton("Назад", (d, w) -> showAgentResults()).show();
+    private void askForResults() {
+        if (running) { toast("Първо спри обхода с ■."); return; }
+        if (agent.results().length() == 0) { toast("Още няма прочетени обяви. Натисни ▶."); return; }
+        if (agent.active()) agent.stop("Спрях, за да покажа резултатите. ▶ продължава с останалите.");
+        showResults("");
     }
 
     @Override protected void onStop() {
@@ -1195,7 +1181,8 @@ public class MainActivity extends Activity implements Agent.Host {
             new AlertDialog.Builder(this).setMessage("Сканирането е активно. Спри го?")
                 .setPositiveButton("Стоп", (d,w) -> stop("Спряно от теб."))
                 .setNegativeButton("Остани", (d,w) -> { }).show();
-        } else if (browser.canGoBack()) browser.goBack();
+        } else if (fromResults && !onResults) showResults("");
+        else if (!onResults && browser.canGoBack()) browser.goBack();
         else super.onBackPressed();
     }
     @Override protected void onDestroy() {
