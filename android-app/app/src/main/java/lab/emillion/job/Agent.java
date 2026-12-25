@@ -52,7 +52,9 @@ final class Agent {
     private static final String SEEDS_URL = RAW + "android-app/app/src/main/assets/agent-seeds.json";
     static final int MAX_AI_CALLS = 80;          // per run; the free allocation is 400 a day for all projects
     private static final int MAX_PER_LISTING = 6;
-    private static final int MIN_GAP_MS = 4000;
+    private static final int MIN_GAP_MS = 4000;             // between any two pages
+    private static final int SITE_GAP_MS = 12000;           // between two pages of the same site: slow, so as not to load it
+    private static final int MAX_PER_SITE = 30;             // pages of one site in one run
     private static final int KEEP_RESULTS = 300;
     private static final long SEEN_MS = 21L * 24 * 3600 * 1000;
     private static final String SEEN = "agent_seen_v2", RESULTS = "agent_results_v2", PENDING = "agent_pending_v2", WALKED = "agent_walked_v2";
@@ -76,7 +78,9 @@ final class Agent {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final ArrayDeque<Page> listings = new ArrayDeque<>();
     private final ArrayDeque<Page> jobs = new ArrayDeque<>();
-    private final Map<String, String> robots = new HashMap<>();
+    private final Map<String, String> robots = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<String, Long> lastBySite = new HashMap<>();
+    private final Map<String, Integer> pagesBySite = new HashMap<>();
     private final Set<String> refused = new HashSet<>();
     private final Set<String> retried = new HashSet<>();
     private final List<String> skipped = new ArrayList<>();
@@ -113,7 +117,7 @@ final class Agent {
         me = host.profile();
         active = true; paused = false; current = null; excerpt = null;
         aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = 0;
-        listings.clear(); jobs.clear(); refused.clear(); robots.clear(); skipped.clear(); retried.clear();
+        listings.clear(); jobs.clear(); refused.clear(); robots.clear(); pagesBySite.clear(); skipped.clear(); retried.clear();
         loadMemory();
         if (probing) { jobs.clear(); walked = new JSONObject(); }
         final int step = ++run;
@@ -121,7 +125,7 @@ final class Agent {
         say("Зареждам сайтовете за „" + me.name + "“…");
         background(step, () -> {
             String seeds;
-            try { seeds = get(SEEDS_URL); new JSONObject(seeds).getJSONArray("listings"); }
+            try { seeds = String.valueOf(get(SEEDS_URL)); new JSONObject(seeds).getJSONArray("listings"); }
             catch (Exception offline) { seeds = host.asset("agent-seeds.json"); }
             return seeds;
         }, (value, error) -> {
@@ -251,15 +255,22 @@ final class Agent {
         if (page.kind.equals("listing")) listingsOpened++;
         say(page.kind.equals("listing") ? "Списък " + listingsOpened + " от " + listingsTotal + ": отварям " + page.site + "…"
             : (page.kind.equals("original") ? "Отварям обявата при работодателя: " : "Отварям: ") + page.title);
-        background(step, () -> robotsAllow(page.url), (allowed, error) -> {
+        background(step, () -> rulesOf(where), (rules, error) -> {
             if (error != null) { refused.add(where); skip(where + ": не мога да прочета правилата на сайта"); return; }
-            if (!allowed) { skip(where + ": сайтът не допуска автоматично четене"); return; }
-            long wait = Math.max(0, lastLoad + MIN_GAP_MS - System.currentTimeMillis());
+            if (rules == null) { rulesInBrowser(step, page); return; }
+            if (!AgentRules.robotsAllow(rules, pathOf(page.url))) { skip(where + ": сайтът не допуска автоматично четене"); return; }
+            int pages = pagesBySite.containsKey(where) ? pagesBySite.get(where) : 0;
+            if (pages >= MAX_PER_SITE) { skip(where + ": стига за днес, " + MAX_PER_SITE + " страници"); return; }
+            pagesBySite.put(where, pages + 1);
+            long now = System.currentTimeMillis(), site = lastBySite.containsKey(where) ? lastBySite.get(where) : 0;
+            long wait = Math.max(0, Math.max(lastLoad + MIN_GAP_MS, site + SITE_GAP_MS) - now);
+            if (wait > 1500) host.status("Изчаквам " + (wait + 999) / 1000 + " сек., за да не натоварвам " + where);
             later(step, wait, () -> {
                 // Mark the page being left first; load only then (or after a second, if it does not answer).
                 Runnable load = () -> {
                     if (step != run || opened) return;
                     lastLoad = System.currentTimeMillis();
+                    lastBySite.put(where, lastLoad);
                     opened = true;
                     host.browser().loadUrl(page.url);
                 };
@@ -269,6 +280,26 @@ final class Agent {
                 later(step, 2500, () -> settle(step, 0));
             });
         });
+    }
+
+    /** Some sites answer only a real browser: then their rules are read in the visible one. No rules, no visit. */
+    private void rulesInBrowser(int step, Page page) {
+        final String where = hostOf(page.url);
+        say("Чета правилата на " + where + "…");
+        host.browser().loadUrl("https://" + where + "/robots.txt");
+        later(step, 7000, () -> js("document.body?document.body.innerText:''", raw -> {
+            if (step != run) return;
+            String text = "";
+            try { text = string(raw); } catch (JSONException ignored) { }
+            Log.i("JOBAgent", "rules of " + where + " in the browser: " + text.replaceAll("\\s+", " ").substring(0, Math.min(400, text.replaceAll("\\s+", " ").length())));
+            if (!text.toLowerCase(java.util.Locale.ROOT).contains("user-agent")) {
+                refused.add(where);
+                skip(where + ": отказва достъп и не показва правилата си");
+                return;
+            }
+            robots.put(where, text);
+            open(page);
+        }));
     }
 
     /** Polls until the page has text (many job pages render late), then goes on. */
@@ -634,6 +665,7 @@ final class Agent {
             c.setConnectTimeout(10000); c.setReadTimeout(15000);
             int code = c.getResponseCode();
             if (code >= 500) throw new IOException("HTTP " + code);
+            if (code == 401 || code == 403 || code == 429) return null;   // refused, which is not the same as "no rules"
             if (code >= 400) return "";
             return slurp(c.getInputStream(), 512000);
         } finally { c.disconnect(); }
@@ -647,12 +679,19 @@ final class Agent {
         return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 
-    private boolean robotsAllow(String url) throws Exception {
-        URI u = new URI(url);
-        String rules = robots.get(u.getHost());
-        if (rules == null) { rules = get("https://" + u.getHost() + "/robots.txt"); robots.put(u.getHost(), rules); }
-        String path = (u.getRawPath() == null || u.getRawPath().isEmpty() ? "/" : u.getRawPath()) + (u.getRawQuery() == null ? "" : "?" + u.getRawQuery());
-        return AgentRules.robotsAllow(rules, path);
+    private String rulesOf(String where) throws IOException {
+        String rules = robots.get(where);
+        if (rules == null) {
+            rules = get("https://" + where + "/robots.txt");
+            if (rules != null) robots.put(where, rules);
+        }
+        return rules;
+    }
+
+    private static String pathOf(String url) {
+        android.net.Uri u = android.net.Uri.parse(url);
+        String path = u.getEncodedPath() == null || u.getEncodedPath().isEmpty() ? "/" : u.getEncodedPath();
+        return path + (u.getEncodedQuery() == null ? "" : "?" + u.getEncodedQuery());
     }
 
     // ------------------------------------------------------------ helpers
