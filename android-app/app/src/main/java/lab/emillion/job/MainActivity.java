@@ -44,10 +44,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * JOB's opt-in mobile companion, not a scraping bot. The original JOB repository
- * continues to own source ingestion, LLM matching and publication.
+ * JOB's mobile companion. ▶ starts the live agent (see Agent); the older list crawl
+ * stays in the panel. The JOB repository owns source ingestion and publication.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements Agent.Host {
     private static final String JOB_HOME = "https://emillion-lab.github.io/JOB/";
     private static final int MAX_URLS = 250;
     private static final int MAX_JOBS = 200;
@@ -70,6 +70,9 @@ public class MainActivity extends Activity {
     private LinearLayout root;
     private LinearLayout panel;
     private Button panelToggle;
+    private Button agentButton;
+    private Agent agent;
+    private boolean pausedByBackground;
     private EditText urlsInput;
     private WebView browser;
     private TextView status;
@@ -109,6 +112,7 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        agent = new Agent(this);
         buildInterface();
         configureBrowser();
         loadReport();
@@ -174,17 +178,20 @@ public class MainActivity extends Activity {
         brand.setPadding(dp(4), 0, dp(6), 0);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
         bar.addView(brand);
-        status = text("Готово. ☰ отваря панела.", 11, Color.WHITE);
+        status = text("Натисни ▶ и гледай как ИИ обикаля обявите.", 11, Color.WHITE);
         status.setPadding(dp(4), 0, dp(4), 0);
         status.setMaxLines(2);
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
         status.setOnClickListener(v -> toast(status.getText().toString()));
         bar.addView(status, new LinearLayout.LayoutParams(0, -2, 1));
-        Button barStart = barButton("▶", bar);
-        barStart.setOnClickListener(v -> begin());
+        agentButton = barButton("▶", bar);
+        agentButton.setContentDescription("Старт на ИИ агента");
+        agentButton.setOnClickListener(v -> toggleAgent());
         Button barStop = barButton("■", bar);
+        barStop.setContentDescription("Стоп");
         barStop.setOnClickListener(v -> stop("Спряно от теб."));
         panelToggle = barButton("☰", bar);
+        panelToggle.setContentDescription("Панел");
         panelToggle.setOnClickListener(v -> setPanel(panel.getVisibility() != View.VISIBLE));
 
         panel = new LinearLayout(this);
@@ -198,6 +205,10 @@ public class MainActivity extends Activity {
             ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
             if (panelScroll.getHeight() > cap && lp.height != cap) { lp.height = cap; panelScroll.setLayoutParams(lp); }
         });
+
+        LinearLayout agentRow = row();
+        button("Резултати от ИИ", agentRow).setOnClickListener(v -> showAgentResults());
+        button("ИИ: оцени тази обява", agentRow).setOnClickListener(v -> { setPanel(false); agent.readCurrent(); });
 
         urlsInput = new EditText(this);
         urlsInput.setTextColor(Color.WHITE);
@@ -255,7 +266,7 @@ public class MainActivity extends Activity {
         panel.addView(delay, new LinearLayout.LayoutParams(-1, dp(35)));
 
         LinearLayout actions = row();
-        button("▶ Старт", actions).setOnClickListener(v -> begin());
+        button("▶ Списък", actions).setOnClickListener(v -> begin());
         readButton = button("Прочети", actions);
         readButton.setOnClickListener(v -> inspect(false, false));
         nextButton = button("Следваща", actions);
@@ -324,6 +335,7 @@ public class MainActivity extends Activity {
                     setStatus("Небезопасна или неподдържана връзка е блокирана.");
                     return true;
                 }
+                if (agent.active()) return agent.blocks(target, request.isRedirect());
                 // During automated batches, page links may lead off the authorized site.
                 if (running && !sameHost(activePage, target)) {
                     pauseForHuman("Пренасочване към друг домейн. Спри или прегледай ръчно.");
@@ -361,6 +373,7 @@ public class MainActivity extends Activity {
             }
 
             @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
+                if (request.isForMainFrame() && agent.active()) { agent.httpError(response.getStatusCode()); return; }
                 if (request.isForMainFrame() && running && sameHost(activePage, request.getUrl().toString())) {
                     int code = response.getStatusCode();
                     if (code == 403 || code == 429) {
@@ -370,6 +383,7 @@ public class MainActivity extends Activity {
             }
 
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame() && agent.active()) { agent.loadError(); return; }
                 if (request.isForMainFrame() && running && sameHost(activePage, request.getUrl().toString())) {
                     deferCurrentSource("Грешка при зареждането на source");
                 }
@@ -399,7 +413,7 @@ public class MainActivity extends Activity {
         catch (Exception ignored) { return ""; }
     }
 
-    private boolean manualOnly(String candidate) {
+    private boolean manualOnlyHost(String candidate) {
         try {
             String host = new URI(candidate).getHost().toLowerCase(Locale.ROOT);
             for (String restricted : MANUAL_ONLY_HOSTS) {
@@ -425,6 +439,7 @@ public class MainActivity extends Activity {
 
     private void begin() {
         if (running) { toast("Сканирането вече работи."); return; }
+        if (agent.active()) { toast("Първо спри ИИ агента с ■."); return; }
         String raw = urlsInput.getText().toString();
         String[] candidates = raw.trim().split("[\\s,;]+");
         ArrayList<String> checked = new ArrayList<>();
@@ -476,7 +491,7 @@ public class MainActivity extends Activity {
             finishBatch();
             return;
         }
-        if (fullSpeedSession && manualOnly(queue.get(queueIndex))) {
+        if (fullSpeedSession && manualOnlyHost(queue.get(queueIndex))) {
             activePage = queue.get(queueIndex++);
             deferCurrentSource("Платформата е само за ръчно посещение", false);
             return;
@@ -514,7 +529,7 @@ public class MainActivity extends Activity {
         resumeButton.setEnabled(running && captchaPaused && !sourceDenied);
         skipButton.setEnabled(running && captchaPaused);
         reportButton.setEnabled(!siteResults.isEmpty());
-        stopButton.setEnabled(running);
+        stopButton.setEnabled(running || agent.active());
     }
 
     private void schedule(Runnable action, long delayMs) {
@@ -546,7 +561,8 @@ public class MainActivity extends Activity {
         navigationGeneration++;
         cancelPending();
         if (mode != null) mode.setEnabled(true);
-        if (status != null) setStatus(why);
+        if (agent.active()) agent.stop(why);
+        else if (status != null) setStatus(why);
         saveReport();
         updateButtons();
     }
@@ -1071,10 +1087,97 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ------------------------------------------------------------ live agent
+    private void toggleAgent() {
+        if (running) { toast("Първо спри обхода на списъка с ■."); return; }
+        reviewingHA = false;
+        setPanel(false);
+        agent.start(); // also pauses and resumes
+    }
+
+    @Override public WebView browser() { return browser; }
+    @Override public void status(String message) { setStatus(message); }
+    @Override public boolean manualOnly(String url) { return manualOnlyHost(url); }
+    @Override public android.content.SharedPreferences prefs() { return getPreferences(MODE_PRIVATE); }
+
+    @Override public String asset(String name) throws java.io.IOException {
+        try (java.io.InputStream in = getAssets().open(name)) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
+            return out.toString("UTF-8");
+        }
+    }
+
+    @Override public void stateChanged() {
+        boolean working = agent.active() && !agent.paused();
+        agentButton.setText(working ? "❚❚" : "▶");
+        agentButton.setTextSize(working ? 13 : 18);
+        agentButton.setContentDescription(working ? "Пауза" : agent.active() ? "Продължи" : "Старт на ИИ агента");
+        int keepOn = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+        if (working) getWindow().addFlags(keepOn); else if (!running) getWindow().clearFlags(keepOn);
+        updateButtons();
+    }
+
+    @Override public void finished(String summary) {
+        if (isFinishing() || isDestroyed()) return;
+        new AlertDialog.Builder(this).setTitle("Обходът приключи").setMessage(summary)
+            .setPositiveButton("Виж резултатите", (d, w) -> showAgentResults())
+            .setNegativeButton("Затвори", (d, w) -> { }).show();
+    }
+
+    private void showAgentResults() {
+        JSONArray all = agent.results();
+        ArrayList<JSONObject> rows = new ArrayList<>();
+        for (int i = 0; i < all.length(); i++) if (all.optJSONObject(i) != null) rows.add(all.optJSONObject(i));
+        if (rows.isEmpty()) { toast("Още няма прочетени обяви. Натисни ▶."); return; }
+        rows.sort((a, b) -> b.optInt("score") - a.optInt("score"));
+        String[] labels = new String[rows.size()];
+        for (int i = 0; i < labels.length; i++) {
+            JSONObject o = rows.get(i);
+            String v = o.optString("verdict");
+            labels[i] = (v.equals("yes") ? "✅ " : v.equals("maybe") ? "🤔 " : "❌ ") + o.optInt("score") + " · " + o.optString("title") +
+                (o.optString("company").isEmpty() ? "" : " · " + o.optString("company")) + "\n" + o.optString("language");
+        }
+        new AlertDialog.Builder(this).setTitle("Прочетени от ИИ · " + rows.size())
+            .setItems(labels, (d, which) -> showAgentResult(rows.get(which)))
+            .setPositiveButton("Затвори", (d, w) -> { })
+            .setNeutralButton("Сподели", (d, w) -> {
+                Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain");
+                StringBuilder text = new StringBuilder();
+                for (JSONObject o : rows) if (!"no".equals(o.optString("verdict")))
+                    text.append(o.optInt("score")).append(" · ").append(o.optString("title")).append("\n").append(o.optString("language"))
+                        .append(" · ").append(o.optString("reason")).append("\n").append(o.optString("url")).append("\n\n");
+                send.putExtra(Intent.EXTRA_TEXT, text.length() == 0 ? "Няма подходящи обяви." : text.toString());
+                startActivity(Intent.createChooser(send, "Сподели подходящите"));
+            }).show();
+    }
+
+    private void showAgentResult(JSONObject o) {
+        String pay = o.optString("salary");
+        new AlertDialog.Builder(this).setTitle(o.optString("title"))
+            .setMessage(o.optInt("score") + "/100 · " + o.optString("company") + "\n" + o.optString("location") + " · " + o.optString("workMode") +
+                "\n" + o.optString("language") + "\nЗаплата: " + (pay.isEmpty() ? "не е посочена" : pay) +
+                (o.optBoolean("partial") ? "\nПрочетен е само откъс от обявата." : "") + "\n\n" + o.optString("reason") +
+                "\n\nИИ може да греши. Прочети обявата, преди да решиш.")
+            .setPositiveButton("Отвори обявата", (d, w) -> { if (isHttps(o.optString("url"))) openManual(o.optString("url")); })
+            .setNegativeButton("Назад", (d, w) -> showAgentResults()).show();
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        if (agent.active() && !agent.paused()) { pausedByBackground = true; agent.pause("Пауза, докато приложението е на заден план."); }
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (pausedByBackground) { pausedByBackground = false; agent.resume(); }
+    }
+
     private void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_LONG).show(); }
     @Override public void onBackPressed() {
         if (panel != null && panel.getVisibility() == View.VISIBLE) { setPanel(false); return; }
-        if (running) {
+        if (running || (agent.active() && !agent.paused())) {
             new AlertDialog.Builder(this).setMessage("Сканирането е активно. Спри го?")
                 .setPositiveButton("Стоп", (d,w) -> stop("Спряно от теб."))
                 .setNegativeButton("Остани", (d,w) -> { }).show();
@@ -1083,6 +1186,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         stop("Затворено.");
+        agent.shutdown();
         browser.destroy();
         super.onDestroy();
     }
