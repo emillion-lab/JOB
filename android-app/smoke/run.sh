@@ -47,6 +47,7 @@ PY
 tap "Старт на ИИ агента"
 for i in $(seq -w 1 10); do sleep 9; shot "$i"; done
 step "watched the first run"
+adb shell echo yes >/dev/null 2>&1 || { step "the emulator died before the test could start"; exit 1; }
 tap "Стоп"; sleep 3
 tap "Резултати"; sleep 5
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/results.xml" >/dev/null 2>&1
