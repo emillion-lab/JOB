@@ -10,10 +10,16 @@
 set -u
 PKG=lab.emillion.job
 OUT=/tmp/smoke; mkdir -p "$OUT"
+adb() { timeout 60 "$(type -P adb)" "$@"; }          # no single command may hang the job
+step() { echo "$(date -u +%T) $*" | tee -a "$OUT/progress.log"; }
+trap 'step "exit code $?"' EXIT
+step "emulator is up: $(adb shell getprop ro.build.version.release)"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk || exit 1
+step installed
 adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity"
+step launched
 sleep 15; shot 00-start
 for try in 1 2 3 4; do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
@@ -27,9 +33,10 @@ PY
   [ -n "$XY" ] && [ "$XY" != None ] && break
   sleep 5
 done
-echo "start button at: $XY"
+step "start button at: $XY"
 adb shell input tap $XY
 for i in $(seq -w 1 24); do sleep 9; shot "$i"; done
+step "watched the agent"
 adb logcat -d -s JOBAgent:V > "$OUT/agent.log"
 adb logcat -d -b crash > "$OUT/crash.log"
 tail -n 300 "$OUT/crash.log" | grep -q "Process: $PKG" && { echo "the app crashed"; grep -A12 "Process: $PKG" "$OUT/crash.log" | head -30; exit 1; }
