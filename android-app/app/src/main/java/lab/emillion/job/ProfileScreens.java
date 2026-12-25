@@ -169,7 +169,6 @@ final class ProfileScreens {
         {"jobs.ch", "https://www.jobs.ch/en/vacancies/?term={q}"},
         {"jobup.ch", "https://www.jobup.ch/en/jobs/?term={q}"},
         {"XING", "https://www.xing.com/jobs/search?keywords={q}&location={l}"},
-        {"Jobs.bg", "https://www.jobs.bg/"},
         {"Glassdoor", "https://www.glassdoor.com/Job/index.htm"},
         {"SwissDevJobs", "https://swissdevjobs.ch/"},
         {"Wellfound", "https://wellfound.com/jobs"},
