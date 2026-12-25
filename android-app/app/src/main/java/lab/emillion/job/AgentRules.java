@@ -94,7 +94,7 @@ final class AgentRules {
      * Turns the model's reading into a verdict. A foreign language counts as a requirement only when the
      * quote the model gives really stands in the advertisement; otherwise it is reported as unconfirmed.
      */
-    static JSONObject verdict(JSONObject ai, String text) throws JSONException {
+    static JSONObject verdict(JSONObject ai, String text, Profile who) throws JSONException {
         JSONObject out = new JSONObject();
         int score = Math.max(0, Math.min(100, ai.optInt("score", 0)));
         boolean partial = text.length() < SHORT_TEXT;
@@ -104,7 +104,7 @@ final class AgentRules {
             JSONObject l = languages.optJSONObject(i);
             if (l == null) continue;
             String name = l.optString("language").trim();
-            if (name.isEmpty() || name.matches("(?i).*(english|bulgarian|английски|български).*")) continue;
+            if (name.isEmpty() || who.speaks(name)) continue;
             if (!l.optString("level").toLowerCase(Locale.ROOT).startsWith("requir")) preferred.add(name);
             else if (quoted(text, l.optString("quote"))) required.add(name);
             else unconfirmed.add(name);
