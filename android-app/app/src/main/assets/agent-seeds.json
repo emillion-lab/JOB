@@ -1,0 +1,90 @@
+{
+  "_note": "Listings the phone agent walks, in this order. The app reads this file from GitHub on every start, so a site can be added without a new APK. jobLink is a regular expression for the site's own job pages.",
+  "listings": [
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "remotely.bg",
+      "url": "https://remotely.bg/jobs/non-tech/operatsii",
+      "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "DEV.BG",
+      "url": "https://dev.bg/company/jobs/it-project-management/",
+      "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/2/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "remotely.bg",
+      "url": "https://remotely.bg/jobs/tech/data-ai",
+      "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/3/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "remotely.bg",
+      "url": "https://remotely.bg/jobs/non-tech/produkt",
+      "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "DEV.BG",
+      "url": "https://dev.bg/company/jobs/it-project-management/remote/",
+      "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/4/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "remotely.bg",
+      "url": "https://remotely.bg/jobs/non-tech/poddrazhka",
+      "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/5/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "remotely.bg",
+      "url": "https://remotely.bg/jobs",
+      "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/6/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/7/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/8/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/9/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "Jobs Without German",
+      "url": "https://www.jobswithoutgerman.de/switzerland/page/10/",
+      "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    }
+  ]
+}
