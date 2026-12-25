@@ -42,6 +42,32 @@ jobs:
           name: JOB-Browser-debug-APK
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      # The runner has KVM: the APK runs on a real Android 15 image before anyone is asked to install it.
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Smoke test on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash android-app/smoke/run.sh
+      # Screenshots carry the model's opinion of the candidate, so they are published encrypted only.
+      - name: Keep the evidence
+        if: always() && github.ref == 'refs/heads/main'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d /tmp/smoke ] || exit 0
+          tar czf /tmp/smoke.tgz -C /tmp smoke
+          openssl cms -encrypt -binary -aes256 -outform DER -in /tmp/smoke.tgz -out smoke.cms android-app/smoke/evidence-cert.pem
+          gh release view android-smoke >/dev/null 2>&1 || gh release create android-smoke --prerelease --title "Android smoke test evidence" --notes "Encrypted screenshots of the last emulator run. Not an app release."
+          gh release upload android-smoke smoke.cms --clobber
       # A release asset downloads on the phone without a GitHub login, unlike an artifact.
       # Stable link: https://github.com/emillion-lab/JOB/releases/latest/download/JOB-Browser.apk
       - name: Publish as release
@@ -57,5 +83,5 @@ jobs:
             gh release upload "$TAG" JOB-Browser.apk --clobber
           else
             gh release create "$TAG" JOB-Browser.apk --title "JOB Browser ${VERSION}" \
-              --notes "Debug build from ${GITHUB_SHA::7}. Not a Play Store release. Not yet tested on a device."
+              --notes "Debug build from ${GITHUB_SHA::7}. Not a Play Store release. Started on an Android 15 emulator in CI; not tested on a phone."
           fi
