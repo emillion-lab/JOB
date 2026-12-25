@@ -88,6 +88,7 @@ final class Agent {
     private final ArrayDeque<Page> jobs = new ArrayDeque<>();
     private final Map<String, String> robots = new HashMap<>();
     private final Set<String> refused = new HashSet<>();
+    private final Set<String> retried = new HashSet<>();
     private final List<String> skipped = new ArrayList<>();
     private JSONObject seen = new JSONObject(), walked = new JSONObject();
     private int resting, aiFailures, listingsTotal, listingsOpened;
@@ -111,7 +112,7 @@ final class Agent {
         catch (IOException e) { host.status("Липсва част от приложението: agent.js"); return; }
         active = true; paused = false; current = null; excerpt = null;
         aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = 0;
-        listings.clear(); jobs.clear(); refused.clear(); robots.clear(); skipped.clear();
+        listings.clear(); jobs.clear(); refused.clear(); robots.clear(); skipped.clear(); retried.clear();
         loadMemory();
         final int step = ++run;
         host.stateChanged();
@@ -257,12 +258,14 @@ final class Agent {
 
     private void choose(int step, int tries) {
         final Page page = current;
-        js(script + ";__jobAgent.list(" + JSONObject.quote(page.pattern) + ")", raw -> {
+        js(script + ";JSON.stringify({ready:document.readyState,anchors:document.links.length,jobs:JSON.parse(__jobAgent.list(" + JSONObject.quote(page.pattern) + "))})", raw -> {
             if (step != run) return;
             final List<JSONObject> fresh = new ArrayList<>();
             int total = 0;
+            JSONObject answer = object(raw);
+            boolean ready = answer != null && answer.optString("ready").equals("complete");
             try {
-                JSONArray all = new JSONArray(string(raw));
+                JSONArray all = answer == null ? new JSONArray() : answer.getJSONArray("jobs");
                 Pattern own = Pattern.compile(page.pattern);
                 total = all.length();
                 for (int i = 0; i < all.length() && fresh.size() < 40; i++) {
@@ -270,8 +273,15 @@ final class Agent {
                     if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url"))) fresh.add(o);
                 }
             } catch (Exception e) { total = 0; }
-            // Lists that render late get a few more seconds before they count as empty.
-            if (total == 0 && tries < 4) { later(step, 2000, () -> choose(step, tries + 1)); return; }
+            // A list still loading over a slow network gets up to a minute before it counts as empty.
+            if (total == 0 && tries < (ready ? 4 : 30)) { later(step, 2000, () -> choose(step, tries + 1)); return; }
+            if (total == 0) Log.i("JOBAgent", "no job links: ready=" + ready + " links=" + (answer == null ? -1 : answer.optInt("anchors")));
+            if (total == 0 && retried.add(page.url)) {
+                listings.addLast(page); listingsTotal++;
+                say(page.site + ": списъкът не се зареди. Ще опитам пак накрая.");
+                later(step, 1500, this::next);
+                return;
+            }
             if (total == 0) { skip(page.site + ": не намирам обяви на " + page.url); return; }
             if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + " обяви, всички вече прегледани."); later(step, 1500, this::next); return; }
             say(page.site + ": " + fresh.size() + " нови обяви. ИИ избира кои да отвори…");
