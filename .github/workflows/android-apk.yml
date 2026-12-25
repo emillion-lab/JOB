@@ -48,8 +48,11 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Smoke test on an emulator
+        timeout-minutes: 14
         uses: reactivecircus/android-emulator-runner@v2
         with:
+          emulator-boot-timeout: 420
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           api-level: 35
           target: google_apis
           arch: x86_64
@@ -64,8 +67,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [ -d /tmp/smoke ] || exit 0
-          mkdir -p evidence
+          mkdir -p evidence /tmp/smoke
+          cp /tmp/smoke/progress.log evidence/ || echo "the emulator never reached the test script" > evidence/progress.log
           cp /tmp/smoke/00-start.png /tmp/smoke/01.png /tmp/smoke/02.png evidence/ || true
           touch /tmp/smoke/agent.log /tmp/smoke/crash.log
           grep -v -e 'verdict {' -e '/100' /tmp/smoke/agent.log > evidence/agent.log || true
