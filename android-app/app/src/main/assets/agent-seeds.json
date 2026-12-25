@@ -1,5 +1,5 @@
 {
-  "_note": "Listings the phone agent walks, in this order. The app reads this file from GitHub on every start, so a site can be added without a new APK. jobLink is a regular expression for the site's own job pages.",
+  "_note": "Listings the phone agent walks, in this order. The app reads this file from GitHub on every start, so a site can be added without a new APK. jobLink is a regular expression for the site's own job pages. searches: address templates filled with the words and countries of the chosen profile (apps from 0.5).",
   "listings": [
     {
       "site": "DEV.BG",
@@ -12,9 +12,19 @@
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
     },
     {
+      "site": "Arbeitnow.ch",
+      "url": "https://www.arbeitnow.ch/english-speaking-jobs",
+      "jobLink": "^https://www\\.arbeitnow\\.ch/jobs/companies/[^/]+/[^/?#]+/?$"
+    },
+    {
       "site": "remotely.bg",
       "url": "https://remotely.bg/jobs/non-tech/operatsii",
       "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "We Work Remotely",
+      "url": "https://weworkremotely.com/categories/remote-management-and-finance-jobs",
+      "jobLink": "^https://weworkremotely\\.com/remote-jobs/(?!new|search)[^/?#]+/?$"
     },
     {
       "site": "DEV.BG",
@@ -22,9 +32,19 @@
       "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
     },
     {
+      "site": "Zaplata.bg",
+      "url": "https://www.zaplata.bg/it/",
+      "jobLink": "^https://www\\.zaplata\\.bg/[a-z-]+/[a-z-]+/\\d+/[^/?#]+/?$"
+    },
+    {
       "site": "Jobs Without German",
       "url": "https://www.jobswithoutgerman.de/switzerland/page/2/",
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "IamExpat Швейцария",
+      "url": "https://www.iamexpat.ch/career/jobs-switzerland?language=english",
+      "jobLink": ""
     },
     {
       "site": "DEV.BG",
@@ -32,9 +52,19 @@
       "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
     },
     {
+      "site": "Jobgether",
+      "url": "https://jobgether.com/remote-jobs/switzerland/tech-management",
+      "jobLink": ""
+    },
+    {
       "site": "remotely.bg",
       "url": "https://remotely.bg/jobs/tech/data-ai",
       "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
+    },
+    {
+      "site": "Arbeitnow.ch",
+      "url": "https://www.arbeitnow.ch/jobs/it",
+      "jobLink": "^https://www\\.arbeitnow\\.ch/jobs/companies/[^/]+/[^/?#]+/?$"
     },
     {
       "site": "Jobs Without German",
@@ -42,14 +72,29 @@
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
     },
     {
+      "site": "EU Remote Jobs",
+      "url": "https://euremotejobs.com/",
+      "jobLink": "^https://euremotejobs\\.com/job/[^/?#]+/?$"
+    },
+    {
       "site": "remotely.bg",
       "url": "https://remotely.bg/jobs/non-tech/produkt",
       "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
     },
     {
+      "site": "We Work Remotely",
+      "url": "https://weworkremotely.com/categories/remote-product-jobs",
+      "jobLink": "^https://weworkremotely\\.com/remote-jobs/(?!new|search)[^/?#]+/?$"
+    },
+    {
       "site": "DEV.BG",
       "url": "https://dev.bg/company/jobs/it-project-management/remote/",
       "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
+    },
+    {
+      "site": "EU Remote Jobs",
+      "url": "https://euremotejobs.com/jobs/remote-product-jobs/",
+      "jobLink": "^https://euremotejobs\\.com/job/[^/?#]+/?$"
     },
     {
       "site": "Jobs Without German",
@@ -95,6 +140,13 @@
       "site": "Jobs Without German",
       "url": "https://www.jobswithoutgerman.de/switzerland/page/10/",
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    }
+  ],
+  "searches": [
+    {
+      "site": "Himalayas",
+      "url": "https://himalayas.app/jobs/countries/{country}/{word}",
+      "jobLink": "^https://himalayas\\.app/companies/[^/]+/jobs/[^/?#]+/?$"
     }
   ]
 }
