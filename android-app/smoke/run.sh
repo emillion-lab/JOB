@@ -33,7 +33,7 @@ tap() { # by content description, so a moved button is noticed
     xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys
 s = open(sys.argv[1], encoding='utf-8').read()
-m = re.search('(?:content-desc|text)="' + re.escape(sys.argv[2]) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+m = re.search('(?:content-desc|text)="' + re.escape(sys.argv[2]) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s, re.I)
 print((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else None
 PY
 )
