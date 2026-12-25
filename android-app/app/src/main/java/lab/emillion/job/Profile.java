@@ -15,7 +15,7 @@ import java.util.Locale;
 final class Profile {
     static final String MAIN = "main";
 
-    String id = MAIN, name = "", goal = "", about = "", languages = "", words = "", places = "", sites = "";
+    String id = MAIN, name = "", goal = "", about = "", languages = "", words = "", places = "", sites = "", cv = "", cvName = "";
     boolean standardSites = true;
 
     static Profile main() {
@@ -23,7 +23,7 @@ final class Profile {
         p.name = "ИИ + ITSM";
         p.goal = "Старша роля, която съчетава ИИ (LLM инструменти, автоматизация, внедряване на ИИ, AI operations) с управление на ИТ услуги, " +
             "service delivery, операции или трансформация.\nМясто: София или дистанционно от България, над 4000 евро нето на месец; " +
-            "или Швейцария с преместване, над 6500 евро нето на месец.\nЧисто управление на услуги без ИИ става, но с по-ниска оценка.\n" +
+            "или Швейцария с преместване, над 6500 евро нето на месец.\nУправление на ИТ услуги без ИИ също е добре. ИИ е предимство, не условие.\n" +
             "Не искам: програмиране, data science, продажби, младши роли.";
         p.about = "Над 20 години управление на ИТ услуги в големи компании (HP, DXC, IBM). ITIL, PRINCE2, ServiceNow, Jira. Инциденти, проблеми, " +
             "промени, SLA, доставчици, ескалации, отчети. Води около 45 проекта с ИИ, като насочва ИИ, без сам да програмира.";
@@ -38,7 +38,7 @@ final class Profile {
 
     JSONObject toJson() throws JSONException {
         return new JSONObject().put("id", id).put("name", name).put("goal", goal).put("about", about).put("languages", languages)
-            .put("words", words).put("places", places).put("sites", sites).put("standardSites", standardSites);
+            .put("words", words).put("places", places).put("sites", sites).put("cv", cv).put("cvName", cvName).put("standardSites", standardSites);
     }
 
     static Profile fromJson(JSONObject o) {
@@ -46,6 +46,7 @@ final class Profile {
         p.id = o.optString("id", MAIN).replaceAll("[^A-Za-z0-9]", "");
         p.name = o.optString("name"); p.goal = o.optString("goal"); p.about = o.optString("about");
         p.languages = o.optString("languages"); p.words = o.optString("words"); p.places = o.optString("places");
+        p.cv = o.optString("cv"); p.cvName = o.optString("cvName");
         p.sites = o.optString("sites"); p.standardSites = o.optBoolean("standardSites", true);
         return p;
     }
@@ -71,9 +72,42 @@ final class Profile {
         return out.toString();
     }
 
+    /** AI in the work is a bonus only for someone who looks for it. */
+    boolean wantsAi() { return (" " + goal + " ").matches("(?is).*[^\\p{L}](ИИ|AI|LLM|изкуствен интелект)[^\\p{L}].*"); }
+
     static List<String> lines(String text) {
         List<String> out = new ArrayList<>();
         for (String s : text.split("\\r?\\n")) if (!s.trim().isEmpty() && !out.contains(s.trim())) out.add(s.trim());
+        return out;
+    }
+
+    // ------------------------------------------------------------ search addresses
+    private static final String[] COUNTRIES = {
+        "bulgaria|българия|sofia|софия|plovdiv|пловдив|varna|варна", "switzerland|schweiz|швейцария|zurich|zürich|цюрих|geneva|женева|basel|базел",
+        "germany|deutschland|германия|berlin|берлин|munich|мюнхен", "austria|австрия|vienna|виена", "netherlands|нидерландия|холандия|amsterdam|амстердам",
+        "ireland|ирландия|dublin", "united-kingdom|великобритания|англия|london|лондон", "spain|испания", "greece|гърция", "romania|румъния",
+        "france|франция", "italy|италия", "belgium|белгия", "poland|полша", "portugal|португалия"};
+
+    List<String> countries() {
+        List<String> out = new ArrayList<>();
+        for (String place : lines(places)) for (String c : COUNTRIES) for (String n : c.split("\\|"))
+            if (place.toLowerCase(Locale.ROOT).replace(' ', '-').contains(n) && !out.contains(c.split("\\|")[0])) out.add(c.split("\\|")[0]);
+        return out;
+    }
+
+    static String slug(String words) { return words.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", ""); }
+
+    /** Fills {word} and {country} of a search address; words that are not in Latin letters have no such page. */
+    List<String> searches(String template, String onlyCountry) {
+        List<String> out = new ArrayList<>();
+        for (String word : lines(words)) {
+            if (word.matches(".*[^\\x00-\\x7F].*") || slug(word).isEmpty()) continue;
+            for (String country : countries()) {
+                if (!onlyCountry.isEmpty() && !onlyCountry.equals(country)) continue;
+                String url = template.replace("{word}", slug(word)).replace("{country}", country);
+                if (!out.contains(url)) out.add(url);
+            }
+        }
         return out;
     }
 
