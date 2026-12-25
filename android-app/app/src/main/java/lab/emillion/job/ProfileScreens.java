@@ -169,6 +169,8 @@ final class ProfileScreens {
         {"jobs.ch", "https://www.jobs.ch/en/vacancies/?term={q}"},
         {"jobup.ch", "https://www.jobup.ch/en/jobs/?term={q}"},
         {"XING", "https://www.xing.com/jobs/search?keywords={q}&location={l}"},
+        {"Jobs.bg: ИТ мениджъри, София", "https://www.jobs.bg/front_job_search.php?location_sid=1&s_c%5B0%5D=1780"},
+        {"Jobs.bg: ИТ проекти, София", "https://www.jobs.bg/front_job_search.php?s_c%5B%5D=1786&location_sid=1"},
         {"Glassdoor", "https://www.glassdoor.com/Job/index.htm"},
         {"SwissDevJobs", "https://swissdevjobs.ch/"},
         {"Wellfound", "https://wellfound.com/jobs"},
