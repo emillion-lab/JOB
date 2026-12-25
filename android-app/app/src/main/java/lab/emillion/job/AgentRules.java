@@ -1,0 +1,147 @@
+package lab.emillion.job;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Pattern;
+
+/** The agent's decisions that must not depend on the model. No Android classes, so it runs in a plain JVM test. */
+final class AgentRules {
+    private AgentRules() { }
+
+    static final int SHORT_TEXT = 900;
+
+    // ------------------------------------------------------------ robots.txt (RFC 9309: longest match, allow wins a tie)
+    static boolean robotsAllow(String robots, String pathAndQuery) {
+        List<String[]> rules = new ArrayList<>();
+        boolean groupApplies = false, lastWasAgent = false;
+        for (String raw : robots.split("\\r?\\n|\\r")) {
+            String line = raw.replaceFirst("#.*", "").trim();
+            int colon = line.indexOf(':');
+            if (colon < 0) continue;
+            String key = line.substring(0, colon).trim().toLowerCase(Locale.ROOT);
+            String value = line.substring(colon + 1).trim();
+            if (key.equals("user-agent")) {
+                if (!lastWasAgent) groupApplies = false;
+                if (value.equals("*")) groupApplies = true;
+                lastWasAgent = true;
+            } else if (key.equals("allow") || key.equals("disallow")) {
+                lastWasAgent = false;
+                if (groupApplies && !value.isEmpty()) rules.add(new String[]{key, value});
+            }
+        }
+        int best = -1;
+        boolean allowed = true;
+        for (String[] rule : rules) {
+            if (!robotsMatch(rule[1], pathAndQuery)) continue;
+            int length = rule[1].length();
+            if (length > best || (length == best && rule[0].equals("allow"))) {
+                best = length;
+                allowed = rule[0].equals("allow");
+            }
+        }
+        return allowed;
+    }
+
+    private static boolean robotsMatch(String pattern, String path) {
+        boolean anchored = pattern.endsWith("$");
+        String body = anchored ? pattern.substring(0, pattern.length() - 1) : pattern;
+        StringBuilder regex = new StringBuilder();
+        for (String part : body.split("\\*", -1)) {
+            if (regex.length() > 0) regex.append(".*");
+            regex.append(Pattern.quote(part));
+        }
+        if (!anchored) regex.append(".*");
+        return Pattern.compile(regex.toString(), Pattern.DOTALL).matcher(path).matches();
+    }
+
+    // ------------------------------------------------------------ model output
+    /** First balanced JSON object in the reply. */
+    static JSONObject firstJson(String text) throws JSONException {
+        for (int start = text.indexOf('{'); start >= 0; start = text.indexOf('{', start + 1)) {
+            int depth = 0;
+            boolean inString = false;
+            for (int i = start; i < text.length(); i++) {
+                char c = text.charAt(i);
+                if (inString) {
+                    if (c == '\\') i++;
+                    else if (c == '"') inString = false;
+                } else if (c == '"') inString = true;
+                else if (c == '{') depth++;
+                else if (c == '}' && --depth == 0) {
+                    try { return new JSONObject(text.substring(start, i + 1)); }
+                    catch (JSONException broken) { break; }
+                }
+            }
+        }
+        throw new JSONException("no JSON object in the reply");
+    }
+
+    private static String fold(String s) {
+        return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").trim();
+    }
+
+    static boolean quoted(String text, String quote) {
+        String q = fold(quote);
+        return q.length() >= 4 && fold(text).contains(q);
+    }
+
+    /**
+     * Turns the model's reading into a verdict. A foreign language counts as a requirement only when the
+     * quote the model gives really stands in the advertisement; otherwise it is reported as unconfirmed.
+     */
+    static JSONObject verdict(JSONObject ai, String text) throws JSONException {
+        JSONObject out = new JSONObject();
+        int score = Math.max(0, Math.min(100, ai.optInt("score", 0)));
+        boolean partial = text.length() < SHORT_TEXT;
+        List<String> required = new ArrayList<>(), preferred = new ArrayList<>(), unconfirmed = new ArrayList<>();
+        JSONArray languages = ai.optJSONArray("languages");
+        for (int i = 0; languages != null && i < languages.length(); i++) {
+            JSONObject l = languages.optJSONObject(i);
+            if (l == null) continue;
+            String name = l.optString("language").trim();
+            if (name.isEmpty() || name.matches("(?i).*(english|bulgarian|английски|български).*")) continue;
+            if (!l.optString("level").toLowerCase(Locale.ROOT).startsWith("requir")) preferred.add(name);
+            else if (quoted(text, l.optString("quote"))) required.add(name);
+            else unconfirmed.add(name);
+        }
+        String pay = ai.isNull("salary") ? "" : ai.optString("salary").trim();
+        if (!pay.isEmpty() && !quoted(text, pay)) pay = "";
+        String payFit = pay.isEmpty() ? "unknown" : ai.optString("salary_fit", "unknown");
+
+        if (!required.isEmpty()) score = Math.min(score, 25);
+        if ("below".equals(payFit)) score = Math.min(score, 35);
+        if (ai.has("location_ok") && !ai.isNull("location_ok") && !ai.optBoolean("location_ok", true)) score = Math.min(score, 30);
+        boolean isJob = ai.optBoolean("is_job", true);
+        if (!isJob) score = 0;
+        // Never a clean "yes" on an excerpt or on an unconfirmed language claim: the person has to look.
+        String verdict = score >= 65 && !partial && unconfirmed.isEmpty() ? "yes" : score >= 45 ? "maybe" : "no";
+
+        String language = !required.isEmpty() ? "Иска " + String.join(", ", required)
+            : !unconfirmed.isEmpty() ? "Може да иска " + String.join(", ", unconfirmed) + " (провери)"
+            : !preferred.isEmpty() ? String.join(", ", preferred) + " е предимство"
+            : partial ? "Език: неясно, само откъс" : "Не иска друг език";
+        out.put("score", score).put("verdict", verdict).put("isJob", isJob).put("partial", partial);
+        out.put("language", language).put("salary", pay).put("salaryFit", payFit);
+        out.put("reason", ai.optString("reason").trim());
+        out.put("workMode", ai.optString("work_mode", "unknown"));
+        out.put("location", ai.optString("location").trim());
+        out.put("aiRole", ai.optBoolean("ai_role", false));
+        return out;
+    }
+
+    /** Which listing entries to open; only valid, unique positions, capped. */
+    static List<Integer> picks(JSONObject ai, int size, int cap) {
+        List<Integer> out = new ArrayList<>();
+        JSONArray open = ai.optJSONArray("open");
+        for (int i = 0; open != null && i < open.length() && out.size() < cap; i++) {
+            int n = open.optInt(i, -1);
+            if (n >= 0 && n < size && !out.contains(n)) out.add(n);
+        }
+        return out;
+    }
+}
