@@ -160,29 +160,123 @@ final class ProfileScreens {
         app.saveProfiles(all, now);
     }
 
-    /** Search pages the person opens and browses; the agent never walks these sites. */
+    /** Sites that refuse robots or need a sign-in: the person opens and browses them, the agent never walks them. */
+    private static final String[][] MANUAL = {
+        {"LinkedIn", "https://www.linkedin.com/jobs/search/?keywords={q}&location={l}"},
+        {"LinkedIn: вход (влизаш ти)", "https://www.linkedin.com/login"},
+        {"Indeed", "https://{indeed}.indeed.com/jobs?q={q}&l={l}"},
+        {"Google Jobs", "https://www.google.com/search?udm=8&q={q}+{l}"},
+        {"jobs.ch", "https://www.jobs.ch/en/vacancies/?term={q}"},
+        {"jobup.ch", "https://www.jobup.ch/en/jobs/?term={q}"},
+        {"XING", "https://www.xing.com/jobs/search?keywords={q}&location={l}"},
+        {"Jobs.bg", "https://www.jobs.bg/"},
+        {"Glassdoor", "https://www.glassdoor.com/Job/index.htm"},
+        {"SwissDevJobs", "https://swissdevjobs.ch/"},
+        {"Wellfound", "https://wellfound.com/jobs"},
+    };
+
     void manualSites() {
+        String[] names = new String[MANUAL.length];
+        for (int i = 0; i < names.length; i++) names[i] = MANUAL[i][0];
+        new AlertDialog.Builder(app).setTitle("Отваряш ти, оценява ИИ").setItems(names, (d, i) -> {
+            if (MANUAL[i][1].contains("{q}")) chooseWords(MANUAL[i][0], MANUAL[i][1]); else show(MANUAL[i][1]);
+        }).setNegativeButton("Затвори", (d, w) -> { }).show();
+    }
+
+    private void chooseWords(String site, String address) {
         Profile p = app.profile();
-        java.util.List<String> words = Profile.lines(p.words), places = Profile.lines(p.places);
+        java.util.List<String> words = Profile.lines(p.words), places = address.contains("{l}") ? Profile.lines(p.places) : new ArrayList<>();
         if (words.isEmpty()) { app.toast("Добави думи за търсене в профила."); return; }
         if (places.isEmpty()) places = java.util.Collections.singletonList("");
         ArrayList<String> labels = new ArrayList<>(), urls = new ArrayList<>();
-        labels.add("Вход в LinkedIn (влизаш ти)"); urls.add("https://www.linkedin.com/login");
-        for (String word : words) for (String place : places) {
-            String q = android.net.Uri.encode(word), l = android.net.Uri.encode(place);
-            labels.add("LinkedIn · " + word + (place.isEmpty() ? "" : " · " + place));
-            urls.add("https://www.linkedin.com/jobs/search/?keywords=" + q + "&location=" + l);
-        }
-        for (String word : words) for (String place : places) {
+        for (String place : places) for (String word : words) {
             boolean swiss = place.matches("(?i).*(switz|schweiz|швейцар|zurich|zürich|цюрих).*");
-            labels.add("Indeed · " + word + (place.isEmpty() ? "" : " · " + place));
-            urls.add("https://" + (swiss ? "ch" : "www") + ".indeed.com/jobs?q=" + android.net.Uri.encode(word) + "&l=" + android.net.Uri.encode(place));
+            labels.add(word + (place.isEmpty() ? "" : " · " + place));
+            urls.add(address.replace("{q}", android.net.Uri.encode(word)).replace("{l}", android.net.Uri.encode(place)).replace("{indeed}", swiss ? "ch" : "bg"));
         }
-        new AlertDialog.Builder(app).setTitle("Отваряш ти, оценява ИИ")
-            .setItems(labels.toArray(new String[0]), (d, i) -> {
-                app.setPanel(false);
-                app.openManual(urls.get(i));
-                app.toast("Отвори обява и натисни зеления бутон долу.");
-            }).setNegativeButton("Затвори", (d, w) -> { }).show();
+        new AlertDialog.Builder(app).setTitle(site).setItems(labels.toArray(new String[0]), (d, i) -> show(urls.get(i)))
+            .setNegativeButton("Назад", (d, w) -> manualSites()).show();
+    }
+
+    private void show(String url) {
+        app.setPanel(false);
+        app.openManual(url);
+        app.toast("Отвори обява и натисни зеления бутон долу.");
+    }
+
+    /** The usual "desktop site" switch of a browser, for sites whose mobile page only pushes their app. */
+    static void desktop(android.webkit.WebSettings settings, String mobileAgent, boolean on) {
+        settings.setUserAgentString(on ? mobileAgent.replaceFirst("\\(Linux; Android[^)]*\\)", "(X11; Linux x86_64)").replace(" Mobile ", " ") : mobileAgent);
+        settings.setUseWideViewPort(on);
+        settings.setLoadWithOverviewMode(on);
+        settings.setBuiltInZoomControls(on);
+        settings.setDisplayZoomControls(false);
+    }
+
+    // ------------------------------------------------------------ CV: offered when the person taps a site's upload button
+    private static final int PICK_CV = 71, PICK_OTHER = 72;
+    private android.webkit.ValueCallback<android.net.Uri[]> waiting;
+
+    void chooseCv() {
+        Profile p = app.profile();
+        AlertDialog.Builder box = new AlertDialog.Builder(app).setTitle("CV за „" + p.name + "“")
+            .setMessage(p.cv.isEmpty() ? "Избери файла веднъж. Когато сайт поиска CV, приложението ще ти го предложи. Файлът остава на телефона."
+                : "Избрано: " + p.cvName + "\n\nПредлага се, когато натиснеш „качи CV“ в някой сайт. Изпращаш винаги ти.")
+            .setPositiveButton(p.cv.isEmpty() ? "Избери файл" : "Смени", (d, w) -> pick(PICK_CV))
+            .setNegativeButton("Затвори", (d, w) -> { });
+        if (!p.cv.isEmpty()) box.setNeutralButton("Махни", (d, w) -> saveCv("", ""));
+        box.show();
+    }
+
+    private void pick(int request) {
+        android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(android.content.Intent.CATEGORY_OPENABLE).setType("*/*")
+            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        if (request == PICK_CV) i.putExtra(android.content.Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+        try { app.startActivityForResult(i, request); }
+        catch (android.content.ActivityNotFoundException e) { app.toast("Няма приложение за избор на файл."); answer(null); }
+    }
+
+    void picked(int request, android.net.Uri file) {
+        if (request == PICK_OTHER) { answer(file); return; }
+        if (request != PICK_CV || file == null) return;
+        try { app.getContentResolver().takePersistableUriPermission(file, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION); }
+        catch (SecurityException e) { app.toast("Този файл не може да се запомни. Избери го от „Изтегляния“."); return; }
+        String name = "CV";
+        try (android.database.Cursor c = app.getContentResolver().query(file, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) name = c.getString(0);
+        } catch (Exception ignored) { }
+        saveCv(file.toString(), name);
+        app.toast("Запомних " + name);
+    }
+
+    private void saveCv(String file, String name) {
+        ArrayList<Profile> all = app.profiles();
+        String now = app.profile().id;
+        for (Profile p : all) if (p.id.equals(now)) { p.cv = file; p.cvName = name; }
+        app.saveProfiles(all, now);
+    }
+
+    void offerCv(android.webkit.ValueCallback<android.net.Uri[]> callback) {
+        answer(null);
+        waiting = callback;
+        Profile p = app.profile();
+        if (p.cv.isEmpty()) { pick(PICK_OTHER); return; }
+        new AlertDialog.Builder(app).setTitle("Кой файл да дам на сайта?").setMessage("CV: " + p.cvName)
+            .setPositiveButton("Дай CV", (d, w) -> {
+                android.net.Uri file = android.net.Uri.parse(p.cv);
+                try (java.io.InputStream in = app.getContentResolver().openInputStream(file)) { answer(in == null ? null : file); }
+                catch (Exception e) { app.toast("CV файлът вече не е достъпен. Избери го пак от ☰ → Моето CV."); answer(null); }
+            })
+            .setNeutralButton("Друг файл", (d, w) -> pick(PICK_OTHER))
+            .setNegativeButton("Откажи", (d, w) -> answer(null))
+            .setOnCancelListener(d -> answer(null)).show();
+    }
+
+    /** The page waits until it gets an answer, also when that is "nothing". */
+    private void answer(android.net.Uri file) {
+        if (waiting != null) waiting.onReceiveValue(file == null ? null : new android.net.Uri[]{file});
+        waiting = null;
     }
 }
