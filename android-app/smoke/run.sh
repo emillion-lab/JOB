@@ -49,16 +49,21 @@ for i in $(seq -w 1 10); do sleep 9; shot "$i"; done
 step "watched the first run"
 adb shell echo yes >/dev/null 2>&1 || { step "the emulator died before the test could start"; exit 1; }
 tap "Стоп"; sleep 3
-tap "Резултати"; sleep 5
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/results.xml" >/dev/null 2>&1
-RESULTS=no; grep -q "Какво намери ИИ" "$OUT/results.xml" && grep -q "Отвори обявата\|Отхвърлени" "$OUT/results.xml" && RESULTS=yes
+tap "Резултати"
+RESULTS=no
+for i in 1 2 3 4 5; do
+  sleep 4; rm -f "$OUT/results.xml"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/results.xml" >/dev/null 2>&1
+  grep -q "Какво намери ИИ" "$OUT/results.xml" && grep -q "Отвори обявата\|Отхвърлени" "$OUT/results.xml" && { RESULTS=yes; break; }
+done
+step "results page parts: title $(grep -c "Какво намери ИИ" "$OUT/results.xml"), open $(grep -c "Отвори обявата" "$OUT/results.xml"), rejected $(grep -c "Отхвърлени" "$OUT/results.xml"), texts $(grep -o 'text="[^"]' "$OUT/results.xml" | wc -l)"
 step "results page shown: $RESULTS"
 tap "Панел"; sleep 2; tap "Профили"; sleep 2; tap "● ИИ + ITSM"; sleep 2; tap "Промени"; sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/profile.xml" >/dev/null 2>&1
 PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Опит и умения" "$OUT/profile.xml" && PROFILE=yes
 step "profile editor shown: $PROFILE"
 tap "Откажи"; sleep 2
-tap "Панел"; sleep 2; tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
+tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
 tap "Провери сайтовете"           # no AI calls: which of the sites really give advertisements
 for i in $(seq 34); do sleep 6; grep -q "Работят .* сайта" "$OUT/agent.log" && break; done
 step "sites checked: $(grep -o "Работят .* сайта" "$OUT/agent.log" | head -1)"
