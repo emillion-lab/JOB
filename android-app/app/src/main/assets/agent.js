@@ -1,5 +1,5 @@
-// Runs inside the opened page (evaluateJavascript). Reads and highlights only: it never clicks,
-// fills in a form, signs in or dismisses a dialog. Everything returned is untrusted page data.
+// Runs inside the opened page (evaluateJavascript). Reads and highlights; the only thing it ever clicks is a
+// cookie banner. It never fills in a form, signs in or applies. Everything returned is untrusted page data.
 (function () {
   var oneLine = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
   var strip = function (html) {
@@ -23,7 +23,57 @@
     return found;
   }
 
+  // Cookie banners: "necessary only" or "reject" when the site offers it, otherwise accept, so the page can be read.
+  var REJECT = '#onetrust-reject-all-handler,#CybotCookiebotDialogBodyButtonDecline,#CybotCookiebotDialogBodyLevelButtonLevelOptinDeclineAll,' +
+    '#didomi-notice-disagree-button,.cky-btn-reject,.cmplz-deny,.cc-deny,#cookiescript_reject,[data-testid="uc-deny-all-button"],.fc-cta-do-not-consent,#wt-cli-reject-btn';
+  var ACCEPT = '#onetrust-accept-btn-handler,#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll,#CybotCookiebotDialogBodyButtonAccept,' +
+    '#didomi-notice-agree-button,.cky-btn-accept,.cmplz-accept,.cc-allow,.cc-dismiss,#cookiescript_accept,[data-testid="uc-accept-all-button"],.fc-cta-consent,#cookie_action_close_header';
+  var NO = /^((reject|decline|deny|refuse)( all)?( cookies)?|(use |accept |allow )?(only )?(strictly )?(necessary|essential|required)( cookies)?( only)?|no,? thanks|отхвърл\S*( всички)?|отказ\S*( всички)?|(приемам |приеми )?само необходимите?( бисквитки)?)$/i;
+  var YES = /^((accept|allow|agree to|i accept|i agree|agree)( to)?( all)?( cookies)?( and close)?|ok|okay|got it|i understand|(приемам|приеми|разреши|разрешавам|съгласен съм|съгласен|съгласна|разбрах|добре|ок)( всички)?( бисквитки\S*)?)$/i;
+  function shown(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }
+  function cookieButton() {
+    var roots = [document], uc = document.getElementById('usercentrics-root'), i, j;
+    if (uc && uc.shadowRoot) roots.push(uc.shadowRoot);
+    var known = [REJECT, ACCEPT];
+    for (i = 0; i < known.length; i++) for (j = 0; j < roots.length; j++) {
+      var hit = Array.prototype.filter.call(roots[j].querySelectorAll(known[i]), shown)[0];
+      if (hit) return hit;
+    }
+    // Unknown banner: a small box that talks about cookies, floats over the page or is named after them.
+    var yes = null, all = document.querySelectorAll('button,[role="button"],input[type="button"],input[type="submit"],a');
+    for (i = 0; i < all.length; i++) {
+      var b = all[i], label = oneLine(b.innerText || b.value);
+      if (!label || label.length > 40 || !(NO.test(label) || YES.test(label)) || !shown(b)) continue;
+      if (b.tagName === 'A' && !/^(#|javascript:|$)/.test(b.getAttribute('href') || '')) continue;
+      for (var box = b.parentElement, up = 0; box && box !== document.body && up < 8; box = box.parentElement, up++) {
+        var text = box.innerText || '';
+        if (text.length > 4000 || box.querySelector('input[type="password"]')) break;
+        if (!/cookie|бисквитк/i.test(text)) continue;
+        var pos = getComputedStyle(box).position;
+        if (pos !== 'fixed' && pos !== 'sticky' && pos !== 'absolute' && !/cookie|consent|gdpr/i.test(box.id + ' ' + box.className) && !/dialog/.test(box.getAttribute('role') || '')) continue;
+        if (NO.test(label)) return b;
+        yes = yes || b;
+        break;
+      }
+    }
+    return yes;
+  }
+
   window.__jobAgent = {
+    autoCookies: function () {
+      clearInterval(window.__jobCookieTimer);
+      var left = 16;
+      var look = function () {
+        var b = null;
+        try { b = cookieButton(); } catch (e) { b = null; }
+        if (b) { window.__jobCookies = oneLine(b.innerText || b.value || b.id).slice(0, 40); b.click(); }
+        if (b || --left <= 0) clearInterval(window.__jobCookieTimer);
+      };
+      window.__jobCookieTimer = setInterval(look, 700);
+      look();
+      return true;
+    },
+
     // A challenge page is short and says so. A captcha widget on an apply form is not a challenge.
     state: function () {
       var t = bodyText();
@@ -34,10 +84,12 @@
     },
 
     list: function (pattern) {
-      var re = new RegExp(pattern), byUrl = {}, out = [];
+      // Without a pattern (the person's own site) every longer link of the same site is offered; job ids may sit in the query.
+      var re = pattern ? new RegExp(pattern) : null, byUrl = {}, out = [];
       document.querySelectorAll('a[href]').forEach(function (a) {
-        var url = a.href.split('#')[0].split('?')[0];
-        if (!re.test(url)) return;
+        var url = a.href.split('#')[0];
+        if (re) { url = url.split('?')[0]; if (!re.test(url)) return; }
+        else if (a.hostname !== location.hostname || url === location.href.split('#')[0] || a.closest('nav,footer') || oneLine(a.innerText).length < 8) return;
         var title = oneLine(a.innerText || a.getAttribute('aria-label') || a.title);
         var card = a.closest('li,article,tr,[class*="card"],[class*="job"]') || a.parentElement;
         var heading = !title && card && card.querySelector('h1,h2,h3,h4,h5,h6');
@@ -48,13 +100,14 @@
         if (title.length > known.title.length) known.title = title.slice(0, 160);
         if (!known.context) known.context = context;
       });
-      return JSON.stringify(out.filter(function (x) { return x.title || x.context; }).slice(0, 60));
+      return JSON.stringify(out.filter(function (x) { return x.title || x.context; }).slice(0, re ? 60 : 120));
     },
 
     mark: function (urls) {
       var first = null;
       document.querySelectorAll('a[href]').forEach(function (a) {
-        if (urls.indexOf(a.href.split('#')[0].split('?')[0]) < 0) return;
+        var url = a.href.split('#')[0];
+        if (urls.indexOf(url) < 0 && urls.indexOf(url.split('?')[0]) < 0) return;
         a.style.outline = '3px solid #12b981'; a.style.outlineOffset = '3px'; a.style.borderRadius = '4px';
         if (!first && a.offsetParent) first = a;
       });
