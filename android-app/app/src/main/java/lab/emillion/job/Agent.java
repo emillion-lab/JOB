@@ -55,7 +55,8 @@ final class Agent {
     private static final int MIN_GAP_MS = 4000;
     private static final int KEEP_RESULTS = 300;
     private static final long SEEN_MS = 21L * 24 * 3600 * 1000;
-    private static final String SEEN = "agent_seen_v1", RESULTS = "agent_results_v1", PENDING = "agent_pending_v1";
+    private static final String SEEN = "agent_seen_v1", RESULTS = "agent_results_v1", PENDING = "agent_pending_v1", WALKED = "agent_walked_v1";
+    private static final long REST_MS = 6L * 3600 * 1000;   // a listing is not worth reopening sooner
 
     private static final String GOAL =
         "GOAL: a senior role that combines AI (LLM tools, automation, AI adoption, AI operations) with IT service delivery, " +
@@ -88,7 +89,8 @@ final class Agent {
     private final Map<String, String> robots = new HashMap<>();
     private final Set<String> refused = new HashSet<>();
     private final List<String> skipped = new ArrayList<>();
-    private JSONObject seen = new JSONObject();
+    private JSONObject seen = new JSONObject(), walked = new JSONObject();
+    private int resting, aiFailures, listingsTotal, listingsOpened;
     private String script = "", profile = FALLBACK_PROFILE;
     private boolean active, paused, opened;
     private int run;                 // every step carries this number; a late callback of an old step is dropped
@@ -108,7 +110,7 @@ final class Agent {
         try { script = host.asset("agent.js"); }
         catch (IOException e) { host.status("Липсва част от приложението: agent.js"); return; }
         active = true; paused = false; current = null; excerpt = null;
-        aiCalls = read = good = maybe = 0;
+        aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = 0;
         listings.clear(); jobs.clear(); refused.clear(); robots.clear(); skipped.clear();
         loadMemory();
         final int step = ++run;
@@ -128,9 +130,12 @@ final class Agent {
                 JSONArray all = new JSONObject(value[0]).getJSONArray("listings");
                 for (int i = 0; i < all.length(); i++) {
                     JSONObject o = all.getJSONObject(i);
+                    if (System.currentTimeMillis() - walked.optLong(o.getString("url")) < REST_MS) { resting++; continue; }
                     listings.add(new Page("listing", o.getString("url"), o.optString("site"), o.getString("jobLink"), ""));
                 }
             } catch (JSONException e) { stop("Списъкът със сайтове е повреден."); return; }
+            listingsTotal = listings.size();
+            if (listings.isEmpty() && jobs.isEmpty()) { finish("Всички списъци са прегледани през последните 6 часа. Пусни пак по-късно."); return; }
             next();
         });
     }
@@ -175,7 +180,7 @@ final class Agent {
         }
         say(why + " " + totals());
         host.stateChanged();
-        host.finished(text.toString());
+        host.finished(text.toString().trim());
     }
 
     private String totals() { return "Прочетени " + read + " · ✅ " + good + " · 🤔 " + maybe + " · ИИ " + aiCalls + "/" + MAX_AI_CALLS; }
@@ -197,17 +202,24 @@ final class Agent {
         final String where = hostOf(page.url);
         if (refused.contains(where)) { next(); return; }
         if (host.manualOnly(page.url)) { skip(where + ": само ръчно"); return; }
-        say(page.kind.equals("listing") ? "Отварям " + page.site + "…"
+        if (page.kind.equals("listing")) listingsOpened++;
+        say(page.kind.equals("listing") ? "Списък " + listingsOpened + " от " + listingsTotal + ": отварям " + page.site + "…"
             : (page.kind.equals("original") ? "Отварям обявата при работодателя: " : "Отварям: ") + page.title);
         background(step, () -> robotsAllow(page.url), (allowed, error) -> {
             if (error != null) { refused.add(where); skip(where + ": не мога да прочета правилата на сайта"); return; }
             if (!allowed) { skip(where + ": сайтът не допуска автоматично четене"); return; }
             long wait = Math.max(0, lastLoad + MIN_GAP_MS - System.currentTimeMillis());
             later(step, wait, () -> {
-                lastLoad = System.currentTimeMillis();
-                opened = true;
-                host.browser().loadUrl(page.url);
-                later(step, 30000, () -> skip(where + ": зарежда твърде дълго"));
+                // Mark the page being left first; load only then (or after a second, if it does not answer).
+                Runnable load = () -> {
+                    if (step != run || opened) return;
+                    lastLoad = System.currentTimeMillis();
+                    opened = true;
+                    host.browser().loadUrl(page.url);
+                };
+                js("window.__jobOld=true", ignored -> load.run());
+                later(step, 1000, load);
+                later(step, 45000, () -> skip(where + ": зарежда твърде дълго"));
                 later(step, 2500, () -> settle(step, 0));
             });
         });
@@ -218,25 +230,26 @@ final class Agent {
         js(script + ";__jobAgent.state()", raw -> {
             if (step != run) return;
             JSONObject s = object(raw);
-            boolean blank = s == null || !s.optString("url").startsWith("https://");
+            boolean blank = s == null || s.optBoolean("old") || !s.optString("url").startsWith("https://");
             if (!blank && s.optBoolean("wall")) {
                 refused.add(hostOf(current.url));
                 skip(hostOf(current.url) + ": иска проверка, че си човек");
                 return;
             }
             if (blank || (s.optInt("length") < 700 && tries < 8)) {
-                if (tries < 24) later(step, 1000, () -> settle(step, tries + 1));
+                if (tries < 40) later(step, 1000, () -> settle(step, tries + 1));
                 return;
             }
             String landed = s.optString("url");
             if (host.manualOnly(landed)) { skip(hostOf(landed) + ": само ръчно"); return; }
+            Log.i("JOBAgent", "landed " + landed + " after " + (System.currentTimeMillis() - lastLoad) + " ms");
             // One extra beat, then drop the load timeout and work with the page.
             final int work = ++run;
-            later(work, 700, () -> { if (current.kind.equals("listing")) choose(work); else study(work); });
+            later(work, 700, () -> { if (current.kind.equals("listing")) choose(work, 0); else study(work); });
         });
     }
 
-    private void choose(int step) {
+    private void choose(int step, int tries) {
         final Page page = current;
         js(script + ";__jobAgent.list(" + JSONObject.quote(page.pattern) + ")", raw -> {
             if (step != run) return;
@@ -251,8 +264,10 @@ final class Agent {
                     if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url"))) fresh.add(o);
                 }
             } catch (Exception e) { total = 0; }
+            // Lists that render late get a few more seconds before they count as empty.
+            if (total == 0 && tries < 4) { later(step, 2000, () -> choose(step, tries + 1)); return; }
             if (total == 0) { skip(page.site + ": не намирам обяви на " + page.url); return; }
-            if (fresh.isEmpty()) { say(page.site + ": " + total + " обяви, всички вече прегледани."); later(step, 1500, this::next); return; }
+            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + " обяви, всички вече прегледани."); later(step, 1500, this::next); return; }
             say(page.site + ": " + fresh.size() + " нови обяви. ИИ избира кои да отвори…");
             js("__jobAgent.glide(9000)", null);
             StringBuilder list = new StringBuilder();
@@ -276,6 +291,7 @@ final class Agent {
                     jobs.add(new Page("job", o.optString("url"), page.site, "", title(o)));
                     marked.put(o.optString("url"));
                 }
+                walked(page.url);
                 saveMemory(); savePending();
                 String head = picks.isEmpty() ? "Нищо подходящо сред " + fresh.size() + " обяви" : "ИИ избра " + picks.size() + " от " + fresh.size();
                 say(head);
@@ -436,6 +452,11 @@ final class Agent {
         try { seen.put(url, System.currentTimeMillis()); } catch (JSONException ignored) { }
     }
 
+    private void walked(String listing) {
+        try { walked.put(listing, System.currentTimeMillis()); } catch (JSONException ignored) { }
+        host.prefs().edit().putString(WALKED, walked.toString()).apply();
+    }
+
     private void saveMemory() { host.prefs().edit().putString(SEEN, seen.toString()).apply(); }
 
     private void savePending() {
@@ -447,6 +468,7 @@ final class Agent {
 
     private void loadMemory() {
         seen = new JSONObject();
+        try { walked = new JSONObject(host.prefs().getString(WALKED, "{}")); } catch (JSONException e) { walked = new JSONObject(); }
         try {
             JSONObject old = new JSONObject(host.prefs().getString(SEEN, "{}"));
             JSONArray names = old.names();
@@ -482,6 +504,13 @@ final class Agent {
                 if (!active) { done.with(null, error); return; }
                 if (current != null && current.kind.equals("job")) jobs.addFirst(current);
                 finish("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук.");
+                return;
+            }
+            aiFailures = error == null ? 0 : aiFailures + 1;
+            // Without the model the agent would only leaf through listings: stop and say so.
+            if (active && !paused && aiFailures >= 3) {
+                if (current != null && current.kind.equals("job")) jobs.addFirst(current);
+                finish("ИИ не отговаря (" + error.getMessage() + "). Спрях, за да не обикалям напразно. Опитай пак след малко.");
                 return;
             }
             done.with(value, error);
