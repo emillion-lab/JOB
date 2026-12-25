@@ -74,6 +74,8 @@ public class MainActivity extends Activity implements Agent.Host {
     private Agent agent;
     private boolean pausedByBackground;
     private boolean fromResults, onResults;
+    private Button judgeButton, profileButton;
+    private static final String PROFILES = "agent_profiles_v1", PROFILE_NOW = "agent_profile_now_v1";
     private static final String RESULTS_URL = "https://job.local/results";
     private EditText urlsInput;
     private WebView browser;
@@ -138,7 +140,7 @@ public class MainActivity extends Activity implements Agent.Host {
         return result;
     }
 
-    private int dp(int v) { return Math.round(getResources().getDisplayMetrics().density * v); }
+    int dp(int v) { return Math.round(getResources().getDisplayMetrics().density * v); }
 
     private Button button(String caption, LinearLayout parent) {
         Button b = new Button(this);
@@ -214,6 +216,11 @@ public class MainActivity extends Activity implements Agent.Host {
         LinearLayout agentRow = row();
         button("Резултати от ИИ", agentRow).setOnClickListener(v -> askForResults());
         button("ИИ: оцени тази обява", agentRow).setOnClickListener(v -> { setPanel(false); agent.readCurrent(); });
+        LinearLayout profileRow = row();
+        profileButton = button("Профили", profileRow);
+        profileButton.setOnClickListener(v -> profileScreens.list());
+        button("LinkedIn и други", profileRow).setOnClickListener(v -> profileScreens.manualSites());
+        button("+ Този сайт", profileRow).setOnClickListener(v -> profileScreens.addOpenSite());
 
         urlsInput = new EditText(this);
         urlsInput.setTextColor(Color.WHITE);
@@ -296,6 +303,15 @@ public class MainActivity extends Activity implements Agent.Host {
 
         browser = new WebView(this);
         root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
+        // Only on sites the agent must not walk (LinkedIn, Indeed…): the person browses, one tap reads the open page.
+        judgeButton = new Button(this);
+        judgeButton.setText("ИИ: оцени тази обява");
+        judgeButton.setAllCaps(false);
+        judgeButton.setTextColor(Color.rgb(6, 40, 27));
+        judgeButton.setBackgroundColor(Color.rgb(55, 235, 167));
+        judgeButton.setOnClickListener(v -> agent.readCurrent());
+        judgeButton.setVisibility(View.GONE);
+        root.addView(judgeButton, new LinearLayout.LayoutParams(-1, dp(46)));
         setPanel(false);
     }
 
@@ -315,7 +331,7 @@ public class MainActivity extends Activity implements Agent.Host {
         return b;
     }
 
-    private void setPanel(boolean show) {
+    void setPanel(boolean show) {
         ((View) panel.getParent()).setVisibility(show ? View.VISIBLE : View.GONE);
         panel.setVisibility(show ? View.VISIBLE : View.GONE);
         panelToggle.setText(show ? "▲" : "☰");
@@ -348,6 +364,12 @@ public class MainActivity extends Activity implements Agent.Host {
                     return true;
                 }
                 return false;
+            }
+
+            // Also fires when a page such as LinkedIn changes its address without loading anew.
+            @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+                boolean judge = !agent.active() && isHttps(url) && !url.startsWith(RESULTS_URL) && manualOnlyHost(url);
+                judgeButton.setVisibility(judge ? View.VISIBLE : View.GONE);
             }
 
             @Override public void onPageFinished(WebView view, String url) {
@@ -385,7 +407,7 @@ public class MainActivity extends Activity implements Agent.Host {
                 root.removeView(browser);
                 browser.destroy();
                 browser = new WebView(MainActivity.this);
-                root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
+                root.addView(browser, root.indexOfChild(judgeButton), new LinearLayout.LayoutParams(-1, 0, 1));
                 configureBrowser();
                 if (agent.active()) agent.browserReplaced();
                 else stop("Страницата се срина. Браузърът е рестартиран.");
@@ -415,7 +437,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     private boolean humanAssisted() { return mode.getSelectedItemPosition() == 1; }
 
-    private boolean isHttps(String candidate) {
+    boolean isHttps(String candidate) {
         try {
             URI url = new URI(candidate.trim());
             return "https".equalsIgnoreCase(url.getScheme()) && url.getHost() != null
@@ -433,7 +455,7 @@ public class MainActivity extends Activity implements Agent.Host {
         catch (Exception ignored) { return ""; }
     }
 
-    private boolean manualOnlyHost(String candidate) {
+    boolean manualOnlyHost(String candidate) {
         try {
             String host = new URI(candidate).getHost().toLowerCase(Locale.ROOT);
             for (String restricted : MANUAL_ONLY_HOSTS) {
@@ -451,7 +473,7 @@ public class MainActivity extends Activity implements Agent.Host {
         openManual(parts[0]);
     }
 
-    private void openManual(String url) {
+    void openManual(String url) {
         fromResults = onResults = false;
         stop("Ръчно разглеждане.");
         browser.loadUrl(url);
@@ -1114,6 +1136,7 @@ public class MainActivity extends Activity implements Agent.Host {
         reviewingHA = false;
         fromResults = onResults = false;
         setPanel(false);
+        judgeButton.setVisibility(View.GONE);
         agent.start(); // also pauses and resumes
     }
 
@@ -1146,15 +1169,37 @@ public class MainActivity extends Activity implements Agent.Host {
     }
 
     /** Results as a page in the browser itself; the back key returns here from an opened advertisement. */
-    private void showResults(String note) {
+    /** Null while the results page or nothing is open. */
+    String openAddress() { return onResults ? null : browser.getUrl(); }
+    boolean busy() { return running || agent.active(); }
+    JSONArray found() { return agent.results(); }
+    void forget(Profile p) { agent.forget(p); }
+
+    void showResults(String note) {
         try {
-            String data = new JSONObject().put("note", note).put("jobs", agent.results()).toString().replace("<", "\\u003c");
+            String data = new JSONObject().put("note", note).put("profile", profile().name).put("jobs", agent.results()).toString().replace("<", "\\u003c");
             String html = asset("results.html");
             int from = html.indexOf("/*DATA*/"), to = html.indexOf("/*END*/");
             setPanel(false);
             fromResults = onResults = true;
             browser.loadDataWithBaseURL(RESULTS_URL, html.substring(0, from) + data + html.substring(to), "text/html", "UTF-8", RESULTS_URL);
         } catch (Exception e) { toast("Не мога да покажа резултатите."); }
+    }
+
+    // ------------------------------------------------------------ profiles
+    private final ProfileScreens profileScreens = new ProfileScreens(this);
+
+    ArrayList<Profile> profiles() { return new ArrayList<>(Profile.parse(prefs().getString(PROFILES, "[]"))); }
+
+    @Override public Profile profile() {
+        String now = prefs().getString(PROFILE_NOW, Profile.MAIN);
+        ArrayList<Profile> all = profiles();
+        for (Profile p : all) if (p.id.equals(now)) return p;
+        return all.get(0);
+    }
+
+    void saveProfiles(java.util.List<Profile> all, String now) {
+        prefs().edit().putString(PROFILES, Profile.write(all)).putString(PROFILE_NOW, now).apply();
     }
 
     private void askForResults() {
@@ -1166,6 +1211,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     @Override protected void onStop() {
         super.onStop();
+        android.webkit.CookieManager.getInstance().flush(); // a sign-in made by the person survives a restart
         if (agent.active() && !agent.paused()) { pausedByBackground = true; agent.pause("Пауза, докато приложението е на заден план."); }
     }
 
@@ -1174,7 +1220,7 @@ public class MainActivity extends Activity implements Agent.Host {
         if (pausedByBackground) { pausedByBackground = false; agent.resume(); }
     }
 
-    private void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_LONG).show(); }
+    void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_LONG).show(); }
     @Override public void onBackPressed() {
         if (panel != null && panel.getVisibility() == View.VISIBLE) { setPanel(false); return; }
         if (running || (agent.active() && !agent.paused())) {
