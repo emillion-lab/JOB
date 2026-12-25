@@ -7,6 +7,11 @@
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
     },
     {
+      "site": "DEV.BG",
+      "url": "https://dev.bg/company/jobs/it-management/",
+      "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
+    },
+    {
       "site": "remotely.bg",
       "url": "https://remotely.bg/jobs/non-tech/operatsii",
       "jobLink": "^https://remotely\\.bg/(?!(?:jobs|companies|company|en|bg|blog|profile|candidate|publish|login|register|api|terms|privacy|about|contact)/)[a-z0-9-]+/[a-z0-9-]+/?$"
@@ -20,6 +25,11 @@
       "site": "Jobs Without German",
       "url": "https://www.jobswithoutgerman.de/switzerland/page/2/",
       "jobLink": "^https://www\\.jobswithoutgerman\\.de/job/[^/?#]+/?$"
+    },
+    {
+      "site": "DEV.BG",
+      "url": "https://dev.bg/company/jobs/it-management/remote/",
+      "jobLink": "^https://dev\\.bg/company/jobads/[^/?#]+/?$"
     },
     {
       "site": "remotely.bg",
