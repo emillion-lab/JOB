@@ -20,7 +20,7 @@ var pick=function(v){return jobs.filter(function(j){return v==='no'?j.verdict!==
 var MODE={remote:'дистанционно',hybrid:'хибридно',onsite:'на място'};
 var fact=function(p,k,v){var d=el('div','f');d.appendChild(el('b',null,k+': '));d.appendChild(document.createTextNode(v));p.appendChild(d)};
 var card=function(j,v){var c=el('div','card '+v);c.appendChild(el('div','t',j.title||'Без заглавие'));
- c.appendChild(el('div','m',[j.company,j.location,MODE[j.workMode]].filter(Boolean).join(' · ')));
+ c.appendChild(el('div','m',[j.company,j.location,MODE[j.workMode],j.site].filter(Boolean).join(' · ')));
  fact(c,'Език',(j.language||'неясно').replace(/^Език: /,''));
  fact(c,'Заплата',j.salary?j.salary+(j.salaryFit==='below'?' (под целта)':j.salaryFit==='meets'?' (покрива целта)':''):'не е посочена');
  if(j.aiRole)fact(c,'Работа с ИИ','да, предимство');fact(c,'Оценка',j.score+' от 100');
