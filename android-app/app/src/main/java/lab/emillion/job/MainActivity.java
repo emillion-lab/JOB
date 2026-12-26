@@ -187,8 +187,7 @@ public class MainActivity extends Activity implements Agent.Host {
             return insets;
         });
 
-        // Always-visible one-line bar: the browser keeps almost the whole screen,
-        // so the user can watch every page the run opens.
+        // One-line bar: the browser keeps the screen.
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -253,6 +252,7 @@ public class MainActivity extends Activity implements Agent.Host {
             if (!onResults) browser.reload();
         });
 
+        int old = panel.getChildCount();   // everything below is the earlier hand-driven crawl: folded away
         urlsInput = new EditText(this);
         urlsInput.setTextColor(Color.WHITE);
         urlsInput.setHintTextColor(Color.LTGRAY);
@@ -325,12 +325,16 @@ public class MainActivity extends Activity implements Agent.Host {
         reportButton = button("Отчет / Resume HA", controls);
         reportButton.setOnClickListener(v -> showReport());
 
-        TextView disclosure = text("Full speed: само разрешени адреси; минимум 4 сек. между страниците. " +
-            "Проблемните адреси се записват и пропускат; след края има отчет и Resume HA за всеки. " +
-            "Human assisted: ти скролваш, попълваш и потвърждаваш всяка стъпка. " +
-            "Отказан source не се опитва повторно автоматично.",
-            11, Color.rgb(172, 188, 202));
-        panel.addView(disclosure);
+        Button fold = new Button(this);
+        fold.setText("Стари ръчни инструменти");
+        fold.setAllCaps(false);
+        fold.setTextSize(12);
+        for (int i = old; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(View.GONE);
+        panel.addView(fold, old, new LinearLayout.LayoutParams(-1, dp(44)));
+        fold.setOnClickListener(v -> {
+            int show = urlsInput.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE;
+            for (int i = old + 1; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(show);
+        });
 
         browser = new WebView(this);
         root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -1228,7 +1232,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     void showResults(String note) {
         try {
-            String data = new JSONObject().put("note", note).put("profile", profile().name).put("jobs", agent.results()).toString().replace("<", "\\u003c");
+            String data = new JSONObject().put("note", note.isEmpty() ? agent.report() : note).put("profile", profile().name).put("jobs", agent.results()).toString().replace("<", "\\u003c");
             String html = asset("results.html");
             int from = html.indexOf("/*DATA*/"), to = html.indexOf("/*END*/");
             setPanel(false);
