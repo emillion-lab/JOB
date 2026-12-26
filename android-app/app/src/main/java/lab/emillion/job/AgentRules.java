@@ -157,6 +157,24 @@ final class AgentRules {
     }
 
     /** Which listing entries to open; only valid, unique positions, capped. */
+    /** Two sites showing one advertisement: same title and employer, and places that do not contradict each other. */
+    static boolean sameAd(String title, String company, String place, String title2, String company2, String place2) {
+        String t = plain(title), c = plain(company);
+        if (t.isEmpty() || c.isEmpty() || !t.equals(plain(title2)) || !c.equals(plain(company2))) return false;
+        String a = plain(place), b = plain(place2);
+        if (a.isEmpty() || b.isEmpty()) return true;
+        for (String word : a.split(" ")) if (word.length() > 2 && (" " + b + " ").contains(" " + word + " ")) return true;
+        return false;
+    }
+
+    private static String plain(String s) {
+        return (" " + String.valueOf(s).toLowerCase(java.util.Locale.ROOT) + " ")
+            .replaceAll("\\(\\s*[mfwdxh](\\s*[/|,*]\\s*[mfwdxh])+\\s*\\)|\\(all genders\\)", " ")
+            .replaceAll("[^\\p{L}\\p{N}]+", " ")
+            .replaceAll("(?<= )(ag|gmbh|ltd|limited|inc|llc|plc|sa|se|bv|eood|ood|ad|еоод|оод|ад)(?= )", " ")
+            .replaceAll(" +", " ").trim();
+    }
+
     static List<Integer> picks(JSONObject ai, int size, int cap) {
         List<Integer> out = new ArrayList<>();
         JSONArray open = ai.optJSONArray("open");
