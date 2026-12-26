@@ -57,7 +57,7 @@ final class Agent {
     private static final int MAX_PER_SITE = 30;             // pages of one site in one run
     private static final int KEEP_RESULTS = 300;
     private static final long SEEN_MS = 21L * 24 * 3600 * 1000;
-    private static final String SEEN = "agent_seen_v2", RESULTS = "agent_results_v2", PENDING = "agent_pending_v2", WALKED = "agent_walked_v2";
+    private static final String SEEN = "agent_seen_v2", RESULTS = "agent_results_v2", PENDING = "agent_pending_v2", WALKED = "agent_walked_v2", REPORT = "agent_report_v1";
     private static final long REST_MS = 6L * 3600 * 1000;   // a listing is not worth reopening sooner
 
     private static final class Page {
@@ -84,6 +84,9 @@ final class Agent {
     private final Set<String> refused = new HashSet<>();
     private final Set<String> retried = new HashSet<>();
     private final List<String> skipped = new ArrayList<>();
+    // What each site really brought in this run: seen, new, read, repeated elsewhere, suitable.
+    private final Map<String, int[]> bySite = new java.util.LinkedHashMap<>();
+    private final Set<String> counted = new HashSet<>();
     private JSONObject seen = new JSONObject(), walked = new JSONObject();
     private int resting, aiFailures, listingsTotal, listingsOpened;
     private String script = "";
@@ -117,7 +120,7 @@ final class Agent {
         me = host.profile();
         active = true; paused = false; current = null; excerpt = null;
         aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = 0;
-        listings.clear(); jobs.clear(); refused.clear(); robots.clear(); pagesBySite.clear(); skipped.clear(); retried.clear();
+        listings.clear(); jobs.clear(); refused.clear(); robots.clear(); pagesBySite.clear(); skipped.clear(); retried.clear(); bySite.clear(); counted.clear();
         loadMemory();
         if (probing) { jobs.clear(); walked = new JSONObject(); }
         final int step = ++run;
@@ -191,6 +194,7 @@ final class Agent {
         if (!active) return;
         requeue();
         savePending();
+        saveReport();
         probing = false;
         active = false; paused = false; run++;
         ui.removeCallbacksAndMessages(null);
@@ -222,7 +226,9 @@ final class Agent {
         }
         active = false; paused = false; run++; current = null;
         ui.removeCallbacksAndMessages(null);
+        saveReport();
         StringBuilder text = new StringBuilder(why).append("\n\n").append(totals());
+        if (!bySite.isEmpty()) text.append("\n\n").append(siteReport());
         if (!jobs.isEmpty()) text.append("\nЧакат за следващия път: ").append(jobs.size());
         if (!skipped.isEmpty()) {
             text.append("\n\nПропуснати, виж ги сам:");
@@ -234,6 +240,47 @@ final class Agent {
     }
 
     private String totals() { return "Прочетени " + read + " · ✅ " + good + " · 🤔 " + maybe + " · ИИ " + aiCalls + "/" + MAX_AI_CALLS; }
+
+    private int[] site(String name) {
+        int[] c = bySite.get(name);
+        if (c == null) bySite.put(name, c = new int[5]);
+        return c;
+    }
+
+    private String siteReport() {
+        StringBuilder out = new StringBuilder("По сайтове:");
+        int[] sum = new int[5];
+        for (Map.Entry<String, int[]> e : bySite.entrySet()) {
+            int[] c = e.getValue();
+            for (int i = 0; i < 5; i++) sum[i] += c[i];
+            out.append('\n').append(e.getKey()).append(": видени ").append(c[0]).append(" · нови ").append(c[1])
+                .append(" · прочетени ").append(c[2]).append(" · подходящи ").append(c[4]);
+            if (c[3] > 0) out.append(" · повторени ").append(c[3]);
+        }
+        return out.append("\nОбщо: уникални адреси ").append(sum[0]).append(", нови ").append(sum[1])
+            .append(", спестени повторения ").append(sum[3]).toString();
+    }
+
+    private void saveReport() {
+        if (!probing && !bySite.isEmpty()) host.prefs().edit().putString(me.key(REPORT), totals() + "\n" + siteReport()).apply();
+    }
+
+    /** The last run by site, for the results page. */
+    String report() { return host.prefs().getString(host.profile().key(REPORT), ""); }
+
+    /** The same advertisement already judged, found under another address. */
+    private boolean repeated(JSONObject ad) {
+        JSONArray all = results();
+        for (int i = 0; i < all.length(); i++) {
+            JSONObject o = all.optJSONObject(i);
+            if (o == null) continue;
+            boolean same = o.optString("url").equals(ad.optString("url")) || AgentRules.sameAd(
+                ad.optString("title"), ad.optString("company"), ad.optString("place"),
+                o.optString("title"), o.optString("company"), o.optString("place"));
+            if (same) return true;
+        }
+        return false;
+    }
 
     // ------------------------------------------------------------ steps
     private void next() {
@@ -342,6 +389,10 @@ final class Agent {
                 JSONArray all = answer == null ? new JSONArray() : answer.getJSONArray("jobs");
                 Pattern own = Pattern.compile(open ? "^https://" + Pattern.quote(hostOf(page.url)) + "/" : page.pattern);
                 total = all.length();
+                for (int i = 0; !open && !probing && i < all.length(); i++) {
+                    String url = all.getJSONObject(i).optString("url");
+                    if (own.matcher(url).find() && counted.add(url)) { site(page.site)[0]++; if (!seen.has(url)) site(page.site)[1]++; }
+                }
                 for (int i = 0; i < all.length() && fresh.size() < (open ? 80 : 40); i++) {
                     JSONObject o = all.getJSONObject(i);
                     if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url"))) fresh.add(o);
@@ -426,6 +477,15 @@ final class Agent {
     private void judge(int step, JSONObject ad) {
         final Page page = current;
         final String text = ad.optString("text");
+        if (repeated(ad)) {
+            site(page.site)[3]++;
+            String key = page.kind.equals("original") ? page.pattern : page.url;
+            remember(key.isEmpty() ? page.url : key, "repeat");
+            saveMemory(); savePending();
+            say("Тази обява вече е оценена. Прескачам: " + ad.optString("title"));
+            later(step, 1500, this::next);
+            return;
+        }
         say("ИИ чете: " + ad.optString("title"));
         js("window.__jobAgent&&__jobAgent.glide(12000)", null);
         askAboutAd(step, ad, (ai, error) -> {
@@ -436,6 +496,8 @@ final class Agent {
             String key = page.kind.equals("original") ? page.pattern : page.url;
             store(ad, v, key.isEmpty() ? page.url : key, page.site);
             read++;
+            site(page.site)[2]++;
+            if (v.optString("verdict").equals("yes")) site(page.site)[4]++;
             if (v.optString("verdict").equals("yes")) good++; else if (v.optString("verdict").equals("maybe")) maybe++;
             show(ad, v);
             later(step, v.optString("verdict").equals("no") ? 3500 : 6000, this::next);
@@ -557,14 +619,14 @@ final class Agent {
     }
 
     void forget(Profile p) {
-        host.prefs().edit().remove(p.key(RESULTS)).remove(p.key(SEEN)).remove(p.key(PENDING)).remove(p.key(WALKED)).apply();
+        host.prefs().edit().remove(p.key(RESULTS)).remove(p.key(SEEN)).remove(p.key(PENDING)).remove(p.key(WALKED)).remove(p.key(REPORT)).apply();
     }
 
     private void store(JSONObject ad, JSONObject verdict, String key, String site) {
         try {
             JSONObject o = new JSONObject(verdict.toString());
             o.put("url", ad.optString("url")).put("title", ad.optString("title")).put("company", ad.optString("company"))
-                .put("site", site).put("readAt", System.currentTimeMillis());
+                .put("place", ad.optString("place")).put("site", site).put("readAt", System.currentTimeMillis());
             JSONArray out = new JSONArray().put(o), old = results();
             for (int i = 0; i < old.length() && out.length() < KEEP_RESULTS; i++)
                 if (!old.getJSONObject(i).optString("url").equals(o.optString("url"))) out.put(old.getJSONObject(i));
