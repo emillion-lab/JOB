@@ -1,4 +1,29 @@
-# JOB Android Browser — companion to existing JOB
+# JOB Android
+
+Current version 0.6: two ways of searching, one profile.
+
+- **⚡ Quick search** reads all sources in `app/src/main/assets/feeds.json` at once (about 2 minutes), filters by the profile and shows one list. The app loads this file live from the `main` branch, so a source can be added or repaired without a new APK; the copy in the APK is the fallback. Only public feeds, APIs and pages whose rules allow it are listed. LinkedIn, jobs.ch, jobup.ch, Indeed and Talent.com forbid automation and stay manual.
+- **▶ Agent** opens allowed sites in the visible browser and lets the AI read them one by one.
+- **Morning check** (`DailyCheck`): off until the person agrees; around 6:40, notifies only when something new fits.
+
+| File | Task |
+|---|---|
+| `Feeds` | interprets `feeds.json` (JSON or HTML sources, robots.txt respected) |
+| `JobFilter`, `Language`, `Places` | words to search and to exclude, language of the advertisement and languages it demands, places |
+| `QuickSearch` | runs the sources, joins duplicates, remembers results per profile |
+| `Found`, `found.html` | the ⚡ button and its page |
+| `Ai` | the free model: judges an advertisement, turns a CV into a profile |
+| `CvReader`, `CvText`, `cv.html` | words of a PDF (pdf.js, downloaded in CI and checked by SHA-256), .docx or text CV, read on the phone |
+
+Filter rules: a line of search words matches when all its words stand close together in the title. An advertisement written in a language outside the profile is hidden even if it demands no language. Everything hidden is listed with its reason at the bottom of the page.
+
+**Permissions:** INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED (both for the morning check). Profiles and results stay on the phone; the profile and the text of an advertisement go to the AI. When a profile is filled from a CV, its text goes there too, without email, phone and links. The CV is never uploaded to this repository.
+
+A local build needs `pdf.min.js` and `pdf.worker.min.js` in the assets, see the CI step; without them only PDF reading fails.
+
+---
+
+The notes below describe the older hand-driven tools (☰ → Стари ръчни инструменти).
 
 A lightweight, visible Android WebView job-collection assistant. It **does not replace** the `src/` matching pipeline or GitHub Pages at https://emillion-lab.github.io/JOB/. It uses the original JOB page for remote reports. A manually selected employer posting can be read and scored locally with a **keyword-only** heuristic (not an AI verdict) and saved privately on the phone.
 
@@ -7,8 +32,6 @@ A lightweight, visible Android WebView job-collection assistant. It **does not r
 Upload the full JOB repository to GitHub, including `android-app/` and `.github/workflows/android-apk.yml`. Go to **Actions > Build JOB Android APK > Run workflow**, open the completed run, download artifact **JOB-Browser-debug-APK**, unzip it, and install `app-debug.apk` on Android. This is a debug-signed development build, not a Play Store production release.
 
 Or open `android-app/` in Android Studio (JDK 17, Android SDK 35) and choose **Build > Build APK(s)**. The APK will appear under `app/build/outputs/apk/debug/`.
-
-An APK is not included in this source archive; the container cannot access the Android SDK and Maven/Google artifact servers required for an actual build. The GitHub Actions workflow is supplied for that build, but has not been executed or device-tested here.
 
 ## Operation
 
@@ -21,9 +44,9 @@ An APK is not included in this source archive; the container cannot access the A
 - **Human assisted**: user manually scrolls, clicks, types, reads and approves. **Прочети** extracts an individual posting and asks whether to save it. **Сподели JSON** exports saved jobs through Android Share Sheet.
 - **Share from another app**: shares an HTTPS URL into JOB for manual inspection; sharing does not automatically extract content.
 
-Matching scores are indicative keyword matches against a subset of the existing JOB professional profile (ITSM, ITIL, service delivery, incident/problem management, ServiceNow, AI operations). They cannot replace the existing server-side matching, CV analysis, LLM ranking, or job freshness verification. No cloud LLM calls, no background crawling, no synchronized save to GitHub in v0.1.
+Matching scores are indicative keyword matches against a subset of the existing JOB professional profile (ITSM, ITIL, service delivery, incident/problem management, ServiceNow, AI operations). They cannot replace the existing server-side matching, CV analysis, LLM ranking, or job freshness verification. 
 
-**Permissions:** INTERNET only. No accessibility service, no screen recording, no cookies read by native code, no credentials stored by the app, no anti-bot fingerprint spoofing. Website permissions and rate limits remain in force. Browser WebView's own website storage and session cookies behave normally.
+No accessibility service, no screen recording, no cookies read by native code, no credentials stored by the app, no anti-bot fingerprint spoofing. Website permissions and rate limits remain in force. Browser WebView's own website storage and session cookies behave normally.
 
 ## Employer-first discovery via existing GitHub JOB engine
 
