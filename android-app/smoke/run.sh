@@ -5,7 +5,7 @@
 # What it proves: the APK installs and starts on Android 15, the ▶ button is where a finger can reach it,
 # the agent loads its site list, opens pages in the visible browser and survives about four minutes of work.
 # What it does not prove: behaviour on a particular phone, or that a site will answer the same way tomorrow.
-# It spends real calls of the free AI allocation (about 10 to 20 per run), so do not run it in a loop.
+# It spends real calls of the free AI allocation (about 25 to 35 per run), so do not run it in a loop.
 # Exit code 0 lets the workflow publish the APK; anything else keeps the previous release in place.
 set -u
 PKG=lab.emillion.job
@@ -44,8 +44,20 @@ PY
   step "tap $1 at: $xy"
   [ -n "$xy" ] && [ "$xy" != None ] && adb shell input tap $xy
 }
+# The quick search: all sources, the page with the list, then the morning check by force.
+tap "Търси навсякъде"
+for i in $(seq 60); do sleep 6; grep -q "found done" "$OUT/agent.log" && break; done
+step "quick search: $(grep -o "found: Източници.*" "$OUT/agent.log" | tail -1) / $(grep -o "found done.*" "$OUT/agent.log" | tail -1)"
+sleep 4; shot 01
+tap "Да, всяка сутрин"; sleep 3; tap "Allow"; sleep 3
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/found.xml" >/dev/null 2>&1
+FOUND=no; grep -q "Последна проверка" "$OUT/found.xml" && grep -q "Отвори" "$OUT/found.xml" && FOUND=yes
+step "quick results shown: $FOUND"
+step "morning check: $(adb shell cmd jobscheduler run -f $PKG 700 2>&1 | tr -d "\r\n")"
+for i in $(seq 40); do sleep 5; grep -q "daily check" "$OUT/agent.log" && break; done
+step "morning check result: $(grep -o "daily check.*" "$OUT/agent.log" | tail -1)"
 tap "Старт на ИИ агента"
-for i in $(seq -w 1 10); do sleep 9; shot "$i"; done
+for i in $(seq -w 2 11); do sleep 9; shot "$i"; done
 step "watched the first run"
 adb shell echo yes >/dev/null 2>&1 || { step "the emulator died before the test could start"; exit 1; }
 tap "Стоп"; sleep 3
@@ -60,7 +72,7 @@ step "results page parts: title $(grep -c "Какво намери ИИ" "$OUT/r
 step "results page shown: $RESULTS"
 tap "Панел"; sleep 2; tap "Профили"; sleep 2; tap "● ИИ + ITSM"; sleep 2; tap "Промени"; sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/profile.xml" >/dev/null 2>&1
-PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Опит и умения" "$OUT/profile.xml" && PROFILE=yes
+PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Попълни от CV" "$OUT/profile.xml" && PROFILE=yes
 step "profile editor shown: $PROFILE"
 tap "Откажи"; sleep 2
 tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
@@ -85,7 +97,8 @@ if ! adb shell echo yes >/dev/null 2>&1; then
   [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && exit 0
   exit 1
 fi
-[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] || exit 1
+[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] || exit 1
+grep -q "daily check: new" "$OUT/agent.log" || { echo "the morning check did not run"; exit 1; }
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
 echo "agent log lines: $(wc -l < "$OUT/agent.log")"
