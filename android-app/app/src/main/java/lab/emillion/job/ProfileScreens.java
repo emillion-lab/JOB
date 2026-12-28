@@ -44,8 +44,8 @@ final class ProfileScreens {
         AlertDialog.Builder box = new AlertDialog.Builder(app).setTitle(p.name).setMessage(p.goal + "\n\nЕзици: " + p.languages)
             .setPositiveButton("Търси с този", (d, w) -> {
                 app.saveProfiles(app.profiles(), p.id);
-                app.status("Профил „" + p.name + "“. ▶ пуска ИИ.");
-                if (app.found().length() > 0) app.showResults(""); else app.setPanel(false);
+                app.status("Профил „" + p.name + "“. ⚡ търси навсякъде.");
+                app.showNow();
             })
             .setNeutralButton("Промени", (d, w) -> editProfile(p));
         if (app.profiles().size() > 1) box.setNegativeButton("Изтрий", (d, w) -> new AlertDialog.Builder(app)
@@ -54,6 +54,7 @@ final class ProfileScreens {
                 ArrayList<Profile> left = app.profiles();
                 left.removeIf(x -> x.id.equals(p.id));
                 app.forget(p);
+                QuickSearch.file(app.getFilesDir(), p).delete();
                 app.saveProfiles(left, left.get(0).id);
                 app.toast("Изтрит.");
             }).setNegativeButton("Откажи", (d2, w2) -> { }).show());
@@ -77,21 +78,28 @@ final class ProfileScreens {
         return e;
     }
 
-    private void editProfile(Profile p) {
+    void editProfile(Profile p) {
         LinearLayout form = new LinearLayout(app);
         form.setOrientation(LinearLayout.VERTICAL);
         form.setPadding(app.dp(20), 0, app.dp(20), app.dp(12));
+        android.widget.Button fill = new android.widget.Button(app);
+        fill.setText("Попълни от CV");
+        fill.setAllCaps(false);
+        form.addView(fill, new LinearLayout.LayoutParams(-1, -2));
         EditText name = field(form, "Име на профила", p.name, 1);
         EditText goal = field(form, "Какво търся: работа, място, заплата, какво не искам", p.goal, 4);
+        EditText words = field(form, "Търси: думи в заглавието на обявата (всяка на нов ред, стига една да съвпадне)", p.words, 4);
+        EditText exclude = field(form, "Изключи: заглавия с тези думи (всяка на нов ред)", p.exclude, 3);
+        EditText places = field(form, "Места (всяко на нов ред; „дистанционно“ също)", p.places, 2);
+        EditText languages = field(form, "Езици, които говоря (със запетая). Обяви на друг език или с друг задължителен език се скриват", p.languages, 1);
         EditText about = field(form, "Опит и умения", p.about, 3);
-        EditText languages = field(form, "Езици, които говоря (със запетая)", p.languages, 1);
-        EditText words = field(form, "Думи за търсене (всяка на нов ред)", p.words, 3);
-        EditText places = field(form, "Места за търсене (всяко на нов ред)", p.places, 2);
-        EditText sites = field(form, "Мои сайтове: адрес на списък с обяви (всеки на нов ред)", p.sites, 2);
-        android.widget.CheckBox standard = new android.widget.CheckBox(app);
-        standard.setText("Обикаляй и вградените сайтове (DEV.BG, remotely.bg, Jobs Without German)");
-        standard.setChecked(p.standardSites);
-        form.addView(standard);
+        EditText days = field(form, "Най-много на колко дни да е обявата", String.valueOf(p.days), 1);
+        days.setInputType(InputType.TYPE_CLASS_NUMBER);
+        android.widget.CheckBox daily = check(form, "Търси сам всяка сутрин и пращай известие", p.daily);
+        android.widget.CheckBox judge = check(form, "ИИ да оценява сам най-близките нови обяви", p.judge);
+        EditText sites = field(form, "Мои сайтове за ▶: адрес на списък с обяви (всеки на нов ред)", p.sites, 2);
+        android.widget.CheckBox standard = check(form, "▶ да обикаля и вградените сайтове (DEV.BG, remotely.bg, Jobs Without German)", p.standardSites);
+        fill.setOnClickListener(v -> fillFromCv(p, new Form(fill, name, goal, about, languages, words, exclude)));
         ScrollView scroll = new ScrollView(app);
         scroll.addView(form);
         AlertDialog box = new AlertDialog.Builder(app).setTitle(p.name.isEmpty() ? "Нов профил" : "Промени профила").setView(scroll)
@@ -106,6 +114,10 @@ final class ProfileScreens {
             p.languages = languages.getText().toString().trim();
             p.words = words.getText().toString().trim();
             p.places = places.getText().toString().trim();
+            p.exclude = exclude.getText().toString().trim();
+            try { p.days = Math.max(1, Math.min(60, Integer.parseInt(days.getText().toString().trim()))); } catch (NumberFormatException e) { p.days = 14; }
+            p.daily = daily.isChecked();
+            p.judge = judge.isChecked();
             p.standardSites = standard.isChecked();
             StringBuilder good = new StringBuilder();
             int manual = 0, bad = 0;
@@ -121,11 +133,97 @@ final class ProfileScreens {
             for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(p.id)) { all.set(i, p); known = true; }
             if (!known) all.add(p);
             app.saveProfiles(all, p.id);
+            app.dailyChanged();
             box.dismiss();
             app.toast("Запазено. Търся с „" + p.name + "“." + (manual > 0 ? " Сайтове само за ръчно ползване не добавих: " + manual + "." : "") +
                 (bad > 0 ? " Грешни адреси: " + bad + "." : ""));
-            app.status("Профил „" + p.name + "“. ▶ пуска ИИ.");
+            app.status("Профил „" + p.name + "“. ⚡ търси навсякъде.");
         });
+    }
+
+    private android.widget.CheckBox check(LinearLayout form, String label, boolean on) {
+        android.widget.CheckBox c = new android.widget.CheckBox(app);
+        c.setText(label);
+        c.setChecked(on);
+        form.addView(c);
+        return c;
+    }
+
+    // ------------------------------------------------------------ a profile out of a CV
+    private static final class Form {
+        final android.widget.Button button; final EditText name, goal, about, languages, words, exclude;
+        Form(android.widget.Button button, EditText name, EditText goal, EditText about, EditText languages, EditText words, EditText exclude) {
+            this.button = button; this.name = name; this.goal = goal; this.about = about; this.languages = languages; this.words = words; this.exclude = exclude;
+        }
+    }
+
+    private Form filling;
+
+    private void fillFromCv(Profile p, Form form) {
+        filling = form;
+        AlertDialog.Builder box = new AlertDialog.Builder(app).setTitle("Попълни от CV")
+            .setMessage("ИИ чете CV-то и предлага какво да се търси и какво да се изключва. Ти преглеждаш и записваш.\n\nТекстът се праща към безплатния ИИ (AI Workshop) без телефон, имейл и линкове. Името и фирмите остават в него.")
+            .setPositiveButton(p.cv.isEmpty() ? "Избери файл" : "Ползвай " + p.cvName, (d, w) -> { if (p.cv.isEmpty()) pick(PICK_FILL); else readCv(android.net.Uri.parse(p.cv), p.cvName); })
+            .setNeutralButton("Постави текст", (d, w) -> pasteCv());
+        if (p.cv.isEmpty()) box.setNegativeButton("Откажи", (d, w) -> { }); else box.setNegativeButton("Друг файл", (d, w) -> pick(PICK_FILL));
+        box.show();
+    }
+
+    private void pasteCv() {
+        EditText text = new EditText(app);
+        text.setMinLines(8);
+        text.setMaxLines(14);
+        text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        text.setHint("Текстът на CV-то");
+        new AlertDialog.Builder(app).setTitle("Текст на CV").setView(text).setNegativeButton("Откажи", (d, w) -> { })
+            .setPositiveButton("Попълни", (d, w) -> { if (text.getText().toString().trim().length() < 150) app.toast("Твърде малко текст."); else ask(text.getText().toString()); }).show();
+    }
+
+    private void readCv(android.net.Uri file, String name) {
+        Form form = filling;
+        form.button.setEnabled(false);
+        form.button.setText("Чета " + name + "…");
+        CvReader.read(app, file, name, (text, error) -> {
+            if (error.isEmpty()) { ask(text); return; }
+            form.button.setEnabled(true);
+            form.button.setText("Попълни от CV");
+            app.toast(error);
+        });
+    }
+
+    private void ask(String cv) {
+        Form form = filling;
+        form.button.setEnabled(false);
+        form.button.setText("ИИ чете CV-то… (до минута)");
+        new Thread(() -> {
+            org.json.JSONObject found = null;
+            String error = "ИИ не отговори. Опитай пак или попълни на ръка.";
+            try { found = Ai.profileFromCv(cv); }
+            catch (Ai.Failure e) { if (e.dayLimit) error = "Безплатният ИИ е изчерпан за днес. Попълни на ръка или опитай утре."; }
+            catch (Exception ignored) { }
+            final org.json.JSONObject o = found;
+            final String why = error;
+            app.runOnUiThread(() -> {
+                form.button.setEnabled(true);
+                form.button.setText("Попълни от CV");
+                if (o == null) { app.toast(why); return; }
+                put(form.name, o.optString("name"));
+                put(form.goal, o.optString("goal"));
+                put(form.about, o.optString("about"));
+                put(form.languages, o.optString("languages"));
+                put(form.words, rows(o.optJSONArray("words")));
+                put(form.exclude, rows(o.optJSONArray("exclude")));
+                app.toast("Готово. Прегледай думите, добави места и натисни „Запази“.");
+            });
+        }).start();
+    }
+
+    private static void put(EditText field, String value) { if (!value.trim().isEmpty()) field.setText(value.trim()); }
+
+    private static String rows(JSONArray a) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; a != null && i < a.length(); i++) if (!a.optString(i).trim().isEmpty()) out.append(a.optString(i).trim()).append('\n');
+        return out.toString().trim();
     }
 
     private void copyProfiles() {
@@ -215,7 +313,7 @@ final class ProfileScreens {
     }
 
     // ------------------------------------------------------------ CV: offered when the person taps a site's upload button
-    private static final int PICK_CV = 71, PICK_OTHER = 72;
+    private static final int PICK_CV = 71, PICK_OTHER = 72, PICK_FILL = 73;
     private android.webkit.ValueCallback<android.net.Uri[]> waiting;
 
     void chooseCv() {
@@ -233,7 +331,7 @@ final class ProfileScreens {
         android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(android.content.Intent.CATEGORY_OPENABLE).setType("*/*")
             .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        if (request == PICK_CV) i.putExtra(android.content.Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "application/msword",
+        if (request != PICK_OTHER) i.putExtra(android.content.Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "text/plain", "application/msword",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
         try { app.startActivityForResult(i, request); }
         catch (android.content.ActivityNotFoundException e) { app.toast("Няма приложение за избор на файл."); answer(null); }
@@ -241,15 +339,20 @@ final class ProfileScreens {
 
     void picked(int request, android.net.Uri file) {
         if (request == PICK_OTHER) { answer(file); return; }
+        if (request == PICK_FILL && file != null && filling != null) { readCv(file, title(file)); return; }
         if (request != PICK_CV || file == null) return;
         try { app.getContentResolver().takePersistableUriPermission(file, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION); }
         catch (SecurityException e) { app.toast("Този файл не може да се запомни. Избери го от „Изтегляния“."); return; }
-        String name = "CV";
-        try (android.database.Cursor c = app.getContentResolver().query(file, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (c != null && c.moveToFirst()) name = c.getString(0);
-        } catch (Exception ignored) { }
+        String name = title(file);
         saveCv(file.toString(), name);
         app.toast("Запомних " + name);
+    }
+
+    private String title(android.net.Uri file) {
+        try (android.database.Cursor c = app.getContentResolver().query(file, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst() && c.getString(0) != null) return c.getString(0);
+        } catch (Exception ignored) { }
+        return "CV";
     }
 
     private void saveCv(String file, String name) {
@@ -279,5 +382,54 @@ final class ProfileScreens {
     private void answer(android.net.Uri file) {
         if (waiting != null) waiting.onReceiveValue(file == null ? null : new android.net.Uri[]{file});
         waiting = null;
+    }
+
+    // ------------------------------------------------------------ official career pages for the hand-driven list
+    private static final String[][] EMPLOYER_SITES = {
+        {"ServiceNow", "https://careers.servicenow.com/"},
+        {"Swisscom", "https://www.swisscom.ch/en/about/career/vacancies.html"},
+        {"Accenture", "https://www.accenture.com/us-en/careers/jobsearch"},
+        {"IBM", "https://www.ibm.com/careers/search"},
+        {"SAP", "https://jobs.sap.com/en/jobs/"},
+        {"Datadog", "https://careers.datadoghq.com/"},
+        {"Canonical", "https://canonical.com/careers/all?location=emea"},
+        {"Elastic", "https://jobs.elastic.co/"},
+        {"Companial", "https://jobs.lever.co/companial/"},
+        {"Ashby", "https://jobs.ashbyhq.com/Ashby"},
+        {"Siemens", "https://jobs.siemens.com/"},
+        {"DXC Technology", "https://careers.dxc.com/"},
+        {"Capgemini", "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/"},
+        {"Red Hat", "https://www.redhat.com/en/jobs"},
+        {"Microsoft", "https://careers.microsoft.com/?do=search"}
+    };
+
+    void employers(EditText urls, int most) {
+        // Official first-party discovery pages, not claims of current job vacancies.
+        String[] labels = new String[EMPLOYER_SITES.length];
+        for (int i = 0; i < EMPLOYER_SITES.length; i++)
+            labels[i] = EMPLOYER_SITES[i][0] + " · официални кариери";
+        new AlertDialog.Builder(app).setTitle("Работодатели: директни кариерни страници")
+            .setItems(labels, (dialog, which) -> {
+                if (app.busy()) { app.toast("Спри автоматизацията, преди да отвориш сайт."); return; }
+                app.openManual(EMPLOYER_SITES[which][1]);
+                app.status("Официален работодател: " + EMPLOYER_SITES[which][0] +
+                    ". Избери конкретна обява и натисни „+ Отворен URL“ или „Прочети“.");
+            })
+            .setNeutralButton("+ Всички в списъка", (dialog, which) -> {
+                if (app.busy()) { app.toast("Спри обхода преди промяна на списъка."); return; }
+                String current = urls.getText().toString().trim();
+                java.util.Set<String> known = new java.util.HashSet<>(java.util.Arrays.asList(current.split("[\\s,;]+")));
+                StringBuilder combined = new StringBuilder(current);
+                int added = 0;
+                for (String[] site : EMPLOYER_SITES) {
+                    if (known.add(site[1]) && known.size() <= most) {
+                        if (combined.length() > 0) combined.append("\n");
+                        combined.append(site[1]); added++;
+                    }
+                }
+                urls.setText(combined.toString());
+                app.status("Добавени " + added + " кариерни сайта. Списъчните страници ще бъдат отложени за HA, не се броят за обяви.");
+            })
+            .setNegativeButton("Затвори", (dialog, which) -> { }).show();
     }
 }
