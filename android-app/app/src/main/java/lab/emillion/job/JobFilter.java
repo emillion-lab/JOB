@@ -1,0 +1,106 @@
+package lab.emillion.job;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/** Decides from the person's own words which advertisements to keep, and says why the others were dropped. No Android classes. */
+final class JobFilter {
+    static final String WORDS = "words", EXCLUDED = "excluded", PLACE = "place", OLD = "old", LANGUAGE = "language";
+
+    private final List<String[]> wanted = new ArrayList<>(), excluded = new ArrayList<>();
+    private final List<String> wantedText = new ArrayList<>(), excludedText = new ArrayList<>();
+    final List<String> countries;
+    final boolean remote;
+    final Set<String> languages;
+    private final long oldest;
+
+    JobFilter(Profile p, long now) {
+        fill(p.words, wanted, wantedText);
+        fill(p.exclude, excluded, excludedText);
+        countries = Places.codes(p.places);
+        remote = Places.REMOTE.matcher(p.places).find();
+        languages = Language.codes(p.languages);
+        oldest = now - Math.max(1, p.days) * 24L * 3600 * 1000;
+    }
+
+    private static void fill(String text, List<String[]> words, List<String> shown) {
+        for (String line : Profile.lines(text)) for (String part : line.split(",")) {
+            String[] t = tokens(part);
+            if (t.length > 0) { words.add(t); shown.add(part.trim()); }
+        }
+    }
+
+    static String[] tokens(String s) {
+        List<String> out = new ArrayList<>();
+        for (String w : s.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}+#]+")) if (!w.isEmpty()) out.add(w);
+        return out.toArray(new String[0]);
+    }
+
+    private static final java.util.regex.Pattern ENDING = java.util.regex.Pattern.compile("s|r|rs|er|ers|ment|al|y|me|mes|e|ed|ing|ion|ions|ation|ations|ization|isation|ize|и|та|то|ът|ят|а|я|ски|ска");
+
+    /** "services" is "service", "management" is "manager"; "ServiceNow" and "server" are not "service". */
+    static boolean same(String a, String b) {
+        if (a.equals(b)) return true;
+        int common = 0, shorter = Math.min(a.length(), b.length());
+        while (common < shorter && a.charAt(common) == b.charAt(common)) common++;
+        if (common < 4) return false;
+        String x = a.substring(common), y = b.substring(common);
+        if (common == 4) return x.isEmpty() && y.equals("s") || y.isEmpty() && x.equals("s");
+        return (x.isEmpty() || ENDING.matcher(x).matches()) && (y.isEmpty() || ENDING.matcher(y).matches());
+    }
+
+    /** Every word of the phrase stands in the title, close together and in any order. */
+    private static boolean holds(String[] title, String[] phrase) {
+        int window = phrase.length + (phrase.length > 1 ? 1 : 0);
+        for (int from = 0; from < title.length; from++) {
+            boolean all = true;
+            for (String p : phrase) {
+                boolean found = false;
+                for (int i = from; i < Math.min(title.length, from + window) && !found; i++) found = same(title[i], p);
+                if (!found) { all = false; break; }
+            }
+            if (all) return true;
+        }
+        return false;
+    }
+
+    static final class Answer {
+        final String reason, detail; final int rank;
+        Answer(String reason, String detail, int rank) { this.reason = reason; this.detail = detail; this.rank = rank; }
+        boolean keep() { return reason.isEmpty(); }
+    }
+
+    /** Title only: cheap enough to run on thousands before any page is opened. */
+    Answer title(String title) {
+        String[] t = tokens(title);
+        int rank = 0; String hit = "";
+        for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i))) {
+            int r = 10 + 10 * Math.min(3, wanted.get(i).length);
+            if (r > rank) hit = wantedText.get(i);
+            rank = Math.max(rank, r) + 2;
+        }
+        if (rank == 0 && !wanted.isEmpty()) return new Answer(WORDS, "", 0);
+        for (int i = 0; i < excluded.size(); i++) if (holds(t, excluded.get(i))) return new Answer(EXCLUDED, excludedText.get(i), rank);
+        return new Answer("", hit, rank);
+    }
+
+    Answer check(String title, String place, long date, String text, String language, boolean trustPlace) {
+        Answer a = title(title);
+        if (!a.keep()) return a;
+        if (!Places.fits(place, countries, remote, trustPlace)) return new Answer(PLACE, place, a.rank);
+        if (date > 0 && date < oldest) return new Answer(OLD, "", a.rank);
+        String written = Language.detect(title, text);
+        if (written.isEmpty() && text.length() < 300 && !language.isEmpty()) {
+            Set<String> named = Language.codes(language);
+            written = named.isEmpty() ? language.toLowerCase(Locale.ROOT) : named.iterator().next();
+        }
+        if (!languages.isEmpty()) {
+            if (!written.isEmpty() && !languages.contains(written)) return new Answer(LANGUAGE, "Обявата е на " + Language.bg(written), a.rank);
+            Language.Demand d = Language.demanded(title, text, languages);
+            if (d != null) return new Answer(LANGUAGE, "Иска " + Language.bg(d.code) + ": „" + d.quote + "“", a.rank);
+        }
+        return a;
+    }
+}
