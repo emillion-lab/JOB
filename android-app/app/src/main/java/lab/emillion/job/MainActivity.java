@@ -74,13 +74,17 @@ public class MainActivity extends Activity implements Agent.Host {
     private Button panelToggle;
     private Button agentButton;
     private Agent agent;
+    private Found quick;
+    private Button quickButton;
+    private String shownPage = "";
     private boolean pausedByBackground;
     private boolean fromResults, onResults;
     private Button judgeButton, profileButton;
     private boolean desktopView;
     private String mobileAgent = "", sharedAddress;
     private static final String MARK_URL = "https://job.local/mark";
-    private static final String PROFILES = "agent_profiles_v1", PROFILE_NOW = "agent_profile_now_v1";
+    static final String PROFILES = "agent_profiles_v1";
+    private static final String PROFILE_NOW = "agent_profile_now_v1";
     private static final String RESULTS_URL = "https://job.local/results";
     private EditText urlsInput;
     private WebView browser;
@@ -122,13 +126,14 @@ public class MainActivity extends Activity implements Agent.Host {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         agent = new Agent(this);
+        quick = new Found(this);
         buildInterface();
         configureBrowser();
         loadReport();
         handleShare(getIntent());
         updateButtons();
-        if (sharedAddress != null) return;
-        if (agent.results().length() > 0) showResults(""); else browser.loadUrl(JOB_HOME);
+        if (sharedAddress != null || fromNotification(getIntent())) return;
+        if (quick.any()) quick.show(""); else if (agent.results().length() > 0) showResults(""); else browser.loadUrl(JOB_HOME);
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
@@ -144,7 +149,14 @@ public class MainActivity extends Activity implements Agent.Host {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        handleShare(intent);
+        if (!fromNotification(intent)) handleShare(intent);
+    }
+
+    private boolean fromNotification(Intent intent) {
+        String id = intent == null ? null : intent.getStringExtra(DailyCheck.PROFILE);
+        if (id == null || busy()) return false;
+        for (Profile p : profiles()) if (p.id.equals(id)) { saveProfiles(profiles(), id); quick.show(""); return true; }
+        return false;
     }
 
     private TextView text(String message, int size, int color) {
@@ -200,12 +212,15 @@ public class MainActivity extends Activity implements Agent.Host {
         brand.setGravity(android.view.Gravity.CENTER_VERTICAL);
         brand.setOnClickListener(v -> askForResults());
         bar.addView(brand, new LinearLayout.LayoutParams(-2, dp(36)));
-        status = text("▶ пуска ИИ. JOB показва резултатите.", 11, Color.WHITE);
+        status = text("⚡ търси навсякъде. JOB показва резултатите.", 11, Color.WHITE);
         status.setPadding(dp(4), 0, dp(4), 0);
         status.setMaxLines(2);
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
         status.setOnClickListener(v -> toast(status.getText().toString()));
         bar.addView(status, new LinearLayout.LayoutParams(0, -2, 1));
+        quickButton = barButton("⚡", bar);
+        quickButton.setContentDescription("Търси навсякъде");
+        quickButton.setOnClickListener(v -> quick.start());
         agentButton = barButton("▶", bar);
         agentButton.setContentDescription("Старт на ИИ агента");
         agentButton.setOnClickListener(v -> toggleAgent());
@@ -229,7 +244,8 @@ public class MainActivity extends Activity implements Agent.Host {
         });
 
         LinearLayout agentRow = row();
-        button("Резултати от ИИ", agentRow).setOnClickListener(v -> askForResults());
+        button("⚡ Търси навсякъде", agentRow).setOnClickListener(v -> quick.start());
+        button("Резултати", agentRow).setOnClickListener(v -> askForResults());
         button("ИИ: оцени тази обява", agentRow).setOnClickListener(v -> { setPanel(false); agent.readCurrent(); });
         LinearLayout profileRow = row();
         profileButton = button("Профили", profileRow);
@@ -283,7 +299,7 @@ public class MainActivity extends Activity implements Agent.Host {
         button("Google", discovery).setOnClickListener(v -> searchEngine("google"));
         button("Bing", discovery).setOnClickListener(v -> searchEngine("bing"));
         button("+ Отворен URL", discovery).setOnClickListener(v -> addCurrentUrl());
-        button("Работодатели", discovery).setOnClickListener(v -> showEmployers());
+        button("Работодатели", discovery).setOnClickListener(v -> profileScreens.employers(urlsInput, MAX_URLS));
 
         mode = new Spinner(this);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
@@ -400,6 +416,7 @@ public class MainActivity extends Activity implements Agent.Host {
                     showResults("");
                     return true;
                 }
+                if (onResults && quick.action(request.getUrl())) return true;
                 if (!isHttps(target)) {
                     if (!"about".equals(request.getUrl().getScheme())) setStatus("Сайтът иска да отвори друго приложение. Оставам в браузъра.");
                     return true;
@@ -416,7 +433,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
             // Also fires when a page such as LinkedIn changes its address without loading anew.
             @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
-                boolean judge = !agent.active() && !running && !onResults && isHttps(url) && !url.startsWith(RESULTS_URL) && !url.startsWith(JOB_HOME);
+                boolean judge = !agent.active() && !running && !onResults && isHttps(url) && !url.startsWith("https://job.local/") && !url.startsWith(JOB_HOME);
                 judgeButton.setVisibility(judge ? View.VISIBLE : View.GONE);
             }
 
@@ -657,6 +674,7 @@ public class MainActivity extends Activity implements Agent.Host {
         navigationGeneration++;
         cancelPending();
         if (mode != null) mode.setEnabled(true);
+        if (quick != null) quick.stop();
         if (agent.active()) agent.stop(why);
         else if (status != null) setStatus(why);
         saveReport();
@@ -806,54 +824,6 @@ public class MainActivity extends Activity implements Agent.Host {
         }
         urlsInput.setText(previous.isEmpty() ? url : previous + "\n" + url);
         setStatus("Добавен адрес. Защитените платформи се разглеждат само в HA.");
-    }
-
-    private static final String[][] EMPLOYER_SITES = {
-        {"ServiceNow", "https://careers.servicenow.com/"},
-        {"Swisscom", "https://www.swisscom.ch/en/about/career/vacancies.html"},
-        {"Accenture", "https://www.accenture.com/us-en/careers/jobsearch"},
-        {"IBM", "https://www.ibm.com/careers/search"},
-        {"SAP", "https://jobs.sap.com/en/jobs/"},
-        {"Datadog", "https://careers.datadoghq.com/"},
-        {"Canonical", "https://canonical.com/careers/all?location=emea"},
-        {"Elastic", "https://jobs.elastic.co/"},
-        {"Companial", "https://jobs.lever.co/companial/"},
-        {"Ashby", "https://jobs.ashbyhq.com/Ashby"},
-        {"Siemens", "https://jobs.siemens.com/"},
-        {"DXC Technology", "https://careers.dxc.com/"},
-        {"Capgemini", "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/"},
-        {"Red Hat", "https://www.redhat.com/en/jobs"},
-        {"Microsoft", "https://careers.microsoft.com/?do=search"}
-    };
-
-    private void showEmployers() {
-        // Official first-party discovery pages, not claims of current job vacancies.
-        String[] labels = new String[EMPLOYER_SITES.length];
-        for (int i = 0; i < EMPLOYER_SITES.length; i++)
-            labels[i] = EMPLOYER_SITES[i][0] + " · официални кариери";
-        new AlertDialog.Builder(this).setTitle("Работодатели: директни кариерни страници")
-            .setItems(labels, (dialog, which) -> {
-                if (running) { toast("Спри автоматизацията, преди да отвориш сайт."); return; }
-                openManual(EMPLOYER_SITES[which][1]);
-                setStatus("Официален работодател: " + EMPLOYER_SITES[which][0] +
-                    ". Избери конкретна обява и натисни „+ Отворен URL“ или „Прочети“.");
-            })
-            .setNeutralButton("+ Всички в списъка", (dialog, which) -> {
-                if (running) { toast("Спри обхода преди промяна на списъка."); return; }
-                String current = urlsInput.getText().toString().trim();
-                Set<String> known = new HashSet<>(Arrays.asList(current.split("[\\s,;]+")));
-                StringBuilder combined = new StringBuilder(current);
-                int added = 0;
-                for (String[] site : EMPLOYER_SITES) {
-                    if (known.add(site[1]) && known.size() <= MAX_URLS) {
-                        if (combined.length() > 0) combined.append("\n");
-                        combined.append(site[1]); added++;
-                    }
-                }
-                urlsInput.setText(combined.toString());
-                setStatus("Добавени " + added + " кариерни сайта. Списъчните страници ще бъдат отложени за HA, не се броят за обяви.");
-            })
-            .setNegativeButton("Затвори", (dialog, which) -> { }).show();
     }
 
     private void showReport() {
@@ -1186,9 +1156,10 @@ public class MainActivity extends Activity implements Agent.Host {
 
     // ------------------------------------------------------------ live agent
     private void toggleAgent() {
-        if (running) { toast("Първо спри обхода на списъка с ■."); return; }
+        if (running || quick.running()) { toast("Първо спри търсенето с ■."); return; }
         reviewingHA = false;
         fromResults = onResults = false;
+        shownPage = RESULTS_URL;   // from now on "JOB" means what the agent reads
         setPanel(false);
         judgeButton.setVisibility(View.GONE);
         if (desktopView) desktop(false);
@@ -1215,7 +1186,8 @@ public class MainActivity extends Activity implements Agent.Host {
         agentButton.setTextSize(working ? 13 : 18);
         agentButton.setContentDescription(working ? "Пауза" : agent.active() ? "Продължи" : "Старт на ИИ агента");
         int keepOn = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
-        if (working) getWindow().addFlags(keepOn); else if (!running) getWindow().clearFlags(keepOn);
+        if (working || quick.running()) getWindow().addFlags(keepOn); else if (!running) getWindow().clearFlags(keepOn);
+        quickButton.setText(quick.running() ? "…" : "⚡");
         updateButtons();
     }
 
@@ -1226,20 +1198,35 @@ public class MainActivity extends Activity implements Agent.Host {
     /** Results as a page in the browser itself; the back key returns here from an opened advertisement. */
     /** Null while the results page or nothing is open. */
     String openAddress() { return onResults ? null : browser.getUrl(); }
-    boolean busy() { return running || agent.active(); }
+    boolean busy() { return running || agent.active() || quick.running(); }
+    /** Our own page that is open now, or "". */
+    String shownPage() { return onResults ? shownPage : ""; }
+    void editNow() { profileScreens.editProfile(profile()); }
+    void leaveTo(String url) { onResults = false; browser.loadUrl(url); }
+    void dailyChanged() { quick.allowDaily(); }
     JSONArray found() { return agent.results(); }
     void forget(Profile p) { agent.forget(p); }
 
     void showResults(String note) {
         try {
-            String data = new JSONObject().put("note", note.isEmpty() ? agent.report() : note).put("profile", profile().name).put("jobs", agent.results()).toString().replace("<", "\\u003c");
-            String html = asset("results.html");
-            int from = html.indexOf("/*DATA*/"), to = html.indexOf("/*END*/");
-            setPanel(false);
-            fromResults = onResults = true;
-            browser.loadDataWithBaseURL(RESULTS_URL, html.substring(0, from) + data + html.substring(to), "text/html", "UTF-8", RESULTS_URL);
+            page("results.html", new JSONObject().put("note", note.isEmpty() ? agent.report() : note).put("profile", profile().name).put("jobs", agent.results()), RESULTS_URL);
         } catch (Exception e) { toast("Не мога да покажа резултатите."); }
     }
+
+    /** Shows one of our own pages with its data. */
+    void page(String name, JSONObject data, String address) throws java.io.IOException {
+        String html = asset(name);
+        int from = html.indexOf("/*DATA*/"), to = html.indexOf("/*END*/");
+        setPanel(false);
+        fromResults = onResults = true;
+        shownPage = address;
+        browser.loadDataWithBaseURL(address, html.substring(0, from) + data.toString().replace("<", "\\u003c") + html.substring(to), "text/html", "UTF-8", address);
+    }
+
+    /** After a change of profile: its own results, whichever it has. */
+    void showNow() { setPanel(false); if (quick.any()) quick.show(""); else if (agent.results().length() > 0) showResults(""); }
+
+    private void lastPage() { if (shownPage.equals(Found.PAGE) && quick.any()) quick.show(""); else showResults(""); }
 
     // ------------------------------------------------------------ profiles
     private final ProfileScreens profileScreens = new ProfileScreens(this);
@@ -1259,7 +1246,8 @@ public class MainActivity extends Activity implements Agent.Host {
 
     private void askForResults() {
         if (running) { toast("Първо спри обхода с ■."); return; }
-        if (agent.results().length() == 0) { toast("Още няма прочетени обяви. Натисни ▶."); return; }
+        if (!agent.active() && quick.any() && !shownPage.equals(RESULTS_URL)) { quick.show(""); return; }
+        if (agent.results().length() == 0) { toast("Още няма прочетени обяви. Натисни ⚡."); return; }
         if (agent.active()) agent.stop("Спрях, за да покажа резултатите. ▶ продължава с останалите.");
         showResults("");
     }
@@ -1282,13 +1270,14 @@ public class MainActivity extends Activity implements Agent.Host {
             new AlertDialog.Builder(this).setMessage("Сканирането е активно. Спри го?")
                 .setPositiveButton("Стоп", (d,w) -> stop("Спряно от теб."))
                 .setNegativeButton("Остани", (d,w) -> { }).show();
-        } else if (fromResults && !onResults) showResults("");
+        } else if (fromResults && !onResults) lastPage();
         else if (!onResults && browser.canGoBack()) browser.goBack();
         else super.onBackPressed();
     }
     @Override protected void onDestroy() {
         stop("Затворено.");
         agent.shutdown();
+        quick.close();
         browser.destroy();
         super.onDestroy();
     }
