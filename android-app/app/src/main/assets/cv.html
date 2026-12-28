@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><script src="pdf.min.js"></script><script src="pdf.worker.min.js"></script>
+<script>
+// pdf.worker.min.js is loaded as an ordinary script, so pdf.js works without starting a separate worker.
+(async function(){
+ try{
+  var data=new Uint8Array(await (await fetch('file')).arrayBuffer());
+  var pdf=await pdfjsLib.getDocument({data:data,isEvalSupported:false,useSystemFonts:true,disableFontFace:true}).promise,out='';
+  for(var n=1;n<=Math.min(pdf.numPages,12);n++){
+   var page=await pdf.getPage(n),content=await page.getTextContent(),last=null;
+   content.items.forEach(function(i){var y=i.transform?i.transform[5]:last;if(last!==null&&Math.abs(y-last)>2)out+='\n';out+=i.str+(i.hasEOL?'\n':'');last=i.hasEOL?null:y});
+   out+='\n';
+  }
+  phone.text(out);
+ }catch(e){phone.failed(String(e&&e.message||e))}
+})();
+</script>
