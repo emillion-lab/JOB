@@ -95,7 +95,11 @@ final class Found {
             finally { WORKING.set(false); running = false; }
             final String last = note;
             android.util.Log.i("JOBAgent", "found done: " + last);
-            onScreen(() -> { app.status(last); app.stateChanged(); offerDaily(p); });
+            onScreen(() -> {
+                app.status(last); app.stateChanged();
+                if (PAGE.equals(app.shownPage())) app.browser().evaluateJavascript("window.settled&&settled()", null);
+                offerDaily(p);
+            });
         });
     }
 
