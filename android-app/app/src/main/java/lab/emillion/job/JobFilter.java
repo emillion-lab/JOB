@@ -77,7 +77,7 @@ final class JobFilter {
         String[] t = tokens(title);
         int rank = 0; String hit = "";
         for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i))) {
-            int r = 10 + 10 * Math.min(3, wanted.get(i).length);
+            int r = 100 - Math.min(80, i * 3);      // the person writes the most important words first
             if (r > rank) hit = wantedText.get(i);
             rank = Math.max(rank, r) + 2;
         }
