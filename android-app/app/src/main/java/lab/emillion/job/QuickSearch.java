@@ -97,6 +97,7 @@ final class QuickSearch {
                     });
                 // Throwable: a careless pattern in the live source list may overflow the stack; that must cost one source, not the app.
                 } catch (Throwable e) { s.error = e instanceof IOException && e.getMessage() != null ? e.getMessage() : "неочакван вид на отговора"; }
+                if (!s.error.isEmpty()) progress.say(s.name + ": " + s.error);
                 synchronized (done) { done[0]++; progress.say("Източници " + done[0] + " от " + count + " · прочетени " + total[0] + " · подходящи " + kept.size()); }
             });
         }
@@ -225,6 +226,9 @@ final class QuickSearch {
             if (!o.has("ai") && o.optString("mark").isEmpty() && o.optString("text").length() >= 400) open.add(o);
         }
         open.sort((a, b) -> a.optBoolean("fresh") != b.optBoolean("fresh") ? (a.optBoolean("fresh") ? -1 : 1) : b.optInt("rank") - a.optInt("rank"));
+        // One employer with ten similar openings must not use up the whole portion.
+        Map<String, Integer> perCompany = new HashMap<>();
+        open.removeIf(o -> perCompany.merge(core(o.optString("company")), 1, Integer::sum) > 2 && !o.optString("company").isEmpty());
         int good = 0, failed = 0;
         for (int i = 0; i < Math.min(most, open.size()) && !progress.stopped(); i++) {
             progress.say("ИИ чете " + (i + 1) + " от " + Math.min(most, open.size()) + ": " + open.get(i).optString("title"));
