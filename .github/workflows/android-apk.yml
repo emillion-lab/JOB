@@ -35,6 +35,15 @@ jobs:
           curl -sSfL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
           unzip -q /tmp/gradle.zip -d /tmp
           echo "/tmp/gradle-8.10.2/bin" >> "$GITHUB_PATH"
+      # Reads the words of a PDF CV on the phone. Too big to keep in the repository, so pinned by checksum.
+      - name: pdf.js 3.11.174
+        run: |
+          npm pack --silent --pack-destination /tmp pdfjs-dist@3.11.174
+          tar xzf /tmp/pdfjs-dist-3.11.174.tgz -C /tmp package/legacy/build/pdf.min.js package/legacy/build/pdf.worker.min.js
+          cp /tmp/package/legacy/build/pdf.min.js /tmp/package/legacy/build/pdf.worker.min.js app/src/main/assets/
+          cd app/src/main/assets
+          echo "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c  pdf.min.js" | sha256sum -c
+          echo "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2  pdf.worker.min.js" | sha256sum -c
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
@@ -48,7 +57,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Smoke test on an emulator
-        timeout-minutes: 18
+        timeout-minutes: 28
         uses: reactivecircus/android-emulator-runner@v2
         with:
           emulator-boot-timeout: 420
