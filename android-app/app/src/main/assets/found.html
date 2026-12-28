@@ -23,7 +23,7 @@ details{margin-top:18px}summary{padding:10px 0;font-size:17px;font-weight:700}.h
 <div id="out" style="margin-top:12px"></div><div id="more"></div><div id="rest"></div>
 <script>
 var DATA=/*DATA*/{"jobs":[]}/*END*/;
-var judged;
+var judged,settled;
 (function(){
 var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},id=function(i){return document.getElementById(i)};
 var jobs=DATA.jobs||[],hidden=DATA.hidden||[],sources=DATA.sources||[];
@@ -49,12 +49,14 @@ var card=function(j){var c=el('div','card '+v(j)),t=el('div','t');if(j.fresh)t.a
  var ai=el('div','ai');opinion(ai,j);c.appendChild(ai);
  if(j.text&&!j.ai){var x=el('div','x',j.text.length>150?j.text.slice(0,150)+'… още':j.text);x.onclick=function(){x.textContent=j.text};c.appendChild(x)}
  var r=el('div','row'),a=el('a','go','Отвори');a.href=j.url;r.appendChild(a);
- var b=el('a','mk',j.board?'При работодателя':'Google');b.onclick=function(){keep();go('find',j)};r.appendChild(b);
+ var b=el('a','mk',j.board?'Работодател':'Google');b.onclick=function(){keep();go('find',j)};r.appendChild(b);
  if(!j.ai&&j.full){var k=el('a','mk','ИИ оцени');k.onclick=function(){k.textContent='ИИ чете…';wait[j.url]=function(e){if(e)k.textContent=e;};go('judge',j)};r.appendChild(k)}
  c.appendChild(r);var r2=el('div','row'),mk=function(t,m){var l=el('a','mk',t);l.onclick=function(){j.mark=m;go('mark',j,'&m='+m);draw()};r2.appendChild(l)};
  if(j.mark)mk('Върни в списъка','');else{mk('Кандидатствах','applied');mk('Не ме интересува','no')}c.appendChild(r2);j.card=c;return c};
 var wait={};
 judged=function(url,ai,error){jobs.forEach(function(j){if(j.url!==url)return;if(ai){j.ai=ai;var old=j.card;if(old&&old.parentNode){old.parentNode.replaceChild(card(j),old)}counts()}else if(wait[url])wait[url](error||'Не стана')})};
+// The suitable ones move to the top once the AI is done, unless the person is already reading further down.
+settled=function(){if(window.scrollY<400&&f.state==='all')draw()};
 var chips=function(box,list,now,set){box.textContent='';list.forEach(function(c){if(!c[2]&&c[0]!==now&&c[0]!=='all'&&c[0]!=='')return;var e=el('a','chip'+(c[0]===now?' on':''),c[1]+(c[2]!=null?' '+c[2]:''));e.onclick=function(){set(c[0]);f.n=40;draw()};box.appendChild(e)})};
 var counts=function(){
  chips(id('state'),STATES.map(function(s){return [s[0],s[1],jobs.filter(s[2]).length]}),f.state,function(x){f.state=x});
