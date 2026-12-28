@@ -88,7 +88,7 @@ final class ProfileScreens {
         form.addView(fill, new LinearLayout.LayoutParams(-1, -2));
         EditText name = field(form, "Име на профила", p.name, 1);
         EditText goal = field(form, "Какво търся: работа, място, заплата, какво не искам", p.goal, 4);
-        EditText words = field(form, "Търси: думи в заглавието на обявата (всяка на нов ред, стига една да съвпадне)", p.words, 4);
+        EditText words = field(form, "Търси: думи в заглавието на обявата (всяка на нов ред, най-важните най-горе; стига една да съвпадне)", p.words, 4);
         EditText exclude = field(form, "Изключи: заглавия с тези думи (всяка на нов ред)", p.exclude, 3);
         EditText places = field(form, "Места (всяко на нов ред; „дистанционно“ също)", p.places, 2);
         EditText languages = field(form, "Езици, които говоря (със запетая). Обяви на друг език или с друг задължителен език се скриват", p.languages, 1);
