@@ -15,8 +15,15 @@ import java.util.Locale;
 final class Profile {
     static final String MAIN = "main";
 
-    String id = MAIN, name = "", goal = "", about = "", languages = "", words = "", places = "", sites = "", cv = "", cvName = "";
-    boolean standardSites = true;
+    String id = MAIN, name = "", goal = "", about = "", languages = "", words = "", exclude = "", places = "", sites = "", cv = "", cvName = "";
+    boolean standardSites = true, daily = false, judge = true;
+    int days = 14;            // older advertisements are not shown
+
+    static final String MAIN_WORDS = "AI\nCopilot\nservice delivery\nIT service manager\nservice manager\nservice owner\nservice desk\nITSM\nincident manager\nproblem manager\n" +
+        "IT operations\nhead IT\nIT manager\nIT project manager\ntechnical project manager\ndelivery manager\ndelivery lead\ndigital transformation\nautomation manager\nenablement\nadoption\nServiceNow\nизкуствен интелект";
+    static final String MAIN_EXCLUDE = "engineer\ndeveloper\nпрограмист\nscientist\nresearcher\narchitect\nsales\naccount\nmarketing\nrecruiter\ndesigner\ncreative\neditor\ncontributor\nco founder\nintern\ninternship\nthesis\nstudent\ntrainee\njunior\n" +
+        "PhD\npostdoc\nnurse\nclinical\nlab report\ntechnician\ncustomer service\nfund\nfield service\nfinancial services\nrestaurant";
+    private static final String OLD_WORDS = "service delivery manager\nAI operations manager\nAI transformation manager\nIT service manager\nmajor incident manager";
 
     static Profile main() {
         Profile p = new Profile();
@@ -27,9 +34,10 @@ final class Profile {
             "Не искам: програмиране, data science, продажби, младши роли.";
         p.about = "Над 20 години управление на ИТ услуги в големи компании (HP, DXC, IBM). ITIL, PRINCE2, ServiceNow, Jira. Инциденти, проблеми, " +
             "промени, SLA, доставчици, ескалации, отчети. Води около 45 проекта с ИИ, като насочва ИИ, без сам да програмира.";
-        p.languages = "български, английски";
-        p.words = "service delivery manager\nAI operations manager\nAI transformation manager\nIT service manager\nmajor incident manager";
-        p.places = "Sofia, Bulgaria\nSwitzerland";
+        p.languages = "български, английски, чешки";
+        p.words = MAIN_WORDS;
+        p.exclude = MAIN_EXCLUDE;
+        p.places = "Sofia, Bulgaria\nSwitzerland\nLuxembourg\nдистанционно";
         return p;
     }
 
@@ -38,7 +46,7 @@ final class Profile {
 
     JSONObject toJson() throws JSONException {
         return new JSONObject().put("id", id).put("name", name).put("goal", goal).put("about", about).put("languages", languages)
-            .put("words", words).put("places", places).put("sites", sites).put("cv", cv).put("cvName", cvName).put("standardSites", standardSites);
+            .put("words", words).put("exclude", exclude).put("days", days).put("daily", daily).put("judge", judge).put("places", places).put("sites", sites).put("cv", cv).put("cvName", cvName).put("standardSites", standardSites);
     }
 
     static Profile fromJson(JSONObject o) {
@@ -47,6 +55,14 @@ final class Profile {
         p.name = o.optString("name"); p.goal = o.optString("goal"); p.about = o.optString("about");
         p.languages = o.optString("languages"); p.words = o.optString("words"); p.places = o.optString("places");
         p.cv = o.optString("cv"); p.cvName = o.optString("cvName");
+        p.exclude = o.optString("exclude"); p.days = Math.max(1, o.optInt("days", 14));
+        p.daily = o.optBoolean("daily", false); p.judge = o.optBoolean("judge", true);
+        // The first profile of an earlier version, never edited: give it the words and exclusions it was missing.
+        if (!o.has("exclude") && p.id.equals(MAIN)) {
+            p.exclude = MAIN_EXCLUDE;
+            if (p.words.trim().equals(OLD_WORDS)) p.words = MAIN_WORDS;
+            if (p.places.trim().equals("Sofia, Bulgaria\nSwitzerland")) p.places = main().places;
+        }
         p.sites = o.optString("sites"); p.standardSites = o.optBoolean("standardSites", true);
         return p;
     }
@@ -86,6 +102,7 @@ final class Profile {
         "bulgaria|българия|sofia|софия|plovdiv|пловдив|varna|варна", "switzerland|schweiz|швейцария|zurich|zürich|цюрих|geneva|женева|basel|базел",
         "germany|deutschland|германия|berlin|берлин|munich|мюнхен", "austria|австрия|vienna|виена", "netherlands|нидерландия|холандия|amsterdam|амстердам",
         "ireland|ирландия|dublin", "united-kingdom|великобритания|англия|london|лондон", "spain|испания", "greece|гърция", "romania|румъния",
+        "luxembourg|люксембург", "czech-republic|czechia|чехия|prague|прага",
         "france|франция", "italy|италия", "belgium|белгия", "poland|полша", "portugal|португалия"};
 
     List<String> countries() {
