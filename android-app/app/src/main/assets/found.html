@@ -1,0 +1,81 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Намерени обяви</title>
+<style>
+body{margin:0;background:#0a1521;color:#e8eef4;font:16px/1.45 sans-serif;padding:14px 14px 40px}
+h1{font-size:22px;margin:0}.sum{color:#a9bac9;margin:2px 0 10px;font-size:14.5px}
+input,select{box-sizing:border-box;background:#14263a;color:#e8eef4;border:1px solid #3a526a;border-radius:8px;padding:10px;font:inherit;width:100%}
+.bar{display:flex;gap:8px;margin:8px 0;overflow-x:auto}.bar::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 13px;border:1px solid #3a526a;border-radius:18px;font-size:14.5px;color:#c9d6e2}
+.chip.on{background:#37eba7;border-color:#37eba7;color:#06281b;font-weight:700}
+.card{background:#14263a;border-left:5px solid #7a8a99;border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.yes{border-color:#25c78f}.maybe{border-color:#e8a93a}.no{border-color:#b04a56}
+.t{font-weight:700;font-size:17px}.m,.at{color:#a9bac9;font-size:14px;margin:2px 0}.at{font-size:13px}
+.new{background:#25c78f;color:#06281b;border-radius:5px;padding:1px 6px;font-size:12px;margin-right:6px;vertical-align:2px}
+.x{font-size:14.5px;color:#c9d6e2;margin:8px 0 0}.ai{margin:8px 0 0;font-size:15px}.ai b{color:#fff}
+a{color:#37eba7;text-decoration:none}
+.go{display:block;flex:1;padding:11px 6px;text-align:center;border-radius:8px;background:#37eba7;color:#06281b;font-weight:700}
+.row{display:flex;gap:8px;margin-top:9px}.mk{flex:1;padding:10px 4px;text-align:center;border:1px solid #3a526a;border-radius:8px;color:#c9d6e2;font-size:14px}
+details{margin-top:18px}summary{padding:10px 0;font-size:17px;font-weight:700}.h{border-top:1px solid #20364c;padding:9px 0;font-size:14.5px}.h a{color:#e8eef4}
+.empty{color:#a9bac9;padding:14px 0}.err{color:#f0a0a8}
+</style></head><body><h1 id="head"></h1><p class="sum" id="sum"></p>
+<div class="row"><a class="go" href="https://job.local/f/run">⚡ Търси пак</a><a class="mk" href="https://job.local/f/profile">Какво търся и изключвам</a></div>
+<div class="bar" id="state"></div><div class="bar" id="land"></div>
+<input id="q" type="search" placeholder="Филтър: дума, фирма, град" autocomplete="off">
+<div id="out" style="margin-top:12px"></div><div id="more"></div><div id="rest"></div>
+<script>
+var DATA=/*DATA*/{"jobs":[]}/*END*/;
+var judged;
+(function(){
+var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},id=function(i){return document.getElementById(i)};
+var jobs=DATA.jobs||[],hidden=DATA.hidden||[],sources=DATA.sources||[];
+var LAND={ch:'Швейцария',lu:'Люксембург',bg:'България',remote:'Дистанционно',de:'Германия',at:'Австрия'},MODE={remote:'дистанционно',hybrid:'хибридно',onsite:'на място'};
+var WHY={language:'език',place:'място',excluded:'изключена дума'};
+var KEY='found_'+(DATA.id||''),f={state:'all',land:'',q:'',y:0,n:40};
+try{var s=JSON.parse(sessionStorage.getItem(KEY)||'{}');if(s.at===DATA.at)f=s}catch(e){}
+var keep=function(){f.at=DATA.at;f.y=window.scrollY;try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(e){}};
+var go=function(a,j,x){location.href='https://job.local/f/'+a+'?u='+encodeURIComponent(j.url)+(x||'')};
+var day=function(ms){if(!ms)return'';var d=Math.floor((Date.now()-ms)/864e5);return d<=0?'днес':d===1?'вчера':'преди '+d+' дни'};
+var v=function(j){return j.ai?(j.ai.verdict==='yes'||j.ai.verdict==='maybe'?j.ai.verdict:'no'):''};
+var STATES=[['all','Всички',function(j){return !j.mark&&v(j)!=='no'}],['fresh','Нови',function(j){return !j.mark&&j.fresh&&v(j)!=='no'}],['yes','✅ ИИ: подходящи',function(j){return !j.mark&&v(j)==='yes'}],
+ ['maybe','🤔 За проверка',function(j){return !j.mark&&v(j)==='maybe'}],['no','❌ ИИ: не',function(j){return !j.mark&&v(j)==='no'}],['applied','📨 Кандидатствах',function(j){return j.mark==='applied'}],['off','Скрити от мен',function(j){return j.mark==='no'}]];
+var inState=function(j){return STATES.filter(function(s){return s[0]===f.state})[0][2](j)};
+var inLand=function(j){return !f.land||(f.land==='remote'?(j.tag==='remote'||/remote|дистанц/i.test(j.place)||(j.ai&&j.ai.workMode==='remote')):f.land==='?'?!j.tag:j.tag===f.land)};
+var inText=function(j){if(!f.q)return true;var t=(j.title+' '+j.company+' '+j.place+' '+(j.seenAt||[]).join(' ')).toLowerCase();return f.q.toLowerCase().split(/\s+/).every(function(w){return t.indexOf(w)>=0})};
+var opinion=function(box,j){box.textContent='';if(!j.ai)return;var a=j.ai,p=function(k,x){if(!x)return;var d=el('div');d.appendChild(el('b',null,k+': '));d.appendChild(document.createTextNode(x));box.appendChild(d)};
+ p('ИИ',(v(j)==='yes'?'подходяща':v(j)==='maybe'?'за проверка':'не')+', '+a.score+' от 100'+(a.partial?' (само откъс)':''));
+ p('Език',(a.language||'').replace(/^Език: /,''));p('Заплата',a.salary);p('Работа',MODE[a.workMode]);p('Липсва ти',a.missing);if(a.reason)box.appendChild(el('div',null,a.reason))};
+var card=function(j){var c=el('div','card '+v(j)),t=el('div','t');if(j.fresh)t.appendChild(el('span','new','ново'));t.appendChild(document.createTextNode(j.title));c.appendChild(t);
+ c.appendChild(el('div','m',[j.company,j.place,day(j.date||j.foundAt),j.pay].filter(Boolean).join(' · ')));
+ c.appendChild(el('div','at',(j.seenAt||[]).join(', ')));
+ var ai=el('div','ai');opinion(ai,j);c.appendChild(ai);
+ if(j.text&&!j.ai){var x=el('div','x',j.text.length>150?j.text.slice(0,150)+'… още':j.text);x.onclick=function(){x.textContent=j.text};c.appendChild(x)}
+ var r=el('div','row'),a=el('a','go','Отвори');a.href=j.url;r.appendChild(a);
+ var b=el('a','mk',j.board?'При работодателя':'Google');b.onclick=function(){keep();go('find',j)};r.appendChild(b);
+ if(!j.ai&&j.full){var k=el('a','mk','ИИ оцени');k.onclick=function(){k.textContent='ИИ чете…';wait[j.url]=function(e){if(e)k.textContent=e;};go('judge',j)};r.appendChild(k)}
+ c.appendChild(r);var r2=el('div','row'),mk=function(t,m){var l=el('a','mk',t);l.onclick=function(){j.mark=m;go('mark',j,'&m='+m);draw()};r2.appendChild(l)};
+ if(j.mark)mk('Върни в списъка','');else{mk('Кандидатствах','applied');mk('Не ме интересува','no')}c.appendChild(r2);j.card=c;return c};
+var wait={};
+judged=function(url,ai,error){jobs.forEach(function(j){if(j.url!==url)return;if(ai){j.ai=ai;var old=j.card;if(old&&old.parentNode){old.parentNode.replaceChild(card(j),old)}counts()}else if(wait[url])wait[url](error||'Не стана')})};
+var chips=function(box,list,now,set){box.textContent='';list.forEach(function(c){if(!c[2]&&c[0]!==now&&c[0]!=='all'&&c[0]!=='')return;var e=el('a','chip'+(c[0]===now?' on':''),c[1]+(c[2]!=null?' '+c[2]:''));e.onclick=function(){set(c[0]);f.n=40;draw()};box.appendChild(e)})};
+var counts=function(){
+ chips(id('state'),STATES.map(function(s){return [s[0],s[1],jobs.filter(s[2]).length]}),f.state,function(x){f.state=x});
+ var here=jobs.filter(inState),lands=['','ch','lu','bg','remote'];here.forEach(function(j){if(j.tag&&lands.indexOf(j.tag)<0)lands.push(j.tag)});lands.push('?');
+ chips(id('land'),lands.map(function(l){var was=f.land;f.land=l;var n=here.filter(inLand).length;f.land=was;return [l,l===''?'Навсякъде':l==='?'?'Без място':LAND[l]||l.toUpperCase(),n]}),f.land,function(x){f.land=x})};
+var draw=function(){counts();var out=id('out'),list=jobs.filter(inState).filter(inLand).filter(inText);out.textContent='';
+ var weight=function(j){return v(j)==='yes'?2:v(j)==='maybe'?1:0};
+ if(f.state==='all')list=list.slice().sort(function(a,b){return weight(b)-weight(a)||(b.fresh?1:0)-(a.fresh?1:0)});
+ list.slice(0,f.n).forEach(function(j){out.appendChild(card(j))});
+ if(!list.length)out.appendChild(el('div','empty',jobs.length?'Няма обяви с този филтър.':'Още няма обяви. Натисни ⚡.'));
+ var more=id('more');more.textContent='';if(list.length>f.n){var m=el('a','go','Още '+(list.length-f.n));m.onclick=function(){f.n+=40;draw()};more.appendChild(m)}};
+id('head').textContent=(DATA.profile||'Обяви');
+id('sum').textContent=(DATA.note?DATA.note+'. ':'')+(DATA.at?'Последна проверка: '+new Date(DATA.at).toLocaleString('bg-BG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+', прочетени '+(DATA.seen||0)+'. ':'')+(DATA.daily?'Търся сам всяка сутрин.':'');
+id('q').value=f.q||'';id('q').oninput=function(){f.q=this.value;f.n=40;draw()};
+draw();
+var rest=id('rest');
+if(hidden.length){var d=el('details');d.appendChild(el('summary',null,'Скрити от филтъра ('+hidden.length+')'));hidden.forEach(function(h){var r=el('div','h'),a=el('a',null,h.title);a.href=h.url;r.appendChild(a);
+ r.appendChild(el('div','at',[h.company,h.place].filter(Boolean).join(' · ')));r.appendChild(el('div','at',h.why==='language'?h.detail:(WHY[h.why]||h.why)+': '+h.detail));d.appendChild(r)});rest.appendChild(d)}
+if(sources.length){var bad=sources.filter(function(s){return s.error}).length,z=el('details');z.appendChild(el('summary',null,'Източници ('+sources.length+(bad?', с грешка '+bad:'')+')'));sources.slice().sort(function(a,b){return b.kept-a.kept}).forEach(function(s){var r=el('div','h',s.name+': '+s.read+' прочетени, '+s.kept+' подходящи');if(s.error)r.appendChild(el('div','at err',s.error));z.appendChild(r)});rest.appendChild(z)}
+if(DATA.old){var o=el('details');o.appendChild(el('summary',null,'Обхождане с ▶'));var l=el('a','mk','Покажи резултатите от ИИ агента ('+DATA.old+')');l.href='https://job.local/f/agent';l.style.display='block';o.appendChild(l);rest.appendChild(o)}
+window.addEventListener('pagehide',keep);document.addEventListener('click',keep,true);
+setTimeout(function(){window.scrollTo(0,f.y||0)},60);
+})();
+</script></body></html>
