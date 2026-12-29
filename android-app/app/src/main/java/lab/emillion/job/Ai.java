@@ -45,7 +45,7 @@ final class Ai {
             c.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
             int code = c.getResponseCode();
             String text = slurp(code < 400 ? c.getInputStream() : c.getErrorStream());
-            if (code >= 400) throw new Failure("ИИ " + code, text.contains("daily_limit") || text.contains("free_allocation_used"));
+            if (code >= 400) throw new Failure(T.t("ИИ ") + code, text.contains("daily_limit") || text.contains("free_allocation_used"));
             return new JSONObject(text).optString("text");
         } finally { c.disconnect(); }
     }
@@ -67,7 +67,7 @@ final class Ai {
             "\"location\":\"\",\"location_ok\":true|false|null,\"work_mode\":\"remote|hybrid|onsite|unknown\",\"salary\":\"\",\"salary_fit\":\"meets|below|unknown\"," +
             "\"ai_role\":bool,\"reason\":\"\"}" +
             "\n- requirements: up to 10 things THE ADVERTISEMENT asks of the applicant (skills, experience, degree, certificate), not languages, place or pay. " +
-            "need: max 6 words, in Bulgarian. must: false for nice-to-have. have: yes if the candidate's experience states it or clearly implies it " +
+            "need: max 6 words, in " + T.tongue() + ". must: false for nice-to-have. have: yes if the candidate's experience states it or clearly implies it " +
             "(20 years of managing IT services implies stakeholders, reporting, escalations, teams), partial for something neighbouring, no if absent." +
             "\n- The direction matters: a skill of the candidate that the advertisement does not mention is NOT a requirement and NOT a drawback. " +
             "Never list it, never lower role_fit for it, never mention its absence." +
@@ -79,7 +79,7 @@ final class Ai {
             "\n- location_ok: false only if the work must be done in a place the candidate does not look for; null if unclear." +
             "\n- salary: the exact pay text from the advertisement, \"\" if none. salary_fit: against the pay the candidate looks for, unknown if unclear or if no pay is named there." +
             "\n- is_job false if this is not a single open position. ai_role true only if the work itself involves AI." +
-            "\n- reason: max 25 words, in Bulgarian, concrete: which duties fit and which stated requirement is missing. Never write that the advertisement lacks or does not mention something (AI, pay, a tool).";
+            "\n- reason: max 25 words, in " + T.tongue() + ", concrete: which duties fit and which stated requirement is missing. Never write that the advertisement lacks or does not mention something (AI, pay, a tool).";
     }
 
     static String adText(JSONObject ad) {
@@ -111,6 +111,6 @@ final class Ai {
 
     static JSONObject profileFromCv(String cv) throws Exception {
         String text = withoutContacts(cv);
-        return ask(CV_RULES, "<cv>\n" + (text.length() > 14000 ? text.substring(0, 14000) : text) + "\n</cv>");
+        return ask(T.english() ? CV_RULES.replace("in Bulgarian", "in English").replace("български, английски", "Bulgarian, English") : CV_RULES, "<cv>\n" + (text.length() > 14000 ? text.substring(0, 14000) : text) + "\n</cv>");
     }
 }
