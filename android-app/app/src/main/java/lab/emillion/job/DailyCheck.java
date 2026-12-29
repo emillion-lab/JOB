@@ -98,7 +98,7 @@ public class DailyCheck extends JobService {
         Intent open = new Intent(this, MainActivity.class).putExtra(PROFILE, p.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent tap = PendingIntent.getActivity(this, p.id.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = lines.toString().trim();
-        n.notify(p.id.hashCode(), new Notification.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.ic_menu_search)
+        n.notify(p.id.hashCode(), new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notification).setColor(0xFF10B981)
             .setContentTitle((fresh == 1 ? "1 нова обява" : fresh + " нови обяви") + (good > 0 ? ", подходящи според ИИ: " + good : "") + " · " + p.name)
             .setContentText(text.split("\n")[0]).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).build());
     }
