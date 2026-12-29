@@ -42,7 +42,7 @@ var inLand=function(j){return !f.land||(f.land==='remote'?(j.tag==='remote'||/re
 var inText=function(j){if(!f.q)return true;var t=(j.title+' '+j.company+' '+j.place+' '+(j.seenAt||[]).join(' ')).toLowerCase();return f.q.toLowerCase().split(/\s+/).every(function(w){return t.indexOf(w)>=0})};
 var opinion=function(box,j){box.textContent='';if(!j.ai)return;var a=j.ai,p=function(k,x){if(!x)return;var d=el('div');d.appendChild(el('b',null,k+': '));d.appendChild(document.createTextNode(x));box.appendChild(d)};
  p('ИИ',(v(j)==='yes'?'подходяща':v(j)==='maybe'?'за проверка':'не')+', '+a.score+' от 100'+(a.partial?' (само откъс)':''));
- p('Език',(a.language||'').replace(/^Език: /,''));p('Заплата',a.salary);p('Работа',MODE[a.workMode]);p('Липсва ти',a.missing);if(a.reason)box.appendChild(el('div',null,a.reason))};
+ p('Език',(a.language||'').replace(/^(Език|Language): /,''));p('Заплата',a.salary);p('Работа',MODE[a.workMode]);p('Липсва ти',a.missing);if(a.reason)box.appendChild(el('div',null,a.reason))};
 var card=function(j){var c=el('div','card '+v(j)),t=el('div','t');if(j.fresh)t.appendChild(el('span','new','ново'));t.appendChild(document.createTextNode(j.title));c.appendChild(t);
  c.appendChild(el('div','m',[j.company,j.place,day(j.date||j.foundAt),j.pay].filter(Boolean).join(' · ')));
  c.appendChild(el('div','at',(j.seenAt||[]).join(', ')));
