@@ -142,10 +142,10 @@ final class AgentRules {
         // Never a clean "yes" on an excerpt or on an unconfirmed language claim: the person has to look.
         String verdict = score >= 65 && !partial && unconfirmed.isEmpty() ? "yes" : score >= 45 ? "maybe" : "no";
 
-        String language = !required.isEmpty() ? "Иска " + String.join(", ", required)
-            : !unconfirmed.isEmpty() ? "Може да иска " + String.join(", ", unconfirmed) + " (провери)"
-            : !preferred.isEmpty() ? String.join(", ", preferred) + " е предимство"
-            : partial ? "Език: неясно, само откъс" : "Не иска друг език";
+        String language = !required.isEmpty() ? T.t("Иска ") + String.join(", ", required)
+            : !unconfirmed.isEmpty() ? T.t("Може да иска ") + String.join(", ", unconfirmed) + T.t(" (провери)")
+            : !preferred.isEmpty() ? String.join(", ", preferred) + T.t(" е предимство")
+            : partial ? T.t("Език: неясно, само откъс") : T.t("Не иска друг език");
         out.put("score", score).put("verdict", verdict).put("isJob", isJob).put("partial", partial);
         out.put("language", language).put("salary", pay).put("salaryFit", payFit);
         out.put("asked", asked).put("met", met).put("missing", String.join(", ", missing.subList(0, Math.min(4, missing.size()))));
