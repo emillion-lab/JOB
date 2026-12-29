@@ -29,11 +29,11 @@ final class CvReader {
                 String text;
                 if (all.length > 4 && all[0] == '%' && all[1] == 'P' && all[2] == 'D') { app.runOnUiThread(() -> pdf(app, all, answer)); return; }
                 else if (all.length > 4 && all[0] == 'P' && all[1] == 'K') text = CvText.docx(new ByteArrayInputStream(all));
-                else if (all.length > 4 && (all[0] & 0xff) == 0xD0 && (all[1] & 0xff) == 0xCF) throw new IOException("Старият формат .doc не се чете. Запази CV-то като PDF или .docx.");
+                else if (all.length > 4 && (all[0] & 0xff) == 0xD0 && (all[1] & 0xff) == 0xCF) throw new IOException(T.t("Старият формат .doc не се чете. Запази CV-то като PDF или .docx."));
                 else text = new String(all, java.nio.charset.StandardCharsets.UTF_8);
                 app.runOnUiThread(() -> done(answer, text));
             } catch (Exception e) {
-                String why = e instanceof IOException && e.getMessage() != null && e.getMessage().startsWith("Стар") ? e.getMessage() : "Не мога да прочета файла " + name + ".";
+                String why = e instanceof IOException && e.getMessage() != null && e.getMessage().contains(".doc ") ? e.getMessage() : T.t("Не мога да прочета файла ") + name + ".";
                 app.runOnUiThread(() -> answer.text("", why));
             }
         }).start();
@@ -41,7 +41,7 @@ final class CvReader {
 
     private static void done(Answer answer, String text) {
         String t = text.replace('\u0000', ' ').replaceAll("[ \\t\\u00a0]+", " ").replaceAll("\\s*\\n\\s*", "\n").trim();
-        answer.text(t, t.length() < 150 ? "Във файла почти няма текст. Може да е сканирана снимка. Постави текста на ръка." : "");
+        answer.text(t, t.length() < 150 ? T.t("Във файла почти няма текст. Може да е сканирана снимка. Постави текста на ръка.") : "");
     }
 
     private static byte[] bytes(MainActivity app, Uri file) throws IOException {
@@ -69,7 +69,7 @@ final class CvReader {
             over[0] = true;
             page.destroy();
             if (error.isEmpty()) done(answer, t);
-            else { android.util.Log.w("JOBAgent", "pdf: " + error); answer.text("", "Този PDF не се чете. Опитай с .docx или постави текста."); }
+            else { android.util.Log.w("JOBAgent", "pdf: " + error); answer.text("", T.t("Този PDF не се чете. Опитай с .docx или постави текста.")); }
         });
         page.getSettings().setJavaScriptEnabled(true);
         page.getSettings().setAllowFileAccess(false);
