@@ -74,12 +74,13 @@ final class Feeds {
                 for (JSONObject ad : ads) {
                     ad.put("feed", feed.getString("name"));
                     if (ad.optString("title").isEmpty() || !ad.optString("url").startsWith("https://") || !urls.add(ad.optString("url"))) continue;
-                    JSONObject detail = feed.optJSONObject("detail");
-                    if (detail != null && ad.optString("text").length() < 400 && details < MAX_DETAILS && wish.title(ad.optString("title"))) {
+                    JSONObject api = feed.optJSONObject("detailApi"), detail = api != null ? api : feed.optJSONObject("detail");
+                    if (detail != null && (ad.optString("text").length() < 400 || ad.optLong("date") == 0) && details < MAX_DETAILS && wish.title(ad.optString("title"))) {
                         details++;
                         pause(feed.optInt("gapMs", 1000));
-                        try { detail(detail, ad); } catch (Refused e) { details = MAX_DETAILS; } catch (IOException ignored) { }
+                        try { if (api != null) detailApi(api, ad); else detail(detail, ad); } catch (Refused e) { details = MAX_DETAILS; } catch (IOException ignored) { }
                     }
+                    ad.remove("api");
                     if (!sink.take(ad)) more = false;
                 }
                 if (!more) break;
@@ -164,9 +165,18 @@ final class Feeds {
             if (!(o instanceof JSONObject)) continue;
             JSONObject ad = new JSONObject();
             for (String f : FIELDS) if (map.has(f)) ad.put(f, value(o, fill(map.getString(f), vars)));
+            JSONObject api = feed.optJSONObject("detailApi");
+            if (api != null) ad.put("api", value(o, fill(api.getString("url"), vars)));
             out.add(tidy(ad));
         }
         return out;
+    }
+
+    /** The full text of one advertisement from the same open API that gave the list. */
+    private static void detailApi(JSONObject rules, JSONObject ad) throws IOException, JSONException {
+        JSONObject o = new JSONObject(twice(ad.optString("api"), null));
+        for (String f : FIELDS) if (rules.has(f) && !value(o, rules.getString(f)).trim().isEmpty()) ad.put(f, value(o, rules.getString(f)));
+        tidy(ad);
     }
 
     /** "a.b" is a path; "https://x/{a.b}" is a text with paths in it. */
@@ -181,6 +191,14 @@ final class Feeds {
     }
 
     private static Object at(Object o, String path) {
+        // "offices.*.name": the name of every office.
+        int star = path.indexOf(".*.");
+        if (star > 0) {
+            Object list = at(o, path.substring(0, star));
+            JSONArray out = new JSONArray();
+            for (int i = 0; list instanceof JSONArray && i < ((JSONArray) list).length(); i++) { Object v = at(((JSONArray) list).opt(i), path.substring(star + 3)); if (v != null) out.put(v); }
+            return out;
+        }
         for (String key : path.split("\\.")) {
             if (o instanceof JSONObject) o = ((JSONObject) o).opt(key);
             else if (o instanceof JSONArray && key.matches("\\d+")) o = ((JSONArray) o).opt(Integer.parseInt(key));
@@ -226,7 +244,7 @@ final class Feeds {
     private static void detail(JSONObject rules, JSONObject ad) throws IOException, JSONException {
         String url = ad.optString("url");
         checkRules(url);
-        String page = twice(url, null).replaceAll("(?is)<(script(?![^>]*ld\\+json)|style)[^>]*>.*?</\\1>", " ");
+        String page = twice(url, null).replaceAll("(?is)<(script(?![^>]*json)|style)[^>]*>.*?</\\1>", " ");
         for (String f : FIELDS) {
             if (!rules.has(f)) continue;
             Matcher m = Pattern.compile(rules.getString(f), Pattern.DOTALL).matcher(page);
@@ -243,6 +261,11 @@ final class Feeds {
         for (String f : new String[]{"title", "company", "place", "via", "lang", "pay"}) if (ad.has(f)) ad.put(f, plain(ad.optString(f)).replaceAll("\\s+", " ").trim());
         Matcher own = Pattern.compile("(?i)(?:careers?|jobs?|jobdetails|candidate)\\.([\\w-]+)\\.(?:com|ch|net|org)").matcher(ad.optString("company"));
         if (own.matches()) ad.put("company", own.group(1).length() < 5 ? own.group(1).toUpperCase(Locale.ROOT) : own.group(1).substring(0, 1).toUpperCase(Locale.ROOT) + own.group(1).substring(1));
+        if (ad.optString("company").matches("[a-z][a-z-]+")) {      // a board's short name: "black-forest-labs"
+            StringBuilder nice = new StringBuilder();
+            for (String w : ad.optString("company").split("-")) if (!w.isEmpty()) nice.append(nice.length() > 0 ? " " : "").append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
+            ad.put("company", nice.toString());
+        }
         if (ad.has("url")) ad.put("url", unescape(ad.optString("url")).trim());
         if (ad.has("text")) { String t = plain(ad.optString("text")); ad.put("text", t.length() > 7000 ? t.substring(0, 7000) : t); }
         for (String f : new String[]{"date", "added"}) if (ad.has(f)) ad.put(f, date(ad.optString(f), System.currentTimeMillis()));
@@ -276,6 +299,7 @@ final class Feeds {
         s = s.trim();
         if (s.isEmpty()) return 0;
         if (s.matches("\\d{13}")) return Long.parseLong(s);
+        if (s.matches("\\d{8}T\\d{6}.*")) return Math.min(parse(s.substring(0, 8), "yyyyMMdd"), now);
         if (s.matches("\\d{10}")) return Long.parseLong(s) * 1000;
         if (s.matches("\\d{4}-\\d{2}-\\d{2}.*")) {
             Matcher m = Pattern.compile("(\\d{4}-\\d{2}-\\d{2})[T ](\\d{2}:\\d{2})").matcher(s);
