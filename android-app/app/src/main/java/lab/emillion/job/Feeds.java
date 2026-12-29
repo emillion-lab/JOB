@@ -344,7 +344,7 @@ final class Feeds {
             catch (Missing none) { rules = ""; }
             RULES.put(u.getHost(), rules);
         }
-        if (!AgentRules.robotsAllow(rules, u.getFile().isEmpty() ? "/" : u.getFile())) throw new Refused("сайтът не допуска автоматично четене");
+        if (!AgentRules.robotsAllow(rules, u.getFile().isEmpty() ? "/" : u.getFile())) throw new Refused(T.t("сайтът не допуска автоматично четене"));
     }
 
     /** A single hiccup of a busy source should not cost a whole day. */
@@ -368,12 +368,12 @@ final class Feeds {
                 c.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
             }
             int code = c.getResponseCode();
-            if (code == 401 || code == 403 || code == 429) throw new Refused("отказа достъп (" + code + ")");
-            if (code == 404 || code == 410) throw new Missing("няма такава страница (" + code + ")");
-            if (code >= 400) throw new IOException("грешка " + code);
+            if (code == 401 || code == 403 || code == 429) throw new Refused(T.t("отказа достъп (") + code + ")");
+            if (code == 404 || code == 410) throw new Missing(T.t("няма такава страница (") + code + ")");
+            if (code >= 400) throw new IOException(T.t("грешка ") + code);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buffer = new byte[16384];
-            try (InputStream in = c.getInputStream()) { for (int n; (n = in.read(buffer)) > 0; ) { out.write(buffer, 0, n); if (out.size() > MAX_BYTES) throw new IOException("твърде голям отговор"); } }
+            try (InputStream in = c.getInputStream()) { for (int n; (n = in.read(buffer)) > 0; ) { out.write(buffer, 0, n); if (out.size() > MAX_BYTES) throw new IOException(T.t("твърде голям отговор")); } }
             return new String(out.toByteArray(), StandardCharsets.UTF_8);
         } finally { c.disconnect(); }
     }
