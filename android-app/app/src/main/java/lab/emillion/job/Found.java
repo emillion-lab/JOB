@@ -64,14 +64,14 @@ final class Found {
     }
 
     void start() {
-        if (running) { stopped = true; app.status("Спирам търсенето…"); return; }
-        if (app.busy()) { app.toast("Първо спри обхода с ■."); return; }
+        if (running) { stopped = true; app.status(T.t("Спирам търсенето…")); return; }
+        if (app.busy()) { app.toast(T.t("Първо спри обхода с ■.")); return; }
         final Profile p = app.profile();
-        if (Profile.lines(p.words).isEmpty()) { app.toast("Добави в профила думи за търсене."); return; }
-        if (!WORKING.compareAndSet(false, true)) { app.toast("Сутрешната проверка още работи. Опитай след малко."); return; }
+        if (Profile.lines(p.words).isEmpty()) { app.toast(T.t("Добави в профила думи за търсене.")); return; }
+        if (!WORKING.compareAndSet(false, true)) { app.toast(T.t("Сутрешната проверка още работи. Опитай след малко.")); return; }
         running = true; stopped = false;
         app.setPanel(false);
-        app.status("⚡ Търся навсякъде за „" + p.name + "“…");
+        app.status(T.t("⚡ Търся навсякъде за „") + p.name + T.t("“…"));
         app.stateChanged();
         final QuickSearch search = new QuickSearch(app.getFilesDir(), p);
         final QuickSearch.Progress progress = new QuickSearch.Progress() {
@@ -83,15 +83,15 @@ final class Found {
             String note;
             try {
                 int fresh = search.run(feeds(app), progress);
-                note = stopped ? "Спряно. Показвам прочетеното дотук." : fresh == 0 ? "Няма нови подходящи обяви от последната проверка." : "Нови обяви: " + fresh;
+                note = stopped ? T.t("Спряно. Показвам прочетеното дотук.") : fresh == 0 ? T.t("Няма нови подходящи обяви от последната проверка.") : T.t("Нови обяви: ") + fresh;
                 final String first = note;
                 onScreen(() -> { if (app.profile().id.equals(p.id)) show(first); });
                 if (p.judge && !stopped) {
                     int good = search.judgeBest(QuickSearch.JUDGE_AT_ONCE, progress);
-                    note += ". ИИ прочете най-близките, подходящи: " + good;
+                    note += T.t(". ИИ прочете най-близките, подходящи: ") + good;
                 }
-            } catch (Ai.Failure e) { note = e.dayLimit ? "Обявите са готови. Безплатният ИИ е изчерпан за днес, оценките продължават утре." : "Обявите са готови. ИИ не отговаря в момента."; }
-            catch (Exception e) { android.util.Log.w("JOBAgent", "found failed", e); note = "Търсенето прекъсна: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
+            } catch (Ai.Failure e) { note = e.dayLimit ? T.t("Обявите са готови. Безплатният ИИ е изчерпан за днес, оценките продължават утре.") : T.t("Обявите са готови. ИИ не отговаря в момента."); }
+            catch (Exception e) { android.util.Log.w("JOBAgent", "found failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
             finally { WORKING.set(false); running = false; }
             final String last = note;
             android.util.Log.i("JOBAgent", "found done: " + last);
@@ -106,14 +106,14 @@ final class Found {
     private void offerDaily(Profile p) {
         if (p.daily || app.prefs().getBoolean(ASKED, false)) return;
         app.prefs().edit().putBoolean(ASKED, true).apply();
-        new AlertDialog.Builder(app).setTitle("Да търся ли сам всяка сутрин?")
-            .setMessage("Около 7:00 приложението ще чете източниците за „" + p.name + "“ и ще пуска известие само ако има нови подходящи обяви. Изключва се от профила.")
-            .setPositiveButton("Да, всяка сутрин", (d, w) -> {
+        new AlertDialog.Builder(app).setTitle(T.t("Да търся ли сам всяка сутрин?"))
+            .setMessage(T.t("Около 7:00 приложението ще чете източниците за „") + p.name + T.t("“ и ще пуска известие само ако има нови подходящи обяви. Изключва се от профила."))
+            .setPositiveButton(T.t("Да, всяка сутрин"), (d, w) -> {
                 java.util.ArrayList<Profile> all = app.profiles();
                 for (Profile x : all) if (x.id.equals(p.id)) x.daily = true;
                 app.saveProfiles(all, app.profile().id);
                 allowDaily();
-            }).setNegativeButton("Не сега", (d, w) -> { }).show();
+            }).setNegativeButton(T.t("Не сега"), (d, w) -> { }).show();
     }
 
     /** Plans or cancels the morning check after a change in the profiles. */
@@ -139,7 +139,7 @@ final class Found {
             }
             all.put("note", note).put("profile", p.name).put("id", p.id).put("old", app.found().length()).put("daily", p.daily);
             app.page("found.html", all, PAGE);
-        } catch (Exception e) { app.toast("Не мога да покажа резултатите."); }
+        } catch (Exception e) { app.toast(T.t("Не мога да покажа резултатите.")); }
     }
 
     private void tell(String url, JSONObject ai, String error) {
@@ -156,7 +156,7 @@ final class Found {
             case "agent": app.showResults(""); break;
             case "profile": app.editNow(); break;
             case "mark":
-                try { search.edit(url, o -> o.put("mark", mark == null ? "" : mark)); } catch (IOException | JSONException e) { app.toast("Не се записа."); }
+                try { search.edit(url, o -> o.put("mark", mark == null ? "" : mark)); } catch (IOException | JSONException e) { app.toast(T.t("Не се записа.")); }
                 break;
             case "find":
                 JSONObject ad = search.find(url);
@@ -164,15 +164,15 @@ final class Found {
                 if (ad != null) app.leaveTo("https://www.google.com/search?q=" + Uri.encode("\"" + ad.optString("title") + "\" " + ad.optString("company") + " careers"));
                 break;
             case "judge":
-                if (running) { tell(url, null, "Изчакай търсенето да свърши."); break; }
+                if (running) { tell(url, null, T.t("Изчакай търсенето да свърши.")); break; }
                 worker.execute(() -> {
                     String error = "";
                     JSONObject ai = null;
                     try {
                         JSONObject one = search.find(url);
                         if (one != null) { search.judge(one); ai = search.find(url).optJSONObject("ai"); }
-                    } catch (Ai.Failure e) { error = e.dayLimit ? "Безплатният ИИ е изчерпан за днес." : "ИИ не отговаря. Опитай пак."; }
-                    catch (Exception e) { error = "ИИ не отговори разбираемо. Опитай пак."; }
+                    } catch (Ai.Failure e) { error = e.dayLimit ? T.t("Безплатният ИИ е изчерпан за днес.") : T.t("ИИ не отговаря. Опитай пак."); }
+                    catch (Exception e) { error = T.t("ИИ не отговори разбираемо. Опитай пак."); }
                     final JSONObject v = ai; final String why = error;
                     onScreen(() -> tell(url, v, why));
                 });
