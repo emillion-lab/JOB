@@ -79,7 +79,8 @@ public class MainActivity extends Activity implements Agent.Host {
     private String shownPage = "";
     private boolean pausedByBackground;
     private boolean fromResults, onResults;
-    private Button judgeButton, profileButton;
+    private Button judgeButton, barStop;
+    private TextView profileNote, desktopNote;
     private boolean desktopView;
     private String mobileAgent = "", sharedAddress;
     private static final String MARK_URL = "https://job.local/mark";
@@ -170,14 +171,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     int dp(int v) { return Math.round(getResources().getDisplayMetrics().density * v); }
 
-    private Button button(String caption, LinearLayout parent) {
-        Button b = new Button(this);
-        b.setText(caption);
-        b.setAllCaps(false);
-        b.setTextSize(12);
-        parent.addView(b, new LinearLayout.LayoutParams(0, dp(50), 1));
-        return b;
-    }
+    private Button button(String caption, LinearLayout parent) { return Look.small(parent, caption); }
 
     private LinearLayout row() {
         LinearLayout line = new LinearLayout(this);
@@ -199,35 +193,34 @@ public class MainActivity extends Activity implements Agent.Host {
             return insets;
         });
 
-        // One-line bar: the browser keeps the screen.
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(6), 0, dp(2), 0);
-        root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
-        TextView brand = text("JOB", 14, Color.rgb(55, 235, 167));
-        brand.setPadding(dp(4), 0, dp(6), 0);
-        brand.setTypeface(null, android.graphics.Typeface.BOLD);
-        brand.setContentDescription("Резултати");
-        brand.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        brand.setOnClickListener(v -> askForResults());
-        bar.addView(brand, new LinearLayout.LayoutParams(-2, dp(36)));
-        status = text("⚡ търси навсякъде. JOB показва резултатите.", 11, Color.WHITE);
-        status.setPadding(dp(4), 0, dp(4), 0);
-        status.setMaxLines(2);
+        // What is happening now, and below it the four things a person does. Each button says its name.
+        status = text("⚡ Търси: всички сайтове наведнъж, 2–4 минути. ▶ Агент: ИИ чете сайт по сайт пред теб.", 13, Color.WHITE);
+        status.setPadding(dp(12), dp(6), dp(12), dp(2));
+        status.setLines(2);   // always two, so the page below does not jump
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
         status.setOnClickListener(v -> toast(status.getText().toString()));
-        bar.addView(status, new LinearLayout.LayoutParams(0, -2, 1));
-        quickButton = barButton("⚡", bar);
+        root.addView(status, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setPadding(dp(3), 0, dp(3), dp(3));
+        root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        quickButton = Look.bar(bar, true);
+        Look.caption(quickButton, "⚡", "Търси");
         quickButton.setContentDescription("Търси навсякъде");
-        quickButton.setOnClickListener(v -> quick.start());
-        agentButton = barButton("▶", bar);
+        quickButton.setOnClickListener(v -> { setPanel(false); quick.start(); });
+        Button results = Look.bar(bar, false);
+        Look.caption(results, "≡", "Резултати");
+        results.setContentDescription("Резултати");
+        results.setOnClickListener(v -> askForResults());
+        agentButton = Look.bar(bar, false);
+        Look.caption(agentButton, "▶", "Агент");
         agentButton.setContentDescription("Старт на ИИ агента");
         agentButton.setOnClickListener(v -> toggleAgent());
-        Button barStop = barButton("■", bar);
+        barStop = Look.bar(bar, false);   // only while something runs
+        Look.caption(barStop, "■", "Стоп");
         barStop.setContentDescription("Стоп");
         barStop.setOnClickListener(v -> stop("Спряно от теб."));
-        panelToggle = barButton("☰", bar);
+        panelToggle = Look.bar(bar, false);
         panelToggle.setContentDescription("Панел");
         panelToggle.setOnClickListener(v -> setPanel(panel.getVisibility() != View.VISIBLE));
 
@@ -238,30 +231,24 @@ public class MainActivity extends Activity implements Agent.Host {
         // Capped height: even open, the panel never hides the whole browser.
         root.addView(panelScroll, new LinearLayout.LayoutParams(-1, -2));
         panelScroll.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            int cap = (int) (getResources().getDisplayMetrics().heightPixels * 0.55);
+            int cap = (int) (getResources().getDisplayMetrics().heightPixels * 0.72);
             ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
             if (panelScroll.getHeight() > cap && lp.height != cap) { lp.height = cap; panelScroll.setLayoutParams(lp); }
         });
 
-        LinearLayout agentRow = row();
-        button("⚡ Търси навсякъде", agentRow).setOnClickListener(v -> quick.start());
-        button("Резултати", agentRow).setOnClickListener(v -> askForResults());
-        button("ИИ: оцени тази обява", agentRow).setOnClickListener(v -> { setPanel(false); agent.readCurrent(); });
-        LinearLayout profileRow = row();
-        profileButton = button("Профили", profileRow);
-        profileButton.setOnClickListener(v -> profileScreens.list());
-        button("Моето CV", profileRow).setOnClickListener(v -> profileScreens.chooseCv());
-        button("LinkedIn и други", profileRow).setOnClickListener(v -> profileScreens.manualSites());
-        LinearLayout siteRow = row();
-        button("Провери сайтовете", siteRow).setOnClickListener(v -> {
-            if (busy()) { toast("Първо спри обхода с ■."); return; }
+        profileNote = Look.item(panel, "Профили", "", v -> profileScreens.list());
+        Look.item(panel, "Моето CV", "Файлът, който се предлага, когато сайт поиска CV", v -> profileScreens.chooseCv());
+        Look.item(panel, "LinkedIn и други", "Сайтове, които отваряш ти, а ИИ оценява обявата", v -> profileScreens.manualSites());
+        Look.item(panel, "Оцени отворената обява", "ИИ чете страницата на екрана и казва дали ти пасва", v -> { setPanel(false); agent.readCurrent(); });
+        Look.item(panel, "Добави този сайт", "Агентът ще обикаля и отворената сега страница", v -> profileScreens.addOpenSite());
+        Look.item(panel, "Провери сайтовете", "Кои сайтове на агента работят в момента", v -> {
+            if (busy()) { toast("Първо спри търсенето със ■ Стоп."); return; }
             setPanel(false);
             judgeButton.setVisibility(View.GONE);
             agent.checkSites();
         });
-        button("+ Този сайт", siteRow).setOnClickListener(v -> profileScreens.addOpenSite());
-        button("Настолен изглед", siteRow).setOnClickListener(v -> {
-            if (agent.active()) { toast("Първо спри обхода с ■."); return; }
+        desktopNote = Look.item(panel, "Настолен изглед", "", v -> {
+            if (agent.active()) { toast("Първо спри агента със ■ Стоп."); return; }
             desktop(!desktopView);
             toast(desktopView ? "Настолен изглед" : "Мобилен изглед");
             setPanel(false);
@@ -282,10 +269,11 @@ public class MainActivity extends Activity implements Agent.Host {
         panel.addView(urlsInput, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout sourceRow = row();
-        button("JOB табло", sourceRow).setOnClickListener(v -> openManual(JOB_HOME));
-        button("Отвори", sourceRow).setOnClickListener(v -> openFromField());
-        button("Запазени", sourceRow).setOnClickListener(v -> showSaved());
-        button("Сподели JSON", sourceRow).setOnClickListener(v -> exportSaved());
+        button("Отвори таблото JOB", sourceRow).setOnClickListener(v -> openManual(JOB_HOME));
+        button("Отвори адреса", sourceRow).setOnClickListener(v -> openFromField());
+        LinearLayout savedRow = row();
+        button("Запазени", savedRow).setOnClickListener(v -> showSaved());
+        button("Сподели запазените", savedRow).setOnClickListener(v -> exportSaved());
 
         searchInput = new EditText(this);
         searchInput.setSingleLine(true);
@@ -296,14 +284,15 @@ public class MainActivity extends Activity implements Agent.Host {
         searchInput.setText("\"service delivery manager\" OR \"IT operations\" remote Europe");
         panel.addView(searchInput, new LinearLayout.LayoutParams(-1, dp(43)));
         LinearLayout discovery = row();
-        button("Google", discovery).setOnClickListener(v -> searchEngine("google"));
-        button("Bing", discovery).setOnClickListener(v -> searchEngine("bing"));
-        button("+ Отворен URL", discovery).setOnClickListener(v -> addCurrentUrl());
-        button("Работодатели", discovery).setOnClickListener(v -> profileScreens.employers(urlsInput, MAX_URLS));
+        button("Търси в Google", discovery).setOnClickListener(v -> searchEngine("google"));
+        button("Търси в Bing", discovery).setOnClickListener(v -> searchEngine("bing"));
+        LinearLayout listRow = row();
+        button("Добави страницата в списъка", listRow).setOnClickListener(v -> addCurrentUrl());
+        button("Избери работодатели", listRow).setOnClickListener(v -> profileScreens.employers(urlsInput, MAX_URLS));
 
         mode = new Spinner(this);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
-            new String[]{"Full speed · автоматично", "Human assisted · под твой контрол"});
+            new String[]{"Автоматично, една след друга", "Под твой контрол"});
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         mode.setAdapter(adapter);
         mode.setBackgroundColor(Color.rgb(220, 236, 242));
@@ -325,67 +314,53 @@ public class MainActivity extends Activity implements Agent.Host {
         panel.addView(delay, new LinearLayout.LayoutParams(-1, dp(35)));
 
         LinearLayout actions = row();
-        button("▶ Списък", actions).setOnClickListener(v -> begin());
-        readButton = button("Прочети", actions);
-        readButton.setOnClickListener(v -> inspect(false, false));
-        nextButton = button("Следваща", actions);
-        nextButton.setOnClickListener(v -> nextByUser());
+        button("▶ Обходи списъка", actions).setOnClickListener(v -> begin());
         stopButton = button("■ Стоп", actions);
         stopButton.setOnClickListener(v -> stop("Спряно от теб."));
+        LinearLayout pageRow = row();
+        readButton = button("Прочети", pageRow);
+        readButton.setOnClickListener(v -> inspect(false, false));
+        nextButton = button("Следваща", pageRow);
+        nextButton.setOnClickListener(v -> nextByUser());
 
         LinearLayout controls = row();
-        resumeButton = button("✓ Продължи след проверка", controls);
+        resumeButton = button("Продължи след проверка", controls);
         resumeButton.setOnClickListener(v -> resumeAfterCaptcha());
-        skipButton = button("Пропусни source →", controls);
+        skipButton = button("Пропусни сайта", controls);
         skipButton.setOnClickListener(v -> skipDeniedSource());
-        reportButton = button("Отчет / Resume HA", controls);
+        LinearLayout reportRow = row();
+        reportButton = button("Отчет и отложени сайтове", reportRow);
         reportButton.setOnClickListener(v -> showReport());
 
-        Button fold = new Button(this);
-        fold.setText("Стари ръчни инструменти");
-        fold.setAllCaps(false);
-        fold.setTextSize(12);
         for (int i = old; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(View.GONE);
-        panel.addView(fold, old, new LinearLayout.LayoutParams(-1, dp(44)));
-        fold.setOnClickListener(v -> {
+        Look.item(panel, "Стари ръчни инструменти", "Списък с адреси, Google, отчет. За ⚡ и ▶ не ти трябват", v -> {
             int show = urlsInput.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE;
             for (int i = old + 1; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(show);
+            ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
+            lp.height = -2;   // measured anew, then capped again if needed
+            panelScroll.setLayoutParams(lp);
         });
+        View fold = panel.getChildAt(panel.getChildCount() - 1);
+        panel.removeView(fold);
+        panel.addView(fold, old);
 
         browser = new WebView(this);
         root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
         // Only on sites the agent must not walk (LinkedIn, Indeed…): the person browses, one tap reads the open page.
-        judgeButton = new Button(this);
-        judgeButton.setText("ИИ: оцени тази обява");
-        judgeButton.setAllCaps(false);
-        judgeButton.setTextColor(Color.rgb(6, 40, 27));
-        judgeButton.setBackgroundColor(Color.rgb(55, 235, 167));
+        judgeButton = Look.wide(this, "ИИ: оцени тази обява");
         judgeButton.setOnClickListener(v -> agent.readCurrent());
         judgeButton.setVisibility(View.GONE);
-        root.addView(judgeButton, new LinearLayout.LayoutParams(-1, dp(46)));
+        root.addView(judgeButton, new LinearLayout.LayoutParams(-1, -2));
         setPanel(false);
-    }
-
-    private Button barButton(String caption, LinearLayout parent) {
-        Button b = new Button(this);
-        b.setText(caption);
-        b.setAllCaps(false);
-        b.setTextSize(18);
-        b.setTextColor(Color.rgb(55, 235, 167));
-        b.setBackgroundColor(Color.TRANSPARENT);
-        b.setMinWidth(0);
-        b.setMinimumWidth(0);
-        b.setMinHeight(0);
-        b.setMinimumHeight(0);
-        b.setPadding(0, 0, 0, 0);
-        parent.addView(b, new LinearLayout.LayoutParams(dp(38), dp(36)));
-        return b;
     }
 
     void setPanel(boolean show) {
         ((View) panel.getParent()).setVisibility(show ? View.VISIBLE : View.GONE);
         panel.setVisibility(show ? View.VISIBLE : View.GONE);
-        panelToggle.setText(show ? "▲" : "☰");
+        Look.caption(panelToggle, show ? "✕" : "☰", show ? "Затвори" : "Меню");
+        if (!show) return;
+        profileNote.setText("Търся за: " + profile().name + ". Смени или промени думи, места, езици");
+        desktopNote.setText(desktopView ? "Включен. Натисни за мобилен изглед" : "Изключен. Помага, ако сайт не се отваря добре");
     }
 
     private void configureBrowser() {
@@ -487,7 +462,7 @@ public class MainActivity extends Activity implements Agent.Host {
                         deferCurrentSource("HTTP " + code + " — source отказва достъп");
                     }
                 } else if (request.isForMainFrame() && !running) {
-                    setStatus(request.getUrl().getHost() + " отговори с грешка " + response.getStatusCode() + ". Опитай ☰ → Настолен изглед.");
+                    setStatus(request.getUrl().getHost() + " отговори с грешка " + response.getStatusCode() + ". Опитай ☰ Меню → Настолен изглед.");
                 }
             }
 
@@ -637,12 +612,13 @@ public class MainActivity extends Activity implements Agent.Host {
 
     private void updateButtons() {
         if (readButton == null) return;
-        readButton.setEnabled(!readInProgress && (!running || (!captchaPaused && !sourceDenied)));
-        nextButton.setEnabled(reviewingHA || (running && humanAssisted() && !captchaPaused));
-        resumeButton.setEnabled(running && captchaPaused && !sourceDenied);
-        skipButton.setEnabled(running && captchaPaused);
-        reportButton.setEnabled(!siteResults.isEmpty());
-        stopButton.setEnabled(running || agent.active());
+        Look.enable(readButton, !readInProgress && (!running || (!captchaPaused && !sourceDenied)));
+        Look.enable(nextButton, reviewingHA || (running && humanAssisted() && !captchaPaused));
+        Look.enable(resumeButton, running && captchaPaused && !sourceDenied);
+        Look.enable(skipButton, running && captchaPaused);
+        Look.enable(reportButton, !siteResults.isEmpty());
+        Look.enable(stopButton, running || agent.active());
+        barStop.setVisibility(busy() ? View.VISIBLE : View.GONE);
     }
 
     private void schedule(Runnable action, long delayMs) {
@@ -1182,12 +1158,11 @@ public class MainActivity extends Activity implements Agent.Host {
 
     @Override public void stateChanged() {
         boolean working = agent.active() && !agent.paused();
-        agentButton.setText(working ? "❚❚" : "▶");
-        agentButton.setTextSize(working ? 13 : 18);
+        Look.caption(agentButton, working ? "❚❚" : "▶", working ? "Пауза" : agent.active() ? "Продължи" : "Агент");
         agentButton.setContentDescription(working ? "Пауза" : agent.active() ? "Продължи" : "Старт на ИИ агента");
         int keepOn = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         if (working || quick.running()) getWindow().addFlags(keepOn); else if (!running) getWindow().clearFlags(keepOn);
-        quickButton.setText(quick.running() ? "…" : "⚡");
+        Look.caption(quickButton, quick.running() ? "…" : "⚡", quick.running() ? "Търся" : "Търси");
         updateButtons();
     }
 
