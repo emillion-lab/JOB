@@ -80,7 +80,7 @@ jobs:
         run: |
           mkdir -p evidence /tmp/smoke
           cp /tmp/smoke/progress.log evidence/ || echo "the emulator never reached the test script" > evidence/progress.log
-          cp /tmp/smoke/00-start.png /tmp/smoke/01.png /tmp/smoke/02.png evidence/ || true
+          cp /tmp/smoke/00-start.png /tmp/smoke/01.png /tmp/smoke/02-icon.png evidence/ || true
           touch /tmp/smoke/agent.log /tmp/smoke/crash.log
           grep -v -e 'verdict {' -e '/100' /tmp/smoke/agent.log > evidence/agent.log || true
           echo "verdicts given: $(grep -c 'verdict {' /tmp/smoke/agent.log)" >> evidence/agent.log
