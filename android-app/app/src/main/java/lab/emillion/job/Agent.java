@@ -109,9 +109,9 @@ final class Agent {
     }
 
     void start() {
-        if (active) { if (paused) resume(); else pause("Пауза. Можеш да разглеждаш страницата. ▶ продължава."); return; }
+        if (active) { if (paused) resume(); else pause(T.t("Пауза. Можеш да разглеждаш страницата. ▶ продължава.")); return; }
         try { script = host.asset("agent.js"); }
-        catch (IOException e) { host.status("Липсва част от приложението: agent.js"); return; }
+        catch (IOException e) { host.status(T.t("Липсва част от приложението: agent.js")); return; }
         me = host.profile();
         active = true; paused = false; current = null; excerpt = null;
         aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = 0;
@@ -120,14 +120,14 @@ final class Agent {
         if (probing) { jobs.clear(); walked = new JSONObject(); }
         final int step = ++run;
         host.stateChanged();
-        say("Зареждам сайтовете за „" + me.name + "“…");
+        say(T.t("Зареждам сайтовете за „") + me.name + T.t("“…"));
         background(step, () -> {
             String seeds;
             try { seeds = String.valueOf(get(SEEDS_URL)); new JSONObject(seeds).getJSONArray("listings"); }
             catch (Exception offline) { seeds = host.asset("agent-seeds.json"); }
             return seeds;
         }, (value, error) -> {
-            if (error != null) { stop("Не мога да заредя списъка със сайтове."); return; }
+            if (error != null) { stop(T.t("Не мога да заредя списъка със сайтове.")); return; }
             for (String site : Profile.lines(me.sites)) {
                 if (!site.startsWith("https://")) continue;
                 if (System.currentTimeMillis() - walked.optLong(site) < REST_MS) { resting++; continue; }
@@ -152,14 +152,14 @@ final class Agent {
                     more = false;
                     for (ArrayDeque<Page> lane : lanes) if (!lane.isEmpty()) { listings.add(lane.poll()); more = true; }
                 }
-            } catch (JSONException e) { stop("Списъкът със сайтове е повреден."); return; }
+            } catch (JSONException e) { stop(T.t("Списъкът със сайтове е повреден.")); return; }
             if (probing) {
                 Set<String> once = new HashSet<>();
                 listings.removeIf(p -> !once.add(p.site));
             }
             listingsTotal = listings.size();
-            if (listings.isEmpty() && jobs.isEmpty()) { finish(resting > 0 ? "Всички списъци са прегледани през последните 6 часа. Пусни пак по-късно."
-                : "Този профил няма сайтове. Добави ги в ☰ → Профили."); return; }
+            if (listings.isEmpty() && jobs.isEmpty()) { finish(resting > 0 ? T.t("Всички списъци са прегледани през последните 6 часа. Пусни пак по-късно.")
+                : T.t("Този профил няма сайтове. Добави ги в ☰ → Профили.")); return; }
             next();
         });
     }
@@ -197,7 +197,7 @@ final class Agent {
         host.stateChanged();
     }
 
-    void shutdown() { stop("Затворено."); io.shutdownNow(); }
+    void shutdown() { stop(T.t("Затворено.")); io.shutdownNow(); }
 
     /** Puts an interrupted advertisement back, by its address on the board. */
     private void requeue() {
@@ -211,10 +211,10 @@ final class Agent {
             probing = false;
             active = false; paused = false; run++; current = null;
             ui.removeCallbacksAndMessages(null);
-            StringBuilder report = new StringBuilder("Проверка на сайтовете:");
+            StringBuilder report = new StringBuilder(T.t("Проверка на сайтовете:"));
             for (String s : probe) report.append("\n✓ ").append(s);
             for (String s : skipped) report.append("\n✗ ").append(s);
-            say("Работят " + probe.size() + " от " + listingsTotal + " сайта.");
+            say(T.t("Работят ") + probe.size() + T.t(" от ") + listingsTotal + T.t(" сайта."));
             host.stateChanged();
             host.finished(report.toString());
             return;
@@ -224,9 +224,9 @@ final class Agent {
         saveReport();
         StringBuilder text = new StringBuilder(why).append("\n\n").append(totals());
         if (!bySite.isEmpty()) text.append("\n\n").append(siteReport());
-        if (!jobs.isEmpty()) text.append("\nЧакат за следващия път: ").append(jobs.size());
+        if (!jobs.isEmpty()) text.append(T.t("\nЧакат за следващия път: ")).append(jobs.size());
         if (!skipped.isEmpty()) {
-            text.append("\n\nПропуснати, виж ги сам:");
+            text.append(T.t("\n\nПропуснати, виж ги сам:"));
             for (String s : skipped) text.append("\n• ").append(s);
         }
         say(why + " " + totals());
@@ -234,7 +234,7 @@ final class Agent {
         host.finished(text.toString().trim());
     }
 
-    private String totals() { return "Прочетени " + read + " · ✅ " + good + " · 🤔 " + maybe + " · ИИ " + aiCalls + "/" + MAX_AI_CALLS; }
+    private String totals() { return T.t("Прочетени ") + read + " · ✅ " + good + " · 🤔 " + maybe + T.t(" · ИИ ") + aiCalls + "/" + MAX_AI_CALLS; }
 
     private int[] site(String name) {
         int[] c = bySite.get(name);
@@ -243,17 +243,17 @@ final class Agent {
     }
 
     private String siteReport() {
-        StringBuilder out = new StringBuilder("По сайтове:");
+        StringBuilder out = new StringBuilder(T.t("По сайтове:"));
         int[] sum = new int[5];
         for (Map.Entry<String, int[]> e : bySite.entrySet()) {
             int[] c = e.getValue();
             for (int i = 0; i < 5; i++) sum[i] += c[i];
-            out.append('\n').append(e.getKey()).append(": видени ").append(c[0]).append(" · нови ").append(c[1])
-                .append(" · прочетени ").append(c[2]).append(" · подходящи ").append(c[4]);
-            if (c[3] > 0) out.append(" · повторени ").append(c[3]);
+            out.append('\n').append(e.getKey()).append(T.t(": видени ")).append(c[0]).append(T.t(" · нови ")).append(c[1])
+                .append(T.t(" · прочетени ")).append(c[2]).append(T.t(" · подходящи ")).append(c[4]);
+            if (c[3] > 0) out.append(T.t(" · повторени ")).append(c[3]);
         }
-        return out.append("\nОбщо: уникални адреси ").append(sum[0]).append(", нови ").append(sum[1])
-            .append(", спестени повторения ").append(sum[3]).toString();
+        return out.append(T.t("\nОбщо: уникални адреси ")).append(sum[0]).append(T.t(", нови ")).append(sum[1])
+            .append(T.t(", спестени повторения ")).append(sum[3]).toString();
     }
 
     private void saveReport() {
@@ -281,10 +281,10 @@ final class Agent {
     private void next() {
         if (!active || paused) return;
         excerpt = null; current = null;
-        if (aiCalls >= MAX_AI_CALLS) { finish("Стигнах тавана ИИ заявки за един обход."); return; }
+        if (aiCalls >= MAX_AI_CALLS) { finish(T.t("Стигнах тавана ИИ заявки за един обход.")); return; }
         Page page = jobs.poll();
         if (page == null) page = listings.poll();
-        if (page == null) { finish("Обиколих всички сайтове."); return; }
+        if (page == null) { finish(T.t("Обиколих всички сайтове.")); return; }
         open(page);
     }
 
@@ -293,20 +293,20 @@ final class Agent {
         current = page; opened = false;
         final String where = hostOf(page.url);
         if (refused.contains(where)) { next(); return; }
-        if (host.manualOnly(page.url)) { skip(where + ": само ръчно"); return; }
+        if (host.manualOnly(page.url)) { skip(where + T.t(": само ръчно")); return; }
         if (page.kind.equals("listing")) listingsOpened++;
-        say(page.kind.equals("listing") ? "Списък " + listingsOpened + " от " + listingsTotal + ": отварям " + page.site + "…"
-            : (page.kind.equals("original") ? "Отварям обявата при работодателя: " : "Отварям: ") + page.title);
+        say(page.kind.equals("listing") ? T.t("Списък ") + listingsOpened + T.t(" от ") + listingsTotal + T.t(": отварям ") + page.site + "…"
+            : (page.kind.equals("original") ? T.t("Отварям обявата при работодателя: ") : T.t("Отварям: ")) + page.title);
         background(step, () -> rulesOf(where), (rules, error) -> {
-            if (error != null) { refused.add(where); skip(where + ": не мога да прочета правилата на сайта"); return; }
+            if (error != null) { refused.add(where); skip(where + T.t(": не мога да прочета правилата на сайта")); return; }
             if (rules == null) { rulesInBrowser(step, page); return; }
-            if (!AgentRules.robotsAllow(rules, pathOf(page.url))) { skip(where + ": сайтът не допуска автоматично четене"); return; }
+            if (!AgentRules.robotsAllow(rules, pathOf(page.url))) { skip(where + T.t(": сайтът не допуска автоматично четене")); return; }
             int pages = pagesBySite.containsKey(where) ? pagesBySite.get(where) : 0;
-            if (pages >= MAX_PER_SITE) { skip(where + ": стига за днес, " + MAX_PER_SITE + " страници"); return; }
+            if (pages >= MAX_PER_SITE) { skip(where + T.t(": стига за днес, ") + MAX_PER_SITE + T.t(" страници")); return; }
             pagesBySite.put(where, pages + 1);
             long now = System.currentTimeMillis(), site = lastBySite.containsKey(where) ? lastBySite.get(where) : 0;
             long wait = Math.max(0, Math.max(lastLoad + MIN_GAP_MS, site + SITE_GAP_MS) - now);
-            if (wait > 1500) host.status("Изчаквам " + (wait + 999) / 1000 + " сек., за да не натоварвам " + where);
+            if (wait > 1500) host.status(T.t("Изчаквам ") + (wait + 999) / 1000 + T.t(" сек., за да не натоварвам ") + where);
             later(step, wait, () -> {
                 // Mark the page being left first; load only then (or after a second, if it does not answer).
                 Runnable load = () -> {
@@ -318,7 +318,7 @@ final class Agent {
                 };
                 js("window.__jobOld=true", ignored -> load.run());
                 later(step, 1000, load);
-                later(step, 45000, () -> skip(where + ": зарежда твърде дълго"));
+                later(step, 45000, () -> skip(where + T.t(": зарежда твърде дълго")));
                 later(step, 2500, () -> settle(step, 0));
             });
         });
@@ -327,7 +327,7 @@ final class Agent {
     /** Some sites answer only a real browser: then their rules are read in the visible one. No rules, no visit. */
     private void rulesInBrowser(int step, Page page) {
         final String where = hostOf(page.url);
-        say("Чета правилата на " + where + "…");
+        say(T.t("Чета правилата на ") + where + "…");
         host.browser().loadUrl("https://" + where + "/robots.txt");
         later(step, 7000, () -> js("document.body?document.body.innerText:''", raw -> {
             if (step != run) return;
@@ -336,7 +336,7 @@ final class Agent {
             Log.i("JOBAgent", "rules of " + where + " in the browser: " + text.replaceAll("\\s+", " ").substring(0, Math.min(400, text.replaceAll("\\s+", " ").length())));
             if (!text.toLowerCase(java.util.Locale.ROOT).contains("user-agent")) {
                 refused.add(where);
-                skip(where + ": отказва достъп и не показва правилата си");
+                skip(where + T.t(": отказва достъп и не показва правилата си"));
                 return;
             }
             robots.put(where, text);
@@ -352,7 +352,7 @@ final class Agent {
             boolean blank = s == null || s.optBoolean("old") || !s.optString("url").startsWith("https://");
             if (!blank && s.optBoolean("wall")) {
                 refused.add(hostOf(current.url));
-                skip(hostOf(current.url) + ": иска проверка, че си човек");
+                skip(hostOf(current.url) + T.t(": иска проверка, че си човек"));
                 return;
             }
             if (blank || (s.optInt("length") < 700 && tries < 8)) {
@@ -360,7 +360,7 @@ final class Agent {
                 return;
             }
             String landed = s.optString("url");
-            if (host.manualOnly(landed)) { skip(hostOf(landed) + ": само ръчно"); return; }
+            if (host.manualOnly(landed)) { skip(hostOf(landed) + T.t(": само ръчно")); return; }
             Log.i("JOBAgent", "landed " + landed + " after " + (System.currentTimeMillis() - lastLoad) + " ms");
             js("__jobAgent.autoCookies()", null);
             // One extra beat, then drop the load timeout and work with the page.
@@ -397,20 +397,20 @@ final class Agent {
             if (total == 0 && tries < (ready ? 4 : 30)) { later(step, 2000, () -> choose(step, tries + 1)); return; }
             if (total == 0) Log.i("JOBAgent", "no job links: ready=" + ready + " links=" + (answer == null ? -1 : answer.optInt("anchors")));
             if (probing && total > 0) {
-                probe.add(page.site + ": " + total + (open ? " връзки" : " обяви"));
+                probe.add(page.site + ": " + total + (open ? T.t(" връзки") : T.t(" обяви")));
                 say("✓ " + page.site + ": " + total);
                 later(step, 800, this::next);
                 return;
             }
             if (total == 0 && !probing && retried.add(page.url)) {
                 listings.addLast(page); listingsTotal++;
-                say(page.site + ": списъкът не се зареди. Ще опитам пак накрая.");
+                say(page.site + T.t(": списъкът не се зареди. Ще опитам пак накрая."));
                 later(step, 1500, this::next);
                 return;
             }
-            if (total == 0) { skip(page.site + ": не намирам обяви на " + page.url); return; }
-            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + " обяви, всички вече прегледани."); later(step, 1500, this::next); return; }
-            say(page.site + ": " + fresh.size() + " нови обяви. ИИ избира кои да отвори…");
+            if (total == 0) { skip(page.site + T.t(": не намирам обяви на ") + page.url); return; }
+            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + T.t(" обяви, всички вече прегледани.")); later(step, 1500, this::next); return; }
+            say(page.site + ": " + fresh.size() + T.t(" нови обяви. ИИ избира кои да отвори…"));
             js("__jobAgent.glide(9000)", null);
             StringBuilder list = new StringBuilder();
             for (int i = 0; i < fresh.size(); i++)
@@ -425,7 +425,7 @@ final class Agent {
                 "Return an empty list only if every title is a clear mismatch." +
                 "\nReply with ONLY JSON: {\"open\":[numbers],\"note\":\"max 12 words in Bulgarian\"}";
             ask(step, system, "<list>\n" + list + "</list>", (ai, error) -> {
-                if (error != null) { skip(page.site + ": ИИ не отговори (" + error.getMessage() + ")"); return; }
+                if (error != null) { skip(page.site + T.t(": ИИ не отговори (") + error.getMessage() + ")"); return; }
                 List<Integer> picks = AgentRules.picks(ai, fresh.size(), MAX_PER_LISTING);
                 JSONArray marked = new JSONArray();
                 for (int i = 0; i < fresh.size(); i++) {
@@ -440,7 +440,7 @@ final class Agent {
                 }
                 walked(page.url);
                 saveMemory(); savePending();
-                String head = picks.isEmpty() ? "Нищо подходящо сред " + fresh.size() + " обяви" : "ИИ избра " + picks.size() + " от " + fresh.size();
+                String head = picks.isEmpty() ? T.t("Нищо подходящо сред ") + fresh.size() + T.t(" обяви") : T.t("ИИ избра ") + picks.size() + T.t(" от ") + fresh.size();
                 say(head);
                 js("clearInterval(window.__jobGlide);__jobAgent.mark(" + marked + ");" + banner(head, ai.optString("note"), "#1f3a5f"), null);
                 later(step, 3500, this::next);
@@ -454,11 +454,11 @@ final class Agent {
             if (step != run) return;
             JSONObject both = object(raw);
             JSONObject ad = both == null ? null : both.optJSONObject("read");
-            if (ad == null) { skip(hostOf(page.url) + ": не мога да прочета страницата"); return; }
+            if (ad == null) { skip(hostOf(page.url) + T.t(": не мога да прочета страницата")); return; }
             String original = both.optString("original");
             if (page.kind.equals("job") && original.startsWith("https://") && !refused.contains(hostOf(original)) && !host.manualOnly(original)) {
                 excerpt = ad;
-                say("Това е откъс. Отивам при работодателя…");
+                say(T.t("Това е откъс. Отивам при работодателя…"));
                 js("__jobAgent.glide(2000)", null);
                 later(step, 2200, () -> open(new Page("original", original, page.site, page.url, page.title)));
                 return;
@@ -477,16 +477,16 @@ final class Agent {
             String key = page.kind.equals("original") ? page.pattern : page.url;
             remember(key.isEmpty() ? page.url : key, "repeat");
             saveMemory(); savePending();
-            say("Тази обява вече е оценена. Прескачам: " + ad.optString("title"));
+            say(T.t("Тази обява вече е оценена. Прескачам: ") + ad.optString("title"));
             later(step, 1500, this::next);
             return;
         }
-        say("ИИ чете: " + ad.optString("title"));
+        say(T.t("ИИ чете: ") + ad.optString("title"));
         js("window.__jobAgent&&__jobAgent.glide(12000)", null);
         askAboutAd(step, ad, (ai, error) -> {
-            if (error != null) { skip(page.title + ": ИИ не успя да я прочете (" + error.getMessage() + ")"); return; }
+            if (error != null) { skip(page.title + T.t(": ИИ не успя да я прочете (") + error.getMessage() + ")"); return; }
             JSONObject v;
-            try { v = AgentRules.verdict(ai, text, me); } catch (JSONException e) { skip(page.title + ": неясен отговор от ИИ"); return; }
+            try { v = AgentRules.verdict(ai, text, me); } catch (JSONException e) { skip(page.title + T.t(": неясен отговор от ИИ")); return; }
             // The board address is what listings show, so that is what must be remembered as read.
             String key = page.kind.equals("original") ? page.pattern : page.url;
             store(ad, v, key.isEmpty() ? page.url : key, page.site);
@@ -501,23 +501,23 @@ final class Agent {
 
     /** One advertisement the person opened: also the only way sites like LinkedIn are ever read. */
     void readCurrent() {
-        if (active && !paused) { host.status("Първо сложи пауза."); return; }
-        try { script = host.asset("agent.js"); } catch (IOException e) { host.status("Липсва agent.js"); return; }
+        if (active && !paused) { host.status(T.t("Първо сложи пауза.")); return; }
+        try { script = host.asset("agent.js"); } catch (IOException e) { host.status(T.t("Липсва agent.js")); return; }
         // Without this a reading before the first ▶ would overwrite the memory with an empty one.
         if (!active) { me = host.profile(); jobs.clear(); loadMemory(); }
         final int step = ++run;
-        host.status("Чета отворената страница…");
+        host.status(T.t("Чета отворената страница…"));
         js(script + ";__jobAgent.read()", raw -> {
             JSONObject ad = object(raw);
             if (step != run) return;
-            if (ad == null || ad.optString("text").length() < 200) { host.status("Тук няма достатъчно текст за обява."); return; }
+            if (ad == null || ad.optString("text").length() < 200) { host.status(T.t("Тук няма достатъчно текст за обява.")); return; }
             askAboutAd(step, ad, (ai, error) -> {
-                if (error != null) { host.status("ИИ не отговори: " + error.getMessage()); return; }
+                if (error != null) { host.status(T.t("ИИ не отговори: ") + error.getMessage()); return; }
                 try {
                     JSONObject v = AgentRules.verdict(ai, ad.optString("text"), me);
-                    store(ad, v, ad.optString("url"), "Отворена от теб");
+                    store(ad, v, ad.optString("url"), T.t("Отворена от теб"));
                     show(ad, v);
-                } catch (JSONException e) { host.status("Неясен отговор от ИИ."); }
+                } catch (JSONException e) { host.status(T.t("Неясен отговор от ИИ.")); }
             });
         });
     }
@@ -528,11 +528,11 @@ final class Agent {
 
     private void show(JSONObject ad, JSONObject v) {
         String kind = v.optString("verdict");
-        String head = (kind.equals("yes") ? "✅ Подходяща" : kind.equals("maybe") ? "🤔 Провери я" : "❌ Не е за теб") + " · " + v.optInt("score") + "/100";
-        String pay = v.optString("salary").isEmpty() ? "Заплата: не е посочена" : "Заплата: " + v.optString("salary");
+        String head = (kind.equals("yes") ? T.t("✅ Подходяща") : kind.equals("maybe") ? T.t("🤔 Провери я") : T.t("❌ Не е за теб")) + " · " + v.optInt("score") + "/100";
+        String pay = v.optString("salary").isEmpty() ? T.t("Заплата: не е посочена") : T.t("Заплата: ") + v.optString("salary");
         js(banner(head, v.optString("language") + " · " + pay +
-            (v.optInt("asked") > 0 ? "\nПокриваш " + v.optInt("met") + " от " + v.optInt("asked") + " изисквания" : "") +
-            (v.optString("missing").isEmpty() ? "" : " · Липсва: " + v.optString("missing")) + "\n" + v.optString("reason"),
+            (v.optInt("asked") > 0 ? T.t("\nПокриваш ") + v.optInt("met") + T.t(" от ") + v.optInt("asked") + T.t(" изисквания") : "") +
+            (v.optString("missing").isEmpty() ? "" : T.t(" · Липсва: ") + v.optString("missing")) + "\n" + v.optString("reason"),
             kind.equals("yes") ? "#0b7a53" : kind.equals("maybe") ? "#8a5a00" : "#7a2430"), null);
         say(head + " · " + ad.optString("title"));
     }
@@ -543,14 +543,14 @@ final class Agent {
         // The employer's page did not open: judge the board's excerpt, which is then marked as partial.
         if (current != null && current.kind.equals("original") && excerpt != null) {
             final int step = ++run;
-            say("Страницата на работодателя не става. Чета откъса.");
+            say(T.t("Страницата на работодателя не става. Чета откъса."));
             JSONObject ad = excerpt;
             excerpt = null;
             judge(step, ad);
             return;
         }
         if (!skipped.contains(why) && skipped.size() < 40) skipped.add(why);
-        say("Пропускам · " + why);
+        say(T.t("Пропускам · ") + why);
         final int step = ++run;
         later(step, 1800, this::next);
     }
@@ -559,23 +559,23 @@ final class Agent {
     /** True blocks the navigation. Redirects of a page the agent opened are fine; taps and scripts are not. */
     boolean blocks(String target, boolean redirect) {
         if (!active || paused) return false;
-        if (host.manualOnly(target)) { skip(hostOf(target) + ": само ръчно"); return true; }
+        if (host.manualOnly(target)) { skip(hostOf(target) + T.t(": само ръчно")); return true; }
         return !(redirect || System.currentTimeMillis() - lastLoad < 6000);
     }
 
     void httpError(int code) {
         if (!active || paused || !opened || current == null) return;
         if (code == 403 || code == 429) refused.add(hostOf(current.url));
-        if (code >= 400) skip(hostOf(current.url) + ": отговори с грешка " + code);
+        if (code >= 400) skip(hostOf(current.url) + T.t(": отговори с грешка ") + code);
     }
 
     void loadError() {
-        if (active && !paused && opened && current != null) skip(hostOf(current.url) + ": не се отваря");
+        if (active && !paused && opened && current != null) skip(hostOf(current.url) + T.t(": не се отваря"));
     }
 
     /** The page's process died and the browser is new: leave that page and go on. */
     void browserReplaced() {
-        if (active && !paused && current != null) skip(hostOf(current.url) + ": страницата срина браузъра");
+        if (active && !paused && current != null) skip(hostOf(current.url) + T.t(": страницата срина браузъра"));
     }
 
     // ------------------------------------------------------------ results
@@ -655,14 +655,14 @@ final class Agent {
             if (error instanceof Ai.Failure && ((Ai.Failure) error).dayLimit) {
                 if (!active) { done.with(null, error); return; }
                 requeue();
-                finish("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук.");
+                finish(T.t("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук."));
                 return;
             }
             aiFailures = error == null ? 0 : aiFailures + 1;
             // Without the model the agent would only leaf through listings: stop and say so.
             if (active && !paused && aiFailures >= 3) {
                 requeue();
-                finish("ИИ не отговаря (" + error.getMessage() + "). Спрях, за да не обикалям напразно. Опитай пак след малко.");
+                finish(T.t("ИИ не отговаря (") + error.getMessage() + T.t("). Спрях, за да не обикалям напразно. Опитай пак след малко."));
                 return;
             }
             done.with(value, error);
