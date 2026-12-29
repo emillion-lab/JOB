@@ -72,7 +72,26 @@ for i in 1 2 3 4 5; do
 done
 step "results page parts: title $(grep -c "Какво намери ИИ" "$OUT/results.xml"), open $(grep -c "Отвори обявата" "$OUT/results.xml"), rejected $(grep -c "Отхвърлени" "$OUT/results.xml"), texts $(grep -o 'text="[^"]' "$OUT/results.xml" | wc -l)"
 step "results page shown: $RESULTS"
-tap "Панел"; sleep 2; tap "Профили"; sleep 2; tap "● ИИ + ITSM"; sleep 2; tap "Промени"; sleep 3
+tap "Панел"; sleep 2
+# Every button of the bar and of the menu is there and at least 48dp high: a finger must hit it.
+MENU=no
+for try in 1 2 3 4; do
+rm -f "$OUT/menu.xml"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/menu.xml" >/dev/null 2>&1
+MENU=$(python3 - "$OUT/menu.xml" "$(adb shell wm density | grep -o '[0-9]*' | tail -1)" <<'PY'
+import re, sys
+try: s = open(sys.argv[1], encoding='utf-8').read().split('class="android.webkit.WebView"')[0]
+except OSError: s = ''
+names = ['Профили', 'Моето CV', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Настолен изглед', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
+bad = [n for n in names if '"' + n + '"' not in s and not (n.startswith('Старт') and '"Продължи"' in s)]
+sizes = [round((int(b) - int(a)) * 160 / int(sys.argv[2])) for a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)]
+sizes = sizes[1:]   # the first is the status line, not a button
+print('ok' if not bad and len(sizes) >= 12 and min(sizes) >= 48 else 'missing %s sizes %s' % (bad, sizes))
+PY
+)
+[ "$MENU" = ok ] && break; sleep 4
+done
+step "menu buttons: $MENU"
+tap "Профили"; sleep 2; tap "● ИИ + ITSM"; sleep 2; tap "Промени"; sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/profile.xml" >/dev/null 2>&1
 PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Попълни от CV" "$OUT/profile.xml" && PROFILE=yes
 step "profile editor shown: $PROFILE"
@@ -96,10 +115,10 @@ if ! adb shell echo yes >/dev/null 2>&1; then
   READ=$(grep -c "verdict {" "$OUT/agent.log"); STARTS=$(grep -c "Зареждам сайтовете" "$OUT/agent.log")
   step "the emulator died; read $READ, starts $STARTS, results $RESULTS"
   grep -q "Process: $PKG" "$OUT/crash.log" && exit 1
-  [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && exit 0
+  [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$MENU" = ok ] && exit 0
   exit 1
 fi
-[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] || exit 1
+[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] || exit 1
 grep -q "daily check: new" "$OUT/agent.log" || { echo "the morning check did not run"; exit 1; }
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
