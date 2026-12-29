@@ -45,6 +45,7 @@ public class DailyCheck extends JobService {
 
     @Override public boolean onStartJob(JobParameters task) {
         stopped = false;
+        T.load(this);
         new Thread(() -> {
             boolean again = false;
             try { again = !check(); }
@@ -85,7 +86,7 @@ public class DailyCheck extends JobService {
 
     private void tell(Profile p, int fresh, int good, JSONArray jobs) {
         NotificationManager n = getSystemService(NotificationManager.class);
-        n.createNotificationChannel(new NotificationChannel(CHANNEL, "Нови обяви", NotificationManager.IMPORTANCE_DEFAULT));
+        n.createNotificationChannel(new NotificationChannel(CHANNEL, T.t("Нови обяви"), NotificationManager.IMPORTANCE_DEFAULT));
         StringBuilder lines = new StringBuilder();
         int shown = 0;
         for (int round = 0; round < 2; round++) for (int i = 0; jobs != null && i < jobs.length() && shown < 5; i++) {
@@ -99,7 +100,7 @@ public class DailyCheck extends JobService {
         PendingIntent tap = PendingIntent.getActivity(this, p.id.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = lines.toString().trim();
         n.notify(p.id.hashCode(), new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notification).setColor(0xFF10B981)
-            .setContentTitle((fresh == 1 ? "1 нова обява" : fresh + " нови обяви") + (good > 0 ? ", подходящи според ИИ: " + good : "") + " · " + p.name)
+            .setContentTitle((fresh == 1 ? T.t("1 нова обява") : fresh + T.t(" нови обяви")) + (good > 0 ? T.t(", подходящи според ИИ: ") + good : "") + " · " + p.name)
             .setContentText(text.split("\n")[0]).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).build());
     }
 }
