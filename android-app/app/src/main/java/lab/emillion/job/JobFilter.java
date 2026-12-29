@@ -97,9 +97,9 @@ final class JobFilter {
             written = named.isEmpty() ? language.toLowerCase(Locale.ROOT) : named.iterator().next();
         }
         if (!languages.isEmpty()) {
-            if (!written.isEmpty() && !languages.contains(written)) return new Answer(LANGUAGE, "Обявата е на " + Language.bg(written), a.rank);
+            if (!written.isEmpty() && !languages.contains(written)) return new Answer(LANGUAGE, T.t("Обявата е на ") + Language.name(written), a.rank);
             Language.Demand d = Language.demanded(title, text, languages);
-            if (d != null) return new Answer(LANGUAGE, "Иска " + Language.bg(d.code) + ": „" + d.quote + "“", a.rank);
+            if (d != null) return new Answer(LANGUAGE, T.t("Иска ") + Language.name(d.code) + T.t(": „") + d.quote + T.t("“"), a.rank);
         }
         return a;
     }
