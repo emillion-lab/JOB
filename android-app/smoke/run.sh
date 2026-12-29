@@ -48,7 +48,7 @@ PY
 }
 # The quick search: all sources, the page with the list, then the morning check by force.
 tap "Търси навсякъде"
-for i in $(seq 60); do sleep 6; grep -q "found done" "$OUT/agent.log" && break; done
+for i in $(seq 130); do sleep 6; grep -q "found done" "$OUT/agent.log" && break; done
 step "quick search: $(grep -o "found: Източници.*" "$OUT/agent.log" | tail -1) / $(grep -o "found done.*" "$OUT/agent.log" | tail -1)"
 sleep 4; shot 01
 tap "Да, всяка сутрин"; sleep 3; tap "Allow"; sleep 3
