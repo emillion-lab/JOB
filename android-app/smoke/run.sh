@@ -26,6 +26,8 @@ command adb logcat -v time -b events -s am_proc_died:I am_kill:I am_crash:I am_a
 adb shell am start -W -n "$PKG/.MainActivity"
 step launched
 sleep 15; shot 00-start
+adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell input swipe 540 1900 540 500 300; sleep 3; shot 02-icon   # the icon among the apps
+adb shell am start -n "$PKG/.MainActivity"; sleep 3
 tap() { # by content description, so a moved button is noticed
   local xy=""
   for try in 1 2 3 4; do
