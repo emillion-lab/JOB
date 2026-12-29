@@ -51,9 +51,7 @@ import java.util.regex.Pattern;
 public class MainActivity extends Activity implements Agent.Host {
     private static final String JOB_HOME = "https://emillion-lab.github.io/JOB/";
     private static final int MAX_URLS = 250;
-    private static final int MAX_JOBS = 200;
     private static final int MIN_INTERVAL_MS = 4000;
-    private static final String STORAGE = "private_jobs_v1";
     private static final String REPORT_STORAGE = "site_report_v1";
     private static final String[] TERMS = {
         "service delivery", "it service", "itsm", "itil", "incident management",
@@ -126,6 +124,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        T.load(this);
         agent = new Agent(this);
         quick = new Found(this);
         buildInterface();
@@ -194,7 +193,7 @@ public class MainActivity extends Activity implements Agent.Host {
         });
 
         // What is happening now, and below it the four things a person does. Each button says its name.
-        status = text("⚡ Търси: всички сайтове наведнъж, 2–4 минути. ▶ Агент: ИИ чете сайт по сайт пред теб.", 13, Color.WHITE);
+        status = text(T.t("⚡ Търси: всички сайтове наведнъж, 2–4 минути. ▶ Агент: ИИ чете сайт по сайт пред теб."), 13, Color.WHITE);
         status.setPadding(dp(12), dp(6), dp(12), dp(2));
         status.setLines(2);   // always two, so the page below does not jump
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -205,23 +204,23 @@ public class MainActivity extends Activity implements Agent.Host {
         bar.setPadding(dp(3), 0, dp(3), dp(3));
         root.addView(bar, new LinearLayout.LayoutParams(-1, -2));
         quickButton = Look.bar(bar, true);
-        Look.caption(quickButton, "⚡", "Търси");
-        quickButton.setContentDescription("Търси навсякъде");
+        Look.caption(quickButton, "⚡", T.t("Търси"));
+        quickButton.setContentDescription(T.t("Търси навсякъде"));
         quickButton.setOnClickListener(v -> { setPanel(false); quick.start(); });
         Button results = Look.bar(bar, false);
-        Look.caption(results, "≡", "Резултати");
-        results.setContentDescription("Резултати");
+        Look.caption(results, "≡", T.t("Резултати"));
+        results.setContentDescription(T.t("Резултати"));
         results.setOnClickListener(v -> askForResults());
         agentButton = Look.bar(bar, false);
-        Look.caption(agentButton, "▶", "Агент");
-        agentButton.setContentDescription("Старт на ИИ агента");
+        Look.caption(agentButton, "▶", T.t("Агент"));
+        agentButton.setContentDescription(T.t("Старт на ИИ агента"));
         agentButton.setOnClickListener(v -> toggleAgent());
         barStop = Look.bar(bar, false);   // only while something runs
-        Look.caption(barStop, "■", "Стоп");
-        barStop.setContentDescription("Стоп");
-        barStop.setOnClickListener(v -> stop("Спряно от теб."));
+        Look.caption(barStop, "■", T.t("Стоп"));
+        barStop.setContentDescription(T.t("Стоп"));
+        barStop.setOnClickListener(v -> stop(T.t("Спряно от теб.")));
         panelToggle = Look.bar(bar, false);
-        panelToggle.setContentDescription("Панел");
+        panelToggle.setContentDescription(T.t("Панел"));
         panelToggle.setOnClickListener(v -> setPanel(panel.getVisibility() != View.VISIBLE));
 
         panel = new LinearLayout(this);
@@ -236,23 +235,31 @@ public class MainActivity extends Activity implements Agent.Host {
             if (panelScroll.getHeight() > cap && lp.height != cap) { lp.height = cap; panelScroll.setLayoutParams(lp); }
         });
 
-        profileNote = Look.item(panel, "Профили", "", v -> profileScreens.list());
-        Look.item(panel, "Моето CV", "Файлът, който се предлага, когато сайт поиска CV", v -> profileScreens.chooseCv());
-        Look.item(panel, "LinkedIn и други", "Сайтове, които отваряш ти, а ИИ оценява обявата", v -> profileScreens.manualSites());
-        Look.item(panel, "Оцени отворената обява", "ИИ чете страницата на екрана и казва дали ти пасва", v -> { setPanel(false); agent.readCurrent(); });
-        Look.item(panel, "Добави този сайт", "Агентът ще обикаля и отворената сега страница", v -> profileScreens.addOpenSite());
-        Look.item(panel, "Провери сайтовете", "Кои сайтове на агента работят в момента", v -> {
-            if (busy()) { toast("Първо спри търсенето със ■ Стоп."); return; }
+        profileNote = Look.item(panel, T.t("Профили"), "", v -> profileScreens.list());
+        Look.item(panel, T.t("Моето CV"), T.t("Файлът, който се предлага, когато сайт поиска CV"), v -> profileScreens.chooseCv());
+        Look.item(panel, T.t("LinkedIn и други"), T.t("Сайтове, които отваряш ти, а ИИ оценява обявата"), v -> profileScreens.manualSites());
+        Look.item(panel, T.t("Оцени отворената обява"), T.t("ИИ чете страницата на екрана и казва дали ти пасва"), v -> { setPanel(false); agent.readCurrent(); });
+        Look.item(panel, T.t("Добави този сайт"), T.t("Агентът ще обикаля и отворената сега страница"), v -> profileScreens.addOpenSite());
+        Look.item(panel, T.t("Провери сайтовете"), T.t("Кои сайтове на агента работят в момента"), v -> {
+            if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
             setPanel(false);
             judgeButton.setVisibility(View.GONE);
             agent.checkSites();
         });
-        desktopNote = Look.item(panel, "Настолен изглед", "", v -> {
-            if (agent.active()) { toast("Първо спри агента със ■ Стоп."); return; }
+        desktopNote = Look.item(panel, T.t("Настолен изглед"), "", v -> {
+            if (agent.active()) { toast(T.t("Първо спри агента със ■ Стоп.")); return; }
             desktop(!desktopView);
-            toast(desktopView ? "Настолен изглед" : "Мобилен изглед");
+            toast(desktopView ? T.t("Настолен изглед") : T.t("Мобилен изглед"));
             setPanel(false);
             if (!onResults) browser.reload();
+        });
+
+        Look.item(panel, "Език / Language", T.english() ? "English. Натисни за български" : "Български. Tap for English", v -> {
+            if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
+            new AlertDialog.Builder(this).setTitle("Език / Language").setItems(new String[]{"Български", "English"}, (d, i) -> {
+                T.choose(this, i == 1);
+                recreate();
+            }).show();
         });
 
         int old = panel.getChildCount();   // everything below is the earlier hand-driven crawl: folded away
@@ -260,7 +267,7 @@ public class MainActivity extends Activity implements Agent.Host {
         urlsInput.setTextColor(Color.WHITE);
         urlsInput.setHintTextColor(Color.LTGRAY);
         urlsInput.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(55,235,167)));
-        urlsInput.setHint("До 250 HTTPS адреса (работодатели, ATS, кариерни сайтове), всеки на нов ред");
+        urlsInput.setHint(T.t("До 250 HTTPS адреса (работодатели, ATS, кариерни сайтове), всеки на нов ред"));
         urlsInput.setSingleLine(false);
         urlsInput.setMinLines(1);
         urlsInput.setMaxLines(3);
@@ -269,36 +276,36 @@ public class MainActivity extends Activity implements Agent.Host {
         panel.addView(urlsInput, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout sourceRow = row();
-        button("Отвори таблото JOB", sourceRow).setOnClickListener(v -> openManual(JOB_HOME));
-        button("Отвори адреса", sourceRow).setOnClickListener(v -> openFromField());
+        button(T.t("Отвори таблото JOB"), sourceRow).setOnClickListener(v -> openManual(JOB_HOME));
+        button(T.t("Отвори адреса"), sourceRow).setOnClickListener(v -> openFromField());
         LinearLayout savedRow = row();
-        button("Запазени", savedRow).setOnClickListener(v -> showSaved());
-        button("Сподели запазените", savedRow).setOnClickListener(v -> exportSaved());
+        button(T.t("Запазени"), savedRow).setOnClickListener(v -> saved.show());
+        button(T.t("Сподели запазените"), savedRow).setOnClickListener(v -> saved.share());
 
         searchInput = new EditText(this);
         searchInput.setSingleLine(true);
         searchInput.setTextSize(14);
         searchInput.setTextColor(Color.WHITE);
         searchInput.setHintTextColor(Color.LTGRAY);
-        searchInput.setHint("Google: позиция, фирма, държава или site:работодател.com");
+        searchInput.setHint(T.t("Google: позиция, фирма, държава или site:работодател.com"));
         searchInput.setText("\"service delivery manager\" OR \"IT operations\" remote Europe");
         panel.addView(searchInput, new LinearLayout.LayoutParams(-1, dp(43)));
         LinearLayout discovery = row();
-        button("Търси в Google", discovery).setOnClickListener(v -> searchEngine("google"));
-        button("Търси в Bing", discovery).setOnClickListener(v -> searchEngine("bing"));
+        button(T.t("Търси в Google"), discovery).setOnClickListener(v -> searchEngine("google"));
+        button(T.t("Търси в Bing"), discovery).setOnClickListener(v -> searchEngine("bing"));
         LinearLayout listRow = row();
-        button("Добави страницата в списъка", listRow).setOnClickListener(v -> addCurrentUrl());
-        button("Избери работодатели", listRow).setOnClickListener(v -> profileScreens.employers(urlsInput, MAX_URLS));
+        button(T.t("Добави страницата в списъка"), listRow).setOnClickListener(v -> addCurrentUrl());
+        button(T.t("Избери работодатели"), listRow).setOnClickListener(v -> profileScreens.employers(urlsInput, MAX_URLS));
 
         mode = new Spinner(this);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
-            new String[]{"Автоматично, една след друга", "Под твой контрол"});
+            new String[]{T.t("Автоматично, една след друга"), T.t("Под твой контрол")});
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         mode.setAdapter(adapter);
         mode.setBackgroundColor(Color.rgb(220, 236, 242));
         panel.addView(mode, new LinearLayout.LayoutParams(-1, dp(42)));
 
-        delayLabel = text("Пауза между разрешени страници: 4 секунди", 12, Color.WHITE);
+        delayLabel = text(T.t("Пауза между разрешени страници: 4 секунди"), 12, Color.WHITE);
         panel.addView(delayLabel);
         SeekBar delay = new SeekBar(this);
         delay.setMax(26);
@@ -306,7 +313,7 @@ public class MainActivity extends Activity implements Agent.Host {
         delay.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 intervalMs = (progress + 4) * 1000;
-                delayLabel.setText("Пауза между разрешени страници: " + (progress + 4) + " секунди");
+                delayLabel.setText(T.t("Пауза между разрешени страници: ") + (progress + 4) + T.t(" секунди"));
             }
             public void onStartTrackingTouch(SeekBar bar) { }
             public void onStopTrackingTouch(SeekBar bar) { }
@@ -314,26 +321,26 @@ public class MainActivity extends Activity implements Agent.Host {
         panel.addView(delay, new LinearLayout.LayoutParams(-1, dp(35)));
 
         LinearLayout actions = row();
-        button("▶ Обходи списъка", actions).setOnClickListener(v -> begin());
-        stopButton = button("■ Стоп", actions);
-        stopButton.setOnClickListener(v -> stop("Спряно от теб."));
+        button(T.t("▶ Обходи списъка"), actions).setOnClickListener(v -> begin());
+        stopButton = button(T.t("■ Стоп"), actions);
+        stopButton.setOnClickListener(v -> stop(T.t("Спряно от теб.")));
         LinearLayout pageRow = row();
-        readButton = button("Прочети", pageRow);
+        readButton = button(T.t("Прочети"), pageRow);
         readButton.setOnClickListener(v -> inspect(false, false));
-        nextButton = button("Следваща", pageRow);
+        nextButton = button(T.t("Следваща"), pageRow);
         nextButton.setOnClickListener(v -> nextByUser());
 
         LinearLayout controls = row();
-        resumeButton = button("Продължи след проверка", controls);
+        resumeButton = button(T.t("Продължи след проверка"), controls);
         resumeButton.setOnClickListener(v -> resumeAfterCaptcha());
-        skipButton = button("Пропусни сайта", controls);
+        skipButton = button(T.t("Пропусни сайта"), controls);
         skipButton.setOnClickListener(v -> skipDeniedSource());
         LinearLayout reportRow = row();
-        reportButton = button("Отчет и отложени сайтове", reportRow);
+        reportButton = button(T.t("Отчет и отложени сайтове"), reportRow);
         reportButton.setOnClickListener(v -> showReport());
 
         for (int i = old; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(View.GONE);
-        Look.item(panel, "Стари ръчни инструменти", "Списък с адреси, Google, отчет. За ⚡ и ▶ не ти трябват", v -> {
+        Look.item(panel, T.t("Стари ръчни инструменти"), T.t("Списък с адреси, Google, отчет. За ⚡ и ▶ не ти трябват"), v -> {
             int show = urlsInput.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE;
             for (int i = old + 1; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(show);
             ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
@@ -347,7 +354,7 @@ public class MainActivity extends Activity implements Agent.Host {
         browser = new WebView(this);
         root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
         // Only on sites the agent must not walk (LinkedIn, Indeed…): the person browses, one tap reads the open page.
-        judgeButton = Look.wide(this, "ИИ: оцени тази обява");
+        judgeButton = Look.wide(this, T.t("ИИ: оцени тази обява"));
         judgeButton.setOnClickListener(v -> agent.readCurrent());
         judgeButton.setVisibility(View.GONE);
         root.addView(judgeButton, new LinearLayout.LayoutParams(-1, -2));
@@ -357,10 +364,10 @@ public class MainActivity extends Activity implements Agent.Host {
     void setPanel(boolean show) {
         ((View) panel.getParent()).setVisibility(show ? View.VISIBLE : View.GONE);
         panel.setVisibility(show ? View.VISIBLE : View.GONE);
-        Look.caption(panelToggle, show ? "✕" : "☰", show ? "Затвори" : "Меню");
+        Look.caption(panelToggle, show ? "✕" : "☰", show ? T.t("Затвори") : T.t("Меню"));
         if (!show) return;
-        profileNote.setText("Търся за: " + profile().name + ". Смени или промени думи, места, езици");
-        desktopNote.setText(desktopView ? "Включен. Натисни за мобилен изглед" : "Изключен. Помага, ако сайт не се отваря добре");
+        profileNote.setText(T.t("Търся за: ") + profile().name + T.t(". Смени или промени думи, места, езици"));
+        desktopNote.setText(desktopView ? T.t("Включен. Натисни за мобилен изглед") : T.t("Изключен. Помага, ако сайт не се отваря добре"));
     }
 
     private void configureBrowser() {
@@ -393,14 +400,14 @@ public class MainActivity extends Activity implements Agent.Host {
                 }
                 if (onResults && quick.action(request.getUrl())) return true;
                 if (!isHttps(target)) {
-                    if (!"about".equals(request.getUrl().getScheme())) setStatus("Сайтът иска да отвори друго приложение. Оставам в браузъра.");
+                    if (!"about".equals(request.getUrl().getScheme())) setStatus(T.t("Сайтът иска да отвори друго приложение. Оставам в браузъра."));
                     return true;
                 }
                 onResults = false;
                 if (agent.active()) return agent.blocks(target, request.isRedirect());
                 // During automated batches, page links may lead off the authorized site.
                 if (running && !sameHost(activePage, target)) {
-                    pauseForHuman("Пренасочване към друг домейн. Спри или прегледай ръчно.");
+                    pauseForHuman(T.t("Пренасочване към друг домейн. Спри или прегледай ръчно."));
                     return true;
                 }
                 return false;
@@ -418,12 +425,12 @@ public class MainActivity extends Activity implements Agent.Host {
                         int y = siteResults.get(currentReviewIndex).scrollY;
                         if (y > 0) view.postDelayed(() -> view.scrollTo(0, y), 700);
                     }
-                    setStatus("Resume HA · ръчно разглеждане. Можеш да скролваш, да решиш CAPTCHA и да натиснеш „Прочети“ или „Следваща“.");
+                    setStatus(T.t("Resume HA · ръчно разглеждане. Можеш да скролваш, да решиш CAPTCHA и да натиснеш „Прочети“ или „Следваща“."));
                     return;
                 }
                 if (!running || captchaPaused || pageHandled) return;
                 if (!sameHost(activePage, url)) {
-                    pauseForHuman("Пренасочване извън разрешения домейн.");
+                    pauseForHuman(T.t("Пренасочване извън разрешения домейн."));
                     return;
                 }
                 final long generation = navigationGeneration;
@@ -432,7 +439,7 @@ public class MainActivity extends Activity implements Agent.Host {
                     pageHandled = true;
                     if (humanAssisted()) {
                         waitingHuman = true;
-                        setStatus("Human assisted: прегледай страницата и натисни „Прочети“ или „Следваща“. CAPTCHA решаваш ръчно.");
+                        setStatus(T.t("Human assisted: прегледай страницата и натисни „Прочети“ или „Следваща“. CAPTCHA решаваш ръчно."));
                         // Check for CAPTCHA without reading/saving non-authorized content.
                         checkCaptchaOnly();
                     } else inspect(true, false);
@@ -450,7 +457,7 @@ public class MainActivity extends Activity implements Agent.Host {
                 root.addView(browser, root.indexOfChild(judgeButton), new LinearLayout.LayoutParams(-1, 0, 1));
                 configureBrowser();
                 if (agent.active()) agent.browserReplaced();
-                else stop("Страницата се срина. Браузърът е рестартиран.");
+                else stop(T.t("Страницата се срина. Браузърът е рестартиран."));
                 return true;
             }
 
@@ -459,19 +466,19 @@ public class MainActivity extends Activity implements Agent.Host {
                 if (request.isForMainFrame() && running && sameHost(activePage, request.getUrl().toString())) {
                     int code = response.getStatusCode();
                     if (code == 403 || code == 429) {
-                        deferCurrentSource("HTTP " + code + " — source отказва достъп");
+                        deferCurrentSource("HTTP " + code + T.t(" — source отказва достъп"));
                     }
                 } else if (request.isForMainFrame() && !running) {
-                    setStatus(request.getUrl().getHost() + " отговори с грешка " + response.getStatusCode() + ". Опитай ☰ Меню → Настолен изглед.");
+                    setStatus(request.getUrl().getHost() + T.t(" отговори с грешка ") + response.getStatusCode() + T.t(". Опитай ☰ Меню → Настолен изглед."));
                 }
             }
 
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame() && agent.active()) { agent.loadError(); return; }
                 if (request.isForMainFrame() && running && sameHost(activePage, request.getUrl().toString())) {
-                    deferCurrentSource("Грешка при зареждането на source");
+                    deferCurrentSource(T.t("Грешка при зареждането на source"));
                 } else if (request.isForMainFrame() && !running) {
-                    setStatus("Страницата не се отвори: " + error.getDescription());
+                    setStatus(T.t("Страницата не се отвори: ") + error.getDescription());
                 }
             }
         });
@@ -513,40 +520,40 @@ public class MainActivity extends Activity implements Agent.Host {
     private void openFromField() {
         String[] parts = urlsInput.getText().toString().trim().split("[\\s,;]+");
         if (parts.length < 1 || !isHttps(parts[0])) {
-            toast("Въведи валиден HTTPS адрес."); return;
+            toast(T.t("Въведи валиден HTTPS адрес.")); return;
         }
         openManual(parts[0]);
     }
 
     void openManual(String url) {
         fromResults = onResults = false;
-        stop("Ръчно разглеждане.");
+        stop(T.t("Ръчно разглеждане."));
         browser.loadUrl(url);
         urlsInput.setText(url);
     }
 
     private void begin() {
-        if (running) { toast("Сканирането вече работи."); return; }
-        if (agent.active()) { toast("Първо спри ИИ агента с ■."); return; }
+        if (running) { toast(T.t("Сканирането вече работи.")); return; }
+        if (agent.active()) { toast(T.t("Първо спри ИИ агента с ■.")); return; }
         String raw = urlsInput.getText().toString();
         String[] candidates = raw.trim().split("[\\s,;]+");
         ArrayList<String> checked = new ArrayList<>();
         for (String input : candidates) {
-            if (!isHttps(input)) { toast("Списъкът съдържа невалиден HTTPS адрес."); return; }
+            if (!isHttps(input)) { toast(T.t("Списъкът съдържа невалиден HTTPS адрес.")); return; }
             if (!checked.contains(input)) checked.add(input);
         }
         if (checked.isEmpty() || checked.size() > MAX_URLS) {
-            toast("Въведи между 1 и " + MAX_URLS + " адреса."); return;
+            toast(T.t("Въведи между 1 и ") + MAX_URLS + T.t(" адреса.")); return;
         }
         final boolean assisted = humanAssisted();
         new AlertDialog.Builder(this)
             .setTitle(assisted ? "Human assisted" : "Full speed")
-            .setMessage("Потвърди, че имаш разрешение за обхождане на тези " + checked.size() +
-                " адреса. Няма да се заобикалят ограничения, CAPTCHA или откази за достъп. " +
-                (assisted ? "Всяка стъпка чака твоето действие." :
-                 "Автоматично се чете само позволеното съдържание с минимум 4 сек. между адресите."))
-            .setNegativeButton("Отказ", (d, w) -> { })
-            .setPositiveButton("Имам разрешение", (d, w) -> {
+            .setMessage(T.t("Потвърди, че имаш разрешение за обхождане на тези ") + checked.size() +
+                T.t(" адреса. Няма да се заобикалят ограничения, CAPTCHA или откази за достъп. ") +
+                (assisted ? T.t("Всяка стъпка чака твоето действие.") :
+                 T.t("Автоматично се чете само позволеното съдържание с минимум 4 сек. между адресите.")))
+            .setNegativeButton(T.t("Отказ"), (d, w) -> { })
+            .setPositiveButton(T.t("Имам разрешение"), (d, w) -> {
                 queue.clear(); queue.addAll(checked);
                 siteResults.clear();
                 for (String url : checked) siteResults.add(new SiteResult(url));
@@ -571,7 +578,7 @@ public class MainActivity extends Activity implements Agent.Host {
         while (queueIndex < queue.size() && deniedHosts.contains(hostOf(queue.get(queueIndex)))) {
             SiteResult skipped = siteResults.get(queueIndex);
             skipped.status = "ОТЛОЖЕН ЗА HA";
-            skipped.reason = "Source вече е отказал автоматичен достъп";
+            skipped.reason = T.t("Source вече е отказал автоматичен достъп");
             queueIndex++;
             saveReport();
         }
@@ -581,7 +588,7 @@ public class MainActivity extends Activity implements Agent.Host {
         }
         if (fullSpeedSession && manualOnlyHost(queue.get(queueIndex))) {
             activePage = queue.get(queueIndex++);
-            deferCurrentSource("Платформата е само за ръчно посещение", false);
+            deferCurrentSource(T.t("Платформата е само за ръчно посещение"), false);
             return;
         }
         pageHandled = false;
@@ -590,14 +597,14 @@ public class MainActivity extends Activity implements Agent.Host {
         navigationGeneration++;
         activePage = queue.get(queueIndex++);
         setStatus((humanAssisted() ? "Human assisted" : "Full speed") +
-            " · отварям " + queueIndex + "/" + queue.size() + ": " + activePage);
+            T.t(" · отварям ") + queueIndex + "/" + queue.size() + ": " + activePage);
         updateButtons();
         browser.loadUrl(activePage);
         // The timeout never retries a failing site.
         final long generation = navigationGeneration;
         schedule(() -> {
             if (running && generation == navigationGeneration && !pageHandled && !captchaPaused) {
-                pauseForHuman("Страницата зарежда твърде дълго. Провери я или спри.");
+                pauseForHuman(T.t("Страницата зарежда твърде дълго. Провери я или спри."));
             }
         }, 25000);
     }
@@ -605,8 +612,8 @@ public class MainActivity extends Activity implements Agent.Host {
     private void nextByUser() {
         if (reviewingHA) { reviewNext(); return; }
         if (!running) return;
-        if (captchaPaused) { toast("Първо реши проверката на екрана и натисни „Продължи“."); return; }
-        if (!humanAssisted()) { toast("В Full speed преминаването е автоматично."); return; }
+        if (captchaPaused) { toast(T.t("Първо реши проверката на екрана и натисни „Продължи“.")); return; }
+        if (!humanAssisted()) { toast(T.t("В Full speed преминаването е автоматично.")); return; }
         openNext();
     }
 
@@ -637,7 +644,7 @@ public class MainActivity extends Activity implements Agent.Host {
             SiteResult interrupted = resultFor(activePage);
             if (interrupted != null && "ОЧАКВА".equals(interrupted.status)) {
                 interrupted.status = "ОТЛОЖЕН ЗА HA";
-                interrupted.reason = "Ръчно прекъсване на обхода";
+                interrupted.reason = T.t("Ръчно прекъсване на обхода");
             }
         }
         running = false;
@@ -667,14 +674,14 @@ public class MainActivity extends Activity implements Agent.Host {
         captchaPaused = true;
         waitingHuman = true;
         mode.setSelection(1);
-        setStatus("Full speed → HA (Human Assisted) · Автоматизацията на този source е спряна: " + why +
-            " Изчаква човешка намеса. Можеш да работиш ръчно в браузъра.");
+        setStatus(T.t("Full speed → HA (Human Assisted) · Автоматизацията на този source е спряна: ") + why +
+            T.t(" Изчаква човешка намеса. Можеш да работиш ръчно в браузъра."));
         updateButtons();
-        new AlertDialog.Builder(this).setTitle("Нужна е човешка намеса")
-            .setMessage(why + " Преминахме към Human assisted. " +
-                "При CAPTCHA я реши сам и натисни „Продължи“. " +
-                "При отказ от сайта не опитваме отново автоматично: избери „Пропусни source“ или „Стоп“.")
-            .setPositiveButton("Разбрах", (d, w) -> { }).show();
+        new AlertDialog.Builder(this).setTitle(T.t("Нужна е човешка намеса"))
+            .setMessage(why + T.t(" Преминахме към Human assisted. ") +
+                T.t("При CAPTCHA я реши сам и натисни „Продължи“. ") +
+                T.t("При отказ от сайта не опитваме отново автоматично: избери „Пропусни source“ или „Стоп“."))
+            .setPositiveButton(T.t("Разбрах"), (d, w) -> { }).show();
     }
 
     private void deferCurrentSource(String reason) {
@@ -688,7 +695,7 @@ public class MainActivity extends Activity implements Agent.Host {
             if (captchaPaused) return;
             captchaPaused = true;
             mode.setSelection(1);
-            setStatus("HA · Изчаквам човешка намеса: " + reason);
+            setStatus(T.t("HA · Изчаквам човешка намеса: ") + reason);
             updateButtons();
             return;
         }
@@ -704,8 +711,8 @@ public class MainActivity extends Activity implements Agent.Host {
         navigationGeneration++; // invalidate every late page and JS callback
         pageHandled = true;
         cancelPending();
-        setStatus("Full speed → HA (отложено) · " + host + " : " + reason +
-            ". Пропускам го; в края можеш да избереш Resume HA от отчета.");
+        setStatus(T.t("Full speed → HA (отложено) · ") + host + " : " + reason +
+            T.t(". Пропускам го; в края можеш да избереш Resume HA от отчета."));
         updateButtons();
         schedule(this::openNext, intervalMs);
     }
@@ -719,7 +726,7 @@ public class MainActivity extends Activity implements Agent.Host {
         SiteResult result = resultFor(activePage);
         if (result != null && "ОЧАКВА".equals(result.status)) {
             result.status = "ГОТОВО";
-            result.reason = "Проверено без отчетена грешка";
+            result.reason = T.t("Проверено без отчетена грешка");
             saveReport();
         }
     }
@@ -754,7 +761,7 @@ public class MainActivity extends Activity implements Agent.Host {
                 item.scrollY = entry.optInt("scrollY", 0);
                 if ("ОЧАКВА".equals(item.status) || "HA · В ПРОЦЕС".equals(item.status)) {
                     item.status = "ОТЛОЖЕН ЗА HA";
-                    item.reason = "Прекъсната предишна сесия · " + item.reason;
+                    item.reason = T.t("Прекъсната предишна сесия · ") + item.reason;
                 }
                 siteResults.add(item);
             }
@@ -768,7 +775,7 @@ public class MainActivity extends Activity implements Agent.Host {
         cancelPending();
         mode.setEnabled(true);
         mode.setSelection(1);
-        setStatus("Автоматичният обход приключи. " + collected + " записа. Отвори отчета и обработи отложените сайтове последователно в Resume HA.");
+        setStatus(T.t("Автоматичният обход приключи. ") + collected + T.t(" записа. Отвори отчета и обработи отложените сайтове последователно в Resume HA."));
         saveReport();
         updateButtons();
         showReport();
@@ -776,40 +783,40 @@ public class MainActivity extends Activity implements Agent.Host {
 
     private void searchEngine(String engine) {
         String query = searchInput.getText().toString().trim();
-        if (query.isEmpty()) { toast("Въведи думи за търсене."); return; }
-        if (running) { toast("Спри текущия обход, преди да търсиш ръчно."); return; }
+        if (query.isEmpty()) { toast(T.t("Въведи думи за търсене.")); return; }
+        if (running) { toast(T.t("Спри текущия обход, преди да търсиш ръчно.")); return; }
         try {
             String q = URLEncoder.encode(query, "UTF-8");
             // This opens a real search result page for human browsing. No automatic SERP scraping.
             openManual(engine.equals("bing") ? "https://www.bing.com/search?q=" + q
                 : "https://www.google.com/search?q=" + q);
-            setStatus(engine.equals("bing") ? "Bing: прегледай резултатите ръчно и добави подходящия линк."
-                : "Google: прегледай резултатите ръчно и добави директния линк на работодателя.");
-        } catch (Exception e) { toast("Неуспешна заявка за търсене."); }
+            setStatus(engine.equals("bing") ? T.t("Bing: прегледай резултатите ръчно и добави подходящия линк.")
+                : T.t("Google: прегледай резултатите ръчно и добави директния линк на работодателя."));
+        } catch (Exception e) { toast(T.t("Неуспешна заявка за търсене.")); }
     }
 
     private void addCurrentUrl() {
         String url = browser.getUrl();
-        if (!isHttps(url)) { toast("Няма валидна HTTPS страница."); return; }
+        if (!isHttps(url)) { toast(T.t("Няма валидна HTTPS страница.")); return; }
         String previous = urlsInput.getText().toString().trim();
         if (Arrays.asList(previous.split("[\\s,;]+")).contains(url)) {
-            toast("Адресът вече е в списъка."); return;
+            toast(T.t("Адресът вече е в списъка.")); return;
         }
         if (previous.split("[\\s,;]+").length >= MAX_URLS) {
-            toast("Достигнати са " + MAX_URLS + " адреса."); return;
+            toast(T.t("Достигнати са ") + MAX_URLS + T.t(" адреса.")); return;
         }
         urlsInput.setText(previous.isEmpty() ? url : previous + "\n" + url);
-        setStatus("Добавен адрес. Защитените платформи се разглеждат само в HA.");
+        setStatus(T.t("Добавен адрес. Защитените платформи се разглеждат само в HA."));
     }
 
     private void showReport() {
-        if (siteResults.isEmpty()) { toast("Няма текущ отчет."); return; }
+        if (siteResults.isEmpty()) { toast(T.t("Няма текущ отчет.")); return; }
         int deferred = 0;
         StringBuilder report = new StringBuilder();
         for (int i = 0; i < siteResults.size(); i++) {
             SiteResult item = siteResults.get(i);
             if (item.status.startsWith("ОТЛОЖЕН") || item.status.startsWith("HA")) deferred++;
-            report.append(i + 1).append(". ").append(item.status).append("\n")
+            report.append(i + 1).append(". ").append(T.t(item.status)).append("\n")
                 .append(item.url).append("\n").append(item.reason).append("\n\n");
         }
         final int deferredCount = deferred;
@@ -817,11 +824,11 @@ public class MainActivity extends Activity implements Agent.Host {
         ScrollView scroll = new ScrollView(this);
         TextView content = text(report.toString(), 12, Color.DKGRAY);
         scroll.addView(content);
-        new AlertDialog.Builder(this).setTitle("JOB отчет · " + siteResults.size() + " сайта · " + deferredCount + " за HA")
+        new AlertDialog.Builder(this).setTitle(T.t("JOB отчет · ") + siteResults.size() + T.t(" сайта · ") + deferredCount + T.t(" за HA"))
             .setView(scroll)
-            .setPositiveButton("Resume HA · последователно", (dialog, which) -> resumeQueue())
-            .setNeutralButton("Избери сайт", (dialog, which) -> showSitePicker())
-            .setNegativeButton("Затвори", (dialog, which) -> { }).show();
+            .setPositiveButton(T.t("Resume HA · последователно"), (dialog, which) -> resumeQueue())
+            .setNeutralButton(T.t("Избери сайт"), (dialog, which) -> showSitePicker())
+            .setNegativeButton(T.t("Затвори"), (dialog, which) -> { }).show();
     }
 
     private void showSitePicker() {
@@ -833,10 +840,10 @@ public class MainActivity extends Activity implements Agent.Host {
             indices.add(i);
             choices.add(item.url + " · " + item.reason);
         }
-        if (indices.isEmpty()) { toast("Няма отложени сайтове."); return; }
-        new AlertDialog.Builder(this).setTitle("Resume HA за сайт")
+        if (indices.isEmpty()) { toast(T.t("Няма отложени сайтове.")); return; }
+        new AlertDialog.Builder(this).setTitle(T.t("Resume HA за сайт"))
             .setItems(choices.toArray(new String[0]), (dialog, which) -> startReview(indices.get(which)))
-            .setNegativeButton("Отказ", (dialog, which) -> { }).show();
+            .setNegativeButton(T.t("Отказ"), (dialog, which) -> { }).show();
     }
 
     private void resumeQueue() {
@@ -846,11 +853,11 @@ public class MainActivity extends Activity implements Agent.Host {
                 return;
             }
         }
-        toast("Всички отложени сайтове са обработени.");
+        toast(T.t("Всички отложени сайтове са обработени."));
     }
 
     private void startReview(int index) {
-        if (running) { toast("Спри активния обход преди Resume HA."); return; }
+        if (running) { toast(T.t("Спри активния обход преди Resume HA.")); return; }
         if (reviewingHA && currentReviewIndex >= 0 && currentReviewIndex < siteResults.size()) {
             SiteResult old = siteResults.get(currentReviewIndex);
             old.scrollY = browser.getScrollY();
@@ -864,7 +871,7 @@ public class MainActivity extends Activity implements Agent.Host {
         item.status = "HA · В ПРОЦЕС";
         saveReport();
         setStatus("Resume HA " + (index + 1) + "/" + siteResults.size() + " · " + item.reason +
-            ". Ръчен преглед. Няма автоматичен опит за извличане или преодоляване на блокировки.");
+            T.t(". Ръчен преглед. Няма автоматичен опит за извличане или преодоляване на блокировки."));
         // Explicit user action only, never an automated retry of a blocked source.
         browser.loadUrl(item.url);
         updateButtons();
@@ -875,7 +882,7 @@ public class MainActivity extends Activity implements Agent.Host {
         if (currentReviewIndex >= 0 && currentReviewIndex < siteResults.size()) {
             SiteResult done = siteResults.get(currentReviewIndex);
             done.status = "HA · РЪЧНО ПРЕГЛЕДАН";
-            done.reason = "Потвърдено от потребителя; без гаранция, че е налична обява";
+            done.reason = T.t("Потвърдено от потребителя; без гаранция, че е налична обява");
             saveReport();
         }
         reviewingHA = false;
@@ -902,7 +909,7 @@ public class MainActivity extends Activity implements Agent.Host {
         if (!reviewingHA || currentReviewIndex < 0) return;
         SiteResult item = siteResults.get(currentReviewIndex);
         item.status = "HA · РЪЧНО ПРЕГЛЕДАН";
-        item.reason = "Ръчно приключен преглед; резултатите не са гарантирани";
+        item.reason = T.t("Ръчно приключен преглед; резултатите не са гарантирани");
         item.scrollY = browser.getScrollY();
         saveReport();
     }
@@ -914,25 +921,25 @@ public class MainActivity extends Activity implements Agent.Host {
         sourceDenied = false;
         pageHandled = true;
         // We remain in HA for any remaining sources. No automatic retry of the denied host.
-        setStatus("Human assisted · Пропускам блокирания/трудния source. Продължавам по разрешения списък.");
+        setStatus(T.t("Human assisted · Пропускам блокирания/трудния source. Продължавам по разрешения списък."));
         openNext();
     }
 
     private void resumeAfterCaptcha() {
         if (!running || !captchaPaused) return;
         if (sourceDenied) {
-            setStatus("Отказаният source не може да бъде възобновен автоматично. Пропусни го или спри.");
+            setStatus(T.t("Отказаният source не може да бъде възобновен автоматично. Пропусни го или спри."));
             return;
         }
-        setStatus("Проверявам дали ръчната проверка е приключила…");
+        setStatus(T.t("Проверявам дали ръчната проверка е приключила…"));
         checkChallenge(isChallenge -> {
             if (!running) return;
             if (isChallenge) {
-                setStatus("Проверката още е активна. Продължи ръчно или спри.");
+                setStatus(T.t("Проверката още е активна. Продължи ръчно или спри."));
                 return;
             }
             if (!sameHost(activePage, browser.getUrl())) {
-                stop("Страницата се е пренасочила към друг домейн. Автоматизацията не продължава.");
+                stop(T.t("Страницата се е пренасочила към друг домейн. Автоматизацията не продължава."));
                 return;
             }
             captchaPaused = false;
@@ -940,7 +947,7 @@ public class MainActivity extends Activity implements Agent.Host {
             updateButtons();
             if (humanAssisted()) {
                 waitingHuman = true;
-                setStatus("Продължаваме в Human assisted. Натисни „Прочети“ или „Следваща“.");
+                setStatus(T.t("Продължаваме в Human assisted. Натисни „Прочети“ или „Следваща“."));
             } else inspect(true, true);
         });
     }
@@ -961,7 +968,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     private void checkCaptchaOnly() {
         checkChallenge(challenged -> {
-            if (running && challenged && !captchaPaused) pauseForHuman("Открита е CAPTCHA / проверка на достъпа.");
+            if (running && challenged && !captchaPaused) pauseForHuman(T.t("Открита е CAPTCHA / проверка на достъпа."));
         });
     }
 
@@ -991,7 +998,7 @@ public class MainActivity extends Activity implements Agent.Host {
     private void inspect(boolean automatic, boolean fromChallenge) {
         if (readInProgress || captchaPaused || (!automatic && running && !humanAssisted())) return;
         if (running && !sameHost(activePage, browser.getUrl())) {
-            pauseForHuman("Доменът се е променил."); return;
+            pauseForHuman(T.t("Доменът се е променил.")); return;
         }
         readInProgress = true;
         updateButtons();
@@ -1000,7 +1007,7 @@ public class MainActivity extends Activity implements Agent.Host {
             if (generation != navigationGeneration) { readInProgress = false; updateButtons(); return; }
             if (challenged) {
                 readInProgress = false;
-                pauseForHuman("Страницата изисква CAPTCHA / човешка проверка.");
+                pauseForHuman(T.t("Страницата изисква CAPTCHA / човешка проверка."));
                 return;
             }
             browser.evaluateJavascript(READ_JS, payload -> {
@@ -1013,8 +1020,8 @@ public class MainActivity extends Activity implements Agent.Host {
                     JSONObject job = new JSONObject(decoded);
                     processJob(job, automatic);
                 } catch (Exception e) {
-                    setStatus("Неуспешно прочитане на страницата. Няма записани лични данни.");
-                    if (automatic) deferCurrentSource("Невалиден отговор при четене на страницата");
+                    setStatus(T.t("Неуспешно прочитане на страницата. Няма записани лични данни."));
+                    if (automatic) deferCurrentSource(T.t("Невалиден отговор при четене на страницата"));
                 }
             });
         });
@@ -1031,9 +1038,9 @@ public class MainActivity extends Activity implements Agent.Host {
               Pattern.compile("(?i)\\b(apply|application|vacancy|job description|responsibilities|qualification|" +
                   "career opportunity|кандидатствай|изисквания)\\b").matcher(visible).find());
         if (!resemblesJob || !isHttps(job.optString("url"))) {
-            setStatus("Тази страница няма разпознаваема обява. " +
-                (automatic ? "Продължавам по списъка." : "Можеш да разгледаш ръчно."));
-            if (automatic) deferCurrentSource("Няма потвърдена индивидуална обява; нужен е ръчен преглед на списъка");
+            setStatus(T.t("Тази страница няма разпознаваема обява. ") +
+                (automatic ? T.t("Продължавам по списъка.") : T.t("Можеш да разгледаш ръчно.")));
+            if (automatic) deferCurrentSource(T.t("Няма потвърдена индивидуална обява; нужен е ръчен преглед на списъка"));
             return;
         }
         int score = score(title + " " + description);
@@ -1043,20 +1050,20 @@ public class MainActivity extends Activity implements Agent.Host {
         job.remove("visible");
         job.put("description", description.substring(0, Math.min(description.length(), 6000)));
         if (automatic) {
-            storeJob(job);
+            saved.store(job); collected++;
             markCompleteCurrent();
-            setStatus("Full speed · записано: " + title + " · " + score + "/100 (ключови думи)");
+            setStatus(T.t("Full speed · записано: ") + title + " · " + score + T.t("/100 (ключови думи)"));
             proceedAutomatically();
         } else {
             new AlertDialog.Builder(this)
                 .setTitle(title)
-                .setMessage("Фирма: " + job.optString("company", "непосочена") +
-                    "\nПредварително съвпадение: " + score + "/100 (само ключови думи; не е AI)" +
+                .setMessage(T.t("Фирма: ") + job.optString("company", T.t("непосочена")) +
+                    T.t("\nПредварително съвпадение: ") + score + T.t("/100 (само ключови думи; не е AI)") +
                     "\n\n" + description.substring(0, Math.min(description.length(), 600)))
-                .setNegativeButton("Пропусни", (d, w) -> setStatus("Обявата не е запазена."))
-                .setPositiveButton("Запази", (d, w) -> {
-                    storeJob(job);
-                    setStatus("Обявата е запазена локално: " + title);
+                .setNegativeButton(T.t("Пропусни"), (d, w) -> setStatus(T.t("Обявата не е запазена.")))
+                .setPositiveButton(T.t("Запази"), (d, w) -> {
+                    saved.store(job); collected++;
+                    setStatus(T.t("Обявата е запазена локално: ") + title);
                 }).show();
         }
     }
@@ -1074,50 +1081,6 @@ public class MainActivity extends Activity implements Agent.Host {
         schedule(this::openNext, Math.max(MIN_INTERVAL_MS, intervalMs));
     }
 
-    private JSONArray loadJobs() {
-        try { return new JSONArray(getPreferences(MODE_PRIVATE).getString(STORAGE, "[]")); }
-        catch (JSONException ex) { return new JSONArray(); }
-    }
-
-    private void storeJob(JSONObject job) {
-        JSONArray old = loadJobs();
-        JSONArray data = new JSONArray();
-        data.put(job);
-        String url = job.optString("url");
-        for (int i = 0; i < old.length() && data.length() < MAX_JOBS; i++) {
-            JSONObject item = old.optJSONObject(i);
-            if (item != null && !url.equals(item.optString("url"))) data.put(item);
-        }
-        getPreferences(MODE_PRIVATE).edit().putString(STORAGE, data.toString()).apply();
-        collected++;
-    }
-
-    private void showSaved() {
-        JSONArray data = loadJobs();
-        if (data.length() == 0) { toast("Още няма запазени обяви."); return; }
-        String[] labels = new String[data.length()];
-        for (int i = 0; i < data.length(); i++) {
-            JSONObject j = data.optJSONObject(i);
-            labels[i] = (j == null ? "?" : j.optString("title", "Без заглавие") + " · " +
-                j.optString("company") + " · " + j.optInt("score") + "/100");
-        }
-        new AlertDialog.Builder(this).setTitle("Запазени обяви · " + data.length())
-            .setItems(labels, (d, which) -> {
-                JSONObject j = data.optJSONObject(which);
-                if (j != null && isHttps(j.optString("url"))) openManual(j.optString("url"));
-            }).setPositiveButton("Затвори", (d, w) -> { }).show();
-    }
-
-    private void exportSaved() {
-        JSONArray saved = loadJobs();
-        if (saved.length() == 0) { toast("Няма данни за споделяне."); return; }
-        Intent send = new Intent(Intent.ACTION_SEND);
-        send.setType("application/json");
-        send.putExtra(Intent.EXTRA_SUBJECT, "JOB Mobile Collector · local jobs");
-        send.putExtra(Intent.EXTRA_TEXT, saved.toString());
-        startActivity(Intent.createChooser(send, "Експортирай обявите"));
-    }
-
     private void handleShare(Intent intent) {
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
         String incoming = intent.getStringExtra(Intent.EXTRA_TEXT);
@@ -1126,13 +1089,13 @@ public class MainActivity extends Activity implements Agent.Host {
         if (m.find() && isHttps(m.group())) {
             sharedAddress = m.group();
             openManual(sharedAddress);
-            setStatus("Отворих споделената обява. Зеленият бутон долу я оценява.");
+            setStatus(T.t("Отворих споделената обява. Зеленият бутон долу я оценява."));
         }
     }
 
     // ------------------------------------------------------------ live agent
     private void toggleAgent() {
-        if (running || quick.running()) { toast("Първо спри търсенето с ■."); return; }
+        if (running || quick.running()) { toast(T.t("Първо спри търсенето с ■.")); return; }
         reviewingHA = false;
         fromResults = onResults = false;
         shownPage = RESULTS_URL;   // from now on "JOB" means what the agent reads
@@ -1158,11 +1121,11 @@ public class MainActivity extends Activity implements Agent.Host {
 
     @Override public void stateChanged() {
         boolean working = agent.active() && !agent.paused();
-        Look.caption(agentButton, working ? "❚❚" : "▶", working ? "Пауза" : agent.active() ? "Продължи" : "Агент");
-        agentButton.setContentDescription(working ? "Пауза" : agent.active() ? "Продължи" : "Старт на ИИ агента");
+        Look.caption(agentButton, working ? "❚❚" : "▶", working ? T.t("Пауза") : agent.active() ? T.t("Продължи") : T.t("Агент"));
+        agentButton.setContentDescription(working ? T.t("Пауза") : agent.active() ? T.t("Продължи") : T.t("Старт на ИИ агента"));
         int keepOn = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         if (working || quick.running()) getWindow().addFlags(keepOn); else if (!running) getWindow().clearFlags(keepOn);
-        Look.caption(quickButton, quick.running() ? "…" : "⚡", quick.running() ? "Търся" : "Търси");
+        Look.caption(quickButton, quick.running() ? "…" : "⚡", quick.running() ? T.t("Търся") : T.t("Търси"));
         updateButtons();
     }
 
@@ -1185,12 +1148,12 @@ public class MainActivity extends Activity implements Agent.Host {
     void showResults(String note) {
         try {
             page("results.html", new JSONObject().put("note", note.isEmpty() ? agent.report() : note).put("profile", profile().name).put("jobs", agent.results()), RESULTS_URL);
-        } catch (Exception e) { toast("Не мога да покажа резултатите."); }
+        } catch (Exception e) { toast(T.t("Не мога да покажа резултатите.")); }
     }
 
     /** Shows one of our own pages with its data. */
     void page(String name, JSONObject data, String address) throws java.io.IOException {
-        String html = asset(name);
+        String html = T.page(asset(name));
         int from = html.indexOf("/*DATA*/"), to = html.indexOf("/*END*/");
         setPanel(false);
         fromResults = onResults = true;
@@ -1205,6 +1168,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     // ------------------------------------------------------------ profiles
     private final ProfileScreens profileScreens = new ProfileScreens(this);
+    private final Saved saved = new Saved(this);
 
     ArrayList<Profile> profiles() { return new ArrayList<>(Profile.parse(prefs().getString(PROFILES, "[]"))); }
 
@@ -1220,17 +1184,17 @@ public class MainActivity extends Activity implements Agent.Host {
     }
 
     private void askForResults() {
-        if (running) { toast("Първо спри обхода с ■."); return; }
+        if (running) { toast(T.t("Първо спри обхода с ■.")); return; }
         if (!agent.active() && quick.any() && !shownPage.equals(RESULTS_URL)) { quick.show(""); return; }
-        if (agent.results().length() == 0) { toast("Още няма прочетени обяви. Натисни ⚡."); return; }
-        if (agent.active()) agent.stop("Спрях, за да покажа резултатите. ▶ продължава с останалите.");
+        if (agent.results().length() == 0) { toast(T.t("Още няма прочетени обяви. Натисни ⚡.")); return; }
+        if (agent.active()) agent.stop(T.t("Спрях, за да покажа резултатите. ▶ продължава с останалите."));
         showResults("");
     }
 
     @Override protected void onStop() {
         super.onStop();
         android.webkit.CookieManager.getInstance().flush(); // a sign-in made by the person survives a restart
-        if (agent.active() && !agent.paused()) { pausedByBackground = true; agent.pause("Пауза, докато приложението е на заден план."); }
+        if (agent.active() && !agent.paused()) { pausedByBackground = true; agent.pause(T.t("Пауза, докато приложението е на заден план.")); }
     }
 
     @Override protected void onStart() {
@@ -1242,15 +1206,15 @@ public class MainActivity extends Activity implements Agent.Host {
     @Override public void onBackPressed() {
         if (panel != null && panel.getVisibility() == View.VISIBLE) { setPanel(false); return; }
         if (running || (agent.active() && !agent.paused())) {
-            new AlertDialog.Builder(this).setMessage("Сканирането е активно. Спри го?")
-                .setPositiveButton("Стоп", (d,w) -> stop("Спряно от теб."))
-                .setNegativeButton("Остани", (d,w) -> { }).show();
+            new AlertDialog.Builder(this).setMessage(T.t("Сканирането е активно. Спри го?"))
+                .setPositiveButton(T.t("Стоп"), (d,w) -> stop(T.t("Спряно от теб.")))
+                .setNegativeButton(T.t("Остани"), (d,w) -> { }).show();
         } else if (fromResults && !onResults) lastPage();
         else if (!onResults && browser.canGoBack()) browser.goBack();
         else super.onBackPressed();
     }
     @Override protected void onDestroy() {
-        stop("Затворено.");
+        stop(T.t("Затворено."));
         agent.shutdown();
         quick.close();
         browser.destroy();
