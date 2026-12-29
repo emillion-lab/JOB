@@ -47,7 +47,7 @@ final class QuickSearch {
     private void save(JSONObject all) throws IOException {
         File next = new File(file.getPath() + ".new");
         try (FileOutputStream out = new FileOutputStream(next)) { out.write(all.toString().getBytes(StandardCharsets.UTF_8)); }
-        if (!next.renameTo(file)) throw new IOException("не мога да запиша резултатите");
+        if (!next.renameTo(file)) throw new IOException(T.t("не мога да запиша резултатите"));
     }
 
     private static final class Source { String name; int read, kept; String error = ""; }
@@ -70,7 +70,7 @@ final class QuickSearch {
         List<JSONObject> mine = new ArrayList<>();
         for (int i = 0; i < list.length(); i++) if (Feeds.serves(list.getJSONObject(i), filter)) mine.add(list.getJSONObject(i));
         final int count = mine.size();
-        progress.say("Чета " + count + " източника…");
+        progress.say(T.t("Чета ") + count + T.t(" източника…"));
         for (final JSONObject feed : mine) {
             final Source s = new Source();
             s.name = feed.optString("name");
@@ -96,9 +96,9 @@ final class QuickSearch {
                         return true;
                     });
                 // Throwable: a careless pattern in the live source list may overflow the stack; that must cost one source, not the app.
-                } catch (Throwable e) { s.error = e instanceof IOException && e.getMessage() != null ? e.getMessage() : "неочакван вид на отговора"; }
+                } catch (Throwable e) { s.error = e instanceof IOException && e.getMessage() != null ? e.getMessage() : T.t("неочакван вид на отговора"); }
                 if (!s.error.isEmpty()) progress.say(s.name + ": " + s.error);
-                synchronized (done) { done[0]++; progress.say("Източници " + done[0] + " от " + count + " · прочетени " + total[0] + " · подходящи " + kept.size()); }
+                synchronized (done) { done[0]++; progress.say(T.t("Източници ") + done[0] + T.t(" от ") + count + T.t(" · прочетени ") + total[0] + T.t(" · подходящи ") + kept.size()); }
             });
         }
         pool.shutdown();
@@ -233,7 +233,7 @@ final class QuickSearch {
         open.removeIf(o -> perCompany.merge(core(o.optString("company")), 1, Integer::sum) > 2 && !o.optString("company").isEmpty());
         int good = 0, failed = 0;
         for (int i = 0; i < Math.min(most, open.size()) && !progress.stopped(); i++) {
-            progress.say("ИИ чете " + (i + 1) + " от " + Math.min(most, open.size()) + ": " + open.get(i).optString("title"));
+            progress.say(T.t("ИИ чете ") + (i + 1) + T.t(" от ") + Math.min(most, open.size()) + ": " + open.get(i).optString("title"));
             try { judge(open.get(i)); failed = 0; }
             catch (Ai.Failure e) { if (e.dayLimit) throw e; if (++failed >= 2) throw e; continue; }
             catch (JSONException | IOException e) { if (++failed >= 3) throw e; continue; }
