@@ -46,6 +46,26 @@ PY
   step "tap $1 at: $xy"
   [ -n "$xy" ] && [ "$xy" != None ] && adb shell input tap $xy
 }
+# The emulator speaks English, so the app starts in English: not one Bulgarian word in the bar and the menu.
+# Then the switch in the menu turns it to Bulgarian, and everything below looks for the Bulgarian texts.
+ENGLISH=no
+for try in 1 2 3; do
+tap "Panel"; sleep 2
+rm -f "$OUT/english.xml"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/english.xml" >/dev/null 2>&1
+ENGLISH=$(python3 - "$OUT/english.xml" <<'PY'
+import re, sys
+try: s = open(sys.argv[1], encoding='utf-8').read().split('class="android.webkit.WebView"')[0]
+except OSError: s = ''
+texts = [t.replace('ИИ + ITSM', '') for t in re.findall(r'(?:text|content-desc)="([^"]+)"', s)]
+left = [t for t in texts if re.search('[А-Яа-я]', t) and 'Език / Language' not in t and 'Натисни за' not in t]
+names = ['Profiles', 'My CV', 'Rate the open job', 'Search everywhere', 'Results', 'Old manual tools']
+print('ok' if not left and all(n in texts for n in names) else 'left %s texts %s' % (left, len(texts)))
+PY
+)
+[ "$ENGLISH" = ok ] && break; tap "Panel"; sleep 3      # closed again, or never open: once more
+done
+step "English menu: $ENGLISH"
+tap "Език / Language"; sleep 2; tap "Български"; sleep 6
 # The quick search: all sources, the page with the list, then the morning check by force.
 tap "Търси навсякъде"
 for i in $(seq 130); do sleep 6; grep -q "found done" "$OUT/agent.log" && break; done
@@ -81,11 +101,11 @@ MENU=$(python3 - "$OUT/menu.xml" "$(adb shell wm density | grep -o '[0-9]*' | ta
 import re, sys
 try: s = open(sys.argv[1], encoding='utf-8').read().split('class="android.webkit.WebView"')[0]
 except OSError: s = ''
-names = ['Профили', 'Моето CV', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Настолен изглед', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
+names = ['Профили', 'Моето CV', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Настолен изглед', 'Език / Language', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
 bad = [n for n in names if '"' + n + '"' not in s and not (n.startswith('Старт') and '"Продължи"' in s)]
 sizes = [round((int(b) - int(a)) * 160 / int(sys.argv[2])) for a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)]
 sizes = sizes[1:]   # the first is the status line, not a button
-print('ok' if not bad and len(sizes) >= 12 and min(sizes) >= 48 else 'missing %s sizes %s' % (bad, sizes))
+print('ok' if not bad and len(sizes) >= 13 and min(sizes) >= 48 else 'missing %s sizes %s' % (bad, sizes))
 PY
 )
 [ "$MENU" = ok ] && break; sleep 4
@@ -115,10 +135,10 @@ if ! adb shell echo yes >/dev/null 2>&1; then
   READ=$(grep -c "verdict {" "$OUT/agent.log"); STARTS=$(grep -c "Зареждам сайтовете" "$OUT/agent.log")
   step "the emulator died; read $READ, starts $STARTS, results $RESULTS"
   grep -q "Process: $PKG" "$OUT/crash.log" && exit 1
-  [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$MENU" = ok ] && exit 0
+  [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] && exit 0
   exit 1
 fi
-[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] || exit 1
+[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] || exit 1
 grep -q "daily check: new" "$OUT/agent.log" || { echo "the morning check did not run"; exit 1; }
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
