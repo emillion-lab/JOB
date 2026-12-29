@@ -49,7 +49,15 @@ final class Language {
     private static final Map<String, Pattern> NAMES = new HashMap<>();
     static { for (String[] l : ALL) NAMES.put(l[0], Pattern.compile("(?iu)(?<!\\p{L})(" + l[2] + ")(?!\\p{L})")); }
 
-    static String bg(String code) { for (String[] l : ALL) if (l[0].equals(code)) return l[1]; return code; }
+    /** The name of a language in the language of the app; the first alias is the English one. */
+    static String name(String code) {
+        for (String[] l : ALL) if (l[0].equals(code)) {
+            if (!T.english()) return l[1];
+            String en = l[2].split("\\|")[0];
+            return Character.toUpperCase(en.charAt(0)) + en.substring(1);
+        }
+        return code;
+    }
 
     /** Codes of the languages written in a profile, such as "български, английски C1". */
     static Set<String> codes(String text) {
