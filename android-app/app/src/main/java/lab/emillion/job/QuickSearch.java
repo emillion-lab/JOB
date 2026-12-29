@@ -66,7 +66,7 @@ final class QuickSearch {
         final List<Source> sources = Collections.synchronizedList(new ArrayList<>());
         final List<JSONObject> kept = Collections.synchronizedList(new ArrayList<>()), hidden = Collections.synchronizedList(new ArrayList<>());
         final int[] total = {0}, done = {0};
-        ExecutorService pool = Executors.newFixedThreadPool(5);
+        ExecutorService pool = Executors.newFixedThreadPool(8);
         List<JSONObject> mine = new ArrayList<>();
         for (int i = 0; i < list.length(); i++) if (Feeds.serves(list.getJSONObject(i), filter)) mine.add(list.getJSONObject(i));
         final int count = mine.size();
@@ -126,7 +126,7 @@ final class QuickSearch {
                 all.add(ad.put("foundAt", now).put("fresh", true).put("tag", Places.tag(ad.optString("place"))).put("seenAt", new JSONArray().put(source(ad))));
                 fresh++;
             }
-            all.sort((a, b) -> Long.compare(b.optLong("date", b.optLong("foundAt")), a.optLong("date", a.optLong("foundAt"))));
+            all.sort((a, b) -> Long.compare(when(b), when(a)));
             JSONArray jobs = new JSONArray(), out = new JSONArray(), report = new JSONArray();
             for (JSONObject o : all) if (jobs.length() < KEEP || !o.optString("mark").isEmpty()) jobs.put(o);
             Map<String, Boolean> once = new HashMap<>();
@@ -139,6 +139,8 @@ final class QuickSearch {
             return fresh;
         }
     }
+
+    private static long when(JSONObject o) { return o.optLong("date") > 0 ? o.optLong("date") : o.optLong("foundAt"); }
 
     private String wish() { return Integer.toHexString((who.words + "|" + who.exclude + "|" + who.places + "|" + who.languages + "|" + who.days).hashCode()); }
 
@@ -164,12 +166,12 @@ final class QuickSearch {
         }
         for (String w : core(a.optString("company")).split(" ")) if (w.length() > 2 && !COMMON.contains(" " + w + " ") && (" " + core(b.optString("company")) + " ").contains(" " + w + " ")) return true;
         // Some boards put their own name where the employer should stand; a long equal title is then enough.
-        boolean unnamed = (BOARDS + " ").contains(" " + core(a.optString("company")) + " ") || (BOARDS + " ").contains(" " + core(b.optString("company")) + " ") || a.optString("company").isEmpty() || b.optString("company").isEmpty();
+        boolean unnamed = BOARDS.contains("|" + core(a.optString("company")) + "|") || BOARDS.contains("|" + core(b.optString("company")) + "|") || a.optString("company").isEmpty() || b.optString("company").isEmpty();
         return unnamed && t.split(" ").length >= 4;
     }
 
     private static final String COMMON = " bank group gmbh the and services service international global switzerland schweiz suisse luxembourg bulgaria careers jobs www com holding europe company ltd limited inc llc ag sa solutions consulting association college management ";
-    private static final String BOARDS = " jobup | jobcloud ag | jobup ch | jobs ch | jobgether | xing | randstad medium priority ";
+    private static final String BOARDS = "|jobup|jobcloud ag|jobup ch|jobs ch|jobgether|xing|randstad medium priority|";
 
     static String core(String s) {
         return (" " + s.toLowerCase(java.util.Locale.ROOT).replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("é", "e").replace("è", "e").replace("ß", "ss") + " ")
@@ -186,7 +188,7 @@ final class QuickSearch {
         for (int i = 0; i < at.length(); i++) known |= at.optString(i).equals(source(also));
         if (!known && at.length() < 6) at.put(source(also));
         if (also.optString("text").length() > have.optString("text").length() + 200) have.put("text", also.optString("text"));
-        if (board(have) && !board(also)) have.put("url", also.optString("url")).put("via", also.optString("via")).put("feed", also.optString("feed")).remove("listOnly");
+        if (!board(also) && (board(have) || have.optString("url").contains("//freehire.me/") && !also.optString("url").contains("//freehire.me/"))) have.put("url", also.optString("url")).put("via", also.optString("via")).put("feed", also.optString("feed")).remove("listOnly");
     }
 
     /** True when the link leads to a job board, so the employer's own page still has to be found. */
