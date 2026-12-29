@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:22:53.485Z",
+  "generatedAt": "2026-12-29T13:35:20.249Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 847,
+      "collected": 831,
       "status": "ok"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 692,
+      "collected": 694,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "source": "ashby",
-      "collected": 347,
+      "collected": 348,
       "status": "ok"
     },
     {
@@ -133,24 +133,23 @@
       "status": "ok"
     }
   ],
-  "totalCollected": 1821,
-  "totalBeforeLanguageFilter": 2564,
+  "totalCollected": 1799,
+  "totalBeforeLanguageFilter": 2557,
   "byLanguage": {
-    "en": 1721,
-    "de": 627,
-    "unknown": 100,
-    "fr": 58,
-    "no": 57,
-    "it": 1
+    "en": 1700,
+    "de": 656,
+    "unknown": 99,
+    "fr": 54,
+    "no": 48
   },
-  "totalScored": 34,
-  "llmScored": 9,
+  "totalScored": 29,
+  "llmScored": 3,
   "llm": {
     "provider": "openai",
-    "batches": 2,
+    "batches": 1,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 9,
+    "sentToModel": 3,
     "floor": 40
   },
   "totalMatched": 6,
