@@ -1,6 +1,6 @@
 # JOB Android
 
-Current version 0.7: two ways of searching, one profile.
+Current version 0.8: two ways of searching, one profile.
 
 - **⚡ Quick search** reads all sources in `app/src/main/assets/feeds.json` at once (2 to 4 minutes), filters by the profile and shows one list. The app loads this file live from the `main` branch, so a source can be added or repaired without a new APK; the copy in the APK is the fallback. Only public feeds, APIs and pages whose rules allow it are listed. LinkedIn, jobs.ch, jobup.ch, Indeed and Talent.com forbid automation and stay manual.
 - **▶ Agent** opens allowed sites in the visible browser and lets the AI read them one by one.
@@ -12,6 +12,7 @@ Current version 0.7: two ways of searching, one profile.
 | `JobFilter`, `Language`, `Places` | words to search and to exclude, language of the advertisement and languages it demands, places |
 | `QuickSearch` | runs the sources, joins duplicates, remembers results per profile |
 | `Found`, `found.html` | the ⚡ button and its page |
+| `Look` | buttons: at least 48dp high, never cut, a menu line says what it does |
 | `Ai` | the free model: judges an advertisement, turns a CV into a profile |
 | `CvReader`, `CvText`, `cv.html` | words of a PDF (pdf.js, downloaded in CI and checked by SHA-256), .docx or text CV, read on the phone |
 
