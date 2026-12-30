@@ -22,10 +22,19 @@ final class Ai {
     private static final String QUICK = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
     private static final int OTHER_TRADE = 1;      // role_fit from 0 to 10
 
+    /** dayLimit: no further question makes sense now, because the free allowance or the person's own key has ended. */
     static final class Failure extends IOException {
-        final boolean dayLimit;
-        Failure(String m, boolean dayLimit) { super(m); this.dayLimit = dayLimit; }
+        final boolean dayLimit, own;
+        Failure(String m, boolean dayLimit) { this(m, dayLimit, false); }
+        Failure(String m, boolean dayLimit, boolean own) { super(m); this.dayLimit = dayLimit; this.own = own; }
+        /** What to tell the person: the free AI ended (the caller knows what happens next) or their own key did. */
+        String say(String free) { return own ? getMessage() : free; }
     }
+
+    private static volatile String spentDay = "";    // the free allowance starts again at 00:00 UTC
+    private static String today() { return java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString(); }
+    /** The person's own AI, when it is its turn; otherwise null. */
+    private static OwnKey own() { OwnKey k = OwnKey.mine(); return k != null && (!k.freeFirst || spentDay.equals(today())) ? k : null; }
 
     static JSONObject ask(String system, String user) throws Exception { return ask("", system, user); }
 
@@ -36,8 +45,17 @@ final class Ai {
             .put(new JSONObject().put("role", "user").put("content", user)));
         Exception last = null;
         for (int attempt = 0; attempt < 2; attempt++) {
-            try { return AgentRules.firstJson(post(body.toString())); }
-            catch (Failure e) { if (e.dayLimit) throw e; last = e; }
+            OwnKey own = own();
+            try { return AgentRules.firstJson(own == null ? post(body.toString()) : own.complete(model.equals(QUICK) ? own.second : own.model, system, user)); }
+            catch (OwnKey.Refusal e) {
+                if (e.code.equals("bad_key") || e.code.equals("no_credit")) throw new Failure(OwnKeyScreen.why(e.code), true, true);
+                last = new Failure(T.t("ИИ ") + e.code, false, true);
+            }
+            catch (Failure e) {
+                if (e.dayLimit && OwnKey.mine() != null) { spentDay = today(); attempt--; continue; }   // from here on the own key
+                if (e.dayLimit) throw e;
+                last = e;
+            }
             catch (JSONException | IOException e) { last = e; }
             Thread.sleep(attempt == 0 && last instanceof Failure ? 20000 : 2000);
         }
@@ -52,17 +70,17 @@ final class Ai {
             c.setRequestProperty("Content-Type", "application/json");
             c.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
             int code = c.getResponseCode();
-            String text = slurp(code < 400 ? c.getInputStream() : c.getErrorStream());
+            String text = slurp(code < 400 ? c.getInputStream() : c.getErrorStream(), 200000);
             if (code >= 400) throw new Failure(T.t("ИИ ") + code, text.contains("daily_limit") || text.contains("free_allocation_used"));
             return new JSONObject(text).optString("text");
         } finally { c.disconnect(); }
     }
 
-    private static String slurp(InputStream in) throws IOException {
+    static String slurp(InputStream in, int most) throws IOException {
         if (in == null) return "";
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buffer = new byte[8192];
-        for (int n; (n = in.read(buffer)) > 0 && out.size() < 200000; ) out.write(buffer, 0, n);
+        for (int n; (n = in.read(buffer)) > 0 && out.size() < most; ) out.write(buffer, 0, n);
         return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 
@@ -98,6 +116,11 @@ final class Ai {
     /** Two models read every advertisement; only another trade altogether is dropped by the quick one alone. "calls" says how many questions it took. */
     static JSONObject judge(JSONObject ad, Profile who) throws Exception {
         String rules = adRules(who), text = adText(ad);
+        if (own() != null) {     // every question is paid for: the second model only confirms a "no"
+            JSONObject one = AgentRules.verdict(ask(rules, text), ad.optString("text"), who).put("calls", 1);
+            if (one.optInt("score") >= 45 || one.optInt("role") <= OTHER_TRADE) return one;
+            return AgentRules.together(AgentRules.verdict(ask(QUICK, rules, text), ad.optString("text"), who), one).put("calls", 2);
+        }
         JSONObject first = null;
         try {
             first = AgentRules.verdict(ask(QUICK, rules, text), ad.optString("text"), who);
