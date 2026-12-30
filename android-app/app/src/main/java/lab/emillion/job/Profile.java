@@ -30,14 +30,14 @@ final class Profile {
         p.name = "ИИ + ITSM";
         p.goal = "Старша роля, която съчетава ИИ (LLM инструменти, автоматизация, внедряване на ИИ, AI operations) с управление на ИТ услуги, " +
             "service delivery, операции или трансформация.\nМясто: София или дистанционно от България, над 4000 евро нето на месец; " +
-            "или Швейцария с преместване, над 6500 евро нето на месец.\nУправление на ИТ услуги без ИИ също е добре. ИИ е предимство, не условие.\n" +
+            "или Швейцария, Люксембург или Осло с преместване, над 6500 евро нето на месец.\nУправление на ИТ услуги без ИИ също е добре. ИИ е предимство, не условие.\n" +
             "Не искам: програмиране, data science, продажби, младши роли.";
         p.about = "Над 20 години управление на ИТ услуги в големи компании (HP, DXC, IBM). ITIL, PRINCE2, ServiceNow, Jira. Инциденти, проблеми, " +
             "промени, SLA, доставчици, ескалации, отчети. Води около 45 проекта с ИИ, като насочва ИИ, без сам да програмира.";
         p.languages = "български, английски, чешки";
         p.words = MAIN_WORDS;
         p.exclude = MAIN_EXCLUDE;
-        p.places = "Sofia, Bulgaria\nSwitzerland\nLuxembourg\nдистанционно";
+        p.places = "Sofia, Bulgaria\nSwitzerland\nLuxembourg\nOslo, Norway\nдистанционно";
         return p;
     }
 
@@ -62,6 +62,11 @@ final class Profile {
             p.exclude = MAIN_EXCLUDE;
             if (p.words.trim().equals(OLD_WORDS)) p.words = MAIN_WORDS;
             if (p.places.trim().equals("Sofia, Bulgaria\nSwitzerland")) p.places = main().places;
+        }
+        // The first profile still on the places of 0.12: add Oslo. Edited texts stay as they are.
+        if (p.id.equals(MAIN) && p.places.trim().equals("Sofia, Bulgaria\nSwitzerland\nLuxembourg\nдистанционно")) {
+            p.places = main().places;
+            p.goal = p.goal.replace("или Швейцария с преместване,", "или Швейцария, Люксембург или Осло с преместване,");
         }
         p.sites = o.optString("sites"); p.standardSites = o.optBoolean("standardSites", true);
         return p;
@@ -103,7 +108,7 @@ final class Profile {
         "germany|deutschland|германия|berlin|берлин|munich|мюнхен", "austria|австрия|vienna|виена", "netherlands|нидерландия|холандия|amsterdam|амстердам",
         "ireland|ирландия|dublin", "united-kingdom|великобритания|англия|london|лондон", "spain|испания", "greece|гърция", "romania|румъния",
         "luxembourg|люксембург", "czech-republic|czechia|чехия|prague|прага",
-        "france|франция", "italy|италия", "belgium|белгия", "poland|полша", "portugal|португалия"};
+        "norway|норвегия|oslo|осло", "france|франция", "italy|италия", "belgium|белгия", "poland|полша", "portugal|португалия"};
 
     List<String> countries() {
         List<String> out = new ArrayList<>();
