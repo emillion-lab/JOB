@@ -199,7 +199,7 @@ final class ProfileScreens {
             org.json.JSONObject found = null;
             String error = T.t("ИИ не отговори. Опитай пак или попълни на ръка.");
             try { found = Ai.profileFromCv(cv); }
-            catch (Ai.Failure e) { if (e.dayLimit) error = T.t("Безплатният ИИ е изчерпан за днес. Попълни на ръка или опитай утре."); }
+            catch (Ai.Failure e) { if (e.dayLimit) error = e.say(T.t("Безплатният ИИ е изчерпан за днес. Попълни на ръка или опитай утре.")); }
             catch (Exception ignored) { }
             final org.json.JSONObject o = found;
             final String why = error;
