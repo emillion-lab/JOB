@@ -357,7 +357,7 @@ final class Agent {
                 js("window.__jobOld=true", ignored -> load.run());
                 later(step, 1000, load);
                 later(step, 45000, () -> skip(where + T.t(": зарежда твърде дълго")));
-                later(step, 2500, () -> settle(step, 0));
+                later(step, workday ? 1200 : 2500, () -> settle(step, 0));
             });
         });
     }
@@ -404,7 +404,7 @@ final class Agent {
             // One extra beat, then drop the load timeout and work with the page.
             final int work = ++run;
             later(work, 3500, () -> js("window.__jobCookies||''", c -> { if (c != null && c.length() > 4) Log.i("JOBAgent", "cookies: " + c); }));
-            later(work, 900, () -> { if (current.kind.equals("listing")) choose(work, 0); else study(work); });
+            later(work, workday ? 400 : 900, () -> { if (current.kind.equals("listing")) choose(work, 0); else study(work); });
         });
     }
 
@@ -561,15 +561,15 @@ final class Agent {
             if (v.optString("verdict").equals("yes")) site(page.site)[4]++;
             if (v.optString("verdict").equals("yes")) good++; else if (v.optString("verdict").equals("maybe")) maybe++;
             show(ad, v);
-            later(step, v.optString("verdict").equals("no") ? (workday ? 2000 : 3500) : 6000, this::next);
+            later(step, v.optString("verdict").equals("no") ? (workday ? 2000 : 3500) : workday ? 4000 : 6000, this::next);
         });
     }
 
     /** Why the language of an advertisement rules it out, or "" when it does not. */
     private static String foreign(JobFilter filter, String title, String text) {
         if (filter.languages.isEmpty()) return "";
-        String written = Language.detect(title, text);
-        if (!written.isEmpty() && !filter.languages.contains(written)) return T.t("Обявата е на ") + Language.name(written);
+        String written = Language.foreign(title, text, filter.languages);
+        if (!written.isEmpty()) return T.t("Обявата е на ") + Language.name(written);
         Language.Demand d = Language.demanded(title, text, filter.languages);
         return d == null ? "" : T.t("Иска ") + Language.name(d.code) + T.t(": „") + d.quote + T.t("“");
     }
