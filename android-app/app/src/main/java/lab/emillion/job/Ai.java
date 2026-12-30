@@ -18,9 +18,9 @@ final class Ai {
     private static final String ADDRESS = "https://ai-workshop.mihov-emil.workers.dev/api/complete";
 
     // Measured on real advertisements on 2026-12-30: 3 to 12 seconds against 10 to 27 for the default model (GPT-OSS 120B),
-    // and it never called hopeless what the default one found worth a look. It is too generous, so it only sieves.
+    // but the two disagree now and then, so a "no" needs both of them.
     private static final String QUICK = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-    private static final int HOPELESS = 35;
+    private static final int OTHER_TRADE = 1;      // role_fit from 0 to 10
 
     static final class Failure extends IOException {
         final boolean dayLimit;
@@ -95,15 +95,17 @@ final class Ai {
             "\nLocation data: " + ad.optString("place") + "\nPay data: " + ad.optString("pay") + "\n" + ad.optString("text") + "\n</advertisement>";
     }
 
-    /** The quick model rejects what clearly does not fit; everything else gets the careful reading. "calls" says how many questions it took. */
+    /** Two models read every advertisement; only another trade altogether is dropped by the quick one alone. "calls" says how many questions it took. */
     static JSONObject judge(JSONObject ad, Profile who) throws Exception {
         String rules = adRules(who), text = adText(ad);
+        JSONObject first = null;
         try {
-            JSONObject first = AgentRules.verdict(ask(QUICK, rules, text), ad.optString("text"), who);
-            if (first.optInt("score") < HOPELESS) return first.put("calls", 1);
+            first = AgentRules.verdict(ask(QUICK, rules, text), ad.optString("text"), who);
+            if (first.optInt("role") <= OTHER_TRADE) return first.put("calls", 1);
         } catch (Failure e) { if (e.dayLimit) throw e; }
         catch (JSONException | IOException ignored) { }   // the careful model decides alone
-        return AgentRules.verdict(ask(rules, text), ad.optString("text"), who).put("calls", 2);
+        JSONObject second = AgentRules.verdict(ask(rules, text), ad.optString("text"), who);
+        return (first == null ? second : AgentRules.together(first, second)).put("calls", 2);
     }
 
     // ------------------------------------------------------------ a profile out of a CV
