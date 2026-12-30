@@ -74,7 +74,7 @@ const LANGS = [
         ["ja", "японски", "japanese|японск\\p{L}*", ""],
         ["he", "иврит", "hebrew|иврит", ""],
 ].map(([code, name, called, little]) => ({ code, name, called, re: rx(`(?<!\\p{L})(${called})(?!\\p{L})`), little: little ? little.split(' ') : [] }));
-export const languageName = code => LANGS.find(l => l.code === code)?.name || code;
+export const languageName = (code, english) => { const l = LANGS.find(x => x.code === code); return !l ? code : english ? l.called[0].toUpperCase() + l.called.split('|')[0].slice(1) : l.name; };
 export const languageCodes = text => LANGS.filter(l => l.re.test(text)).map(l => l.code);
 const GERMAN_TITLE = rx("(?<!\\p{L})(leiter|leiterin|leitung|mitarbeiter\\p{L}*|projektleiter\\p{L}*|teamleiter\\p{L}*|fach\\p{L}+|sachbearbeiter\\p{L}*|" +
         "verkäufer\\p{L}*|berater|beraterin|entwickler\\p{L}*|kaufm\\p{L}+|stellvertret\\p{L}*|für|und|\\p{L}+(spezialist|verantwortliche?r?|techniker|ingenieur)(in|:in|\\*in)?|praktikum|werkstudent\\p{L}*)(?!\\p{L})");
@@ -167,7 +167,7 @@ export function check(who, job, now = Date.now()) {
   const own = languageCodes(who.languages);
   if (own.length) {
     const other = foreign(job.title, job.text || '', own) || demanded(job.title, job.text || '', own);
-    if (other) return { why: 'language', detail: languageName(other), rank };
+    if (other) return { why: 'language', detail: other, rank };
   }
   return { why: '', rank };
 }
@@ -250,7 +250,7 @@ export function verdict(ai, job, who) {
   for (const l of Array.isArray(ai.languages) ? ai.languages : []) {
     const name = String(l?.language || '').trim(), codes = languageCodes(name);
     if (!name || codes.some(c => own.includes(c)) || !String(l.level || '').toLowerCase().startsWith('requir')) continue;
-    (quoted(job.text, l.quote) ? asks : unsure).push(codes.length ? languageName(codes[0]) : name);
+    (quoted(job.text, l.quote) ? asks : unsure).push(codes[0] || name);
   }
   const pay = quoted(job.text + ' ' + (job.pay || ''), ai.salary) ? String(ai.salary).trim() : '';
   if (asks.length) score = Math.min(score, 25);
