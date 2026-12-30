@@ -1,0 +1,12 @@
+/* The header shared by the pages of JOB. */
+header.top{background:#0E1620; color:#EDF1F4; padding:14px 16px 0}
+header.top .in{max-width:760px; margin:0 auto}
+header.top .line{display:flex; align-items:center; justify-content:space-between; gap:12px}
+header.top h1{font:700 24px/1.2 'Fira Sans Condensed','Fira Sans',system-ui,sans-serif; margin:0; color:#EDF1F4}
+header.top .langs{display:flex; flex:none; border:1px solid #51606D; border-radius:3px; overflow:hidden}
+header.top .langs button{font:600 15px/1 'Fira Sans',system-ui,sans-serif; min-width:48px; min-height:44px; width:auto; padding:0 12px; border:0; border-radius:0; background:transparent; color:#C5CFD8; cursor:pointer}
+header.top .langs button[aria-pressed=true]{background:#F2B24C; color:#0E1620}
+header.top nav{display:flex; gap:4px 20px; flex-wrap:wrap; margin-top:8px}
+header.top nav a{font:500 15px/1.2 'Fira Sans',system-ui,sans-serif; color:#C5CFD8; text-decoration:none; padding:13px 0 11px; border-bottom:3px solid transparent}
+header.top nav a[aria-current]{color:#fff; border-color:#F2B24C}
+header.top :focus-visible{outline:3px solid #F2B24C; outline-offset:2px}
