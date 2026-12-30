@@ -27,7 +27,7 @@ var judged,settled;
 (function(){
 var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},id=function(i){return document.getElementById(i)};
 var jobs=DATA.jobs||[],hidden=DATA.hidden||[],sources=DATA.sources||[];
-var LAND={ch:'Швейцария',lu:'Люксембург',bg:'България',remote:'Дистанционно',de:'Германия',at:'Австрия'},MODE={remote:'дистанционно',hybrid:'хибридно',onsite:'на място'};
+var LAND={ch:'Швейцария',lu:'Люксембург',bg:'България',no:'Норвегия',remote:'Дистанционно',de:'Германия',at:'Австрия'},MODE={remote:'дистанционно',hybrid:'хибридно',onsite:'на място'};
 var WHY={language:'език',place:'място',excluded:'изключена дума'};
 var KEY='found_'+(DATA.id||''),f={state:'all',land:'',q:'',y:0,n:40};
 try{var s=JSON.parse(sessionStorage.getItem(KEY)||'{}');if(s.at===DATA.at)f=s}catch(e){}
@@ -60,7 +60,7 @@ settled=function(){if(window.scrollY<400&&f.state==='all')draw()};
 var chips=function(box,list,now,set){box.textContent='';list.forEach(function(c){if(!c[2]&&c[0]!==now&&c[0]!=='all'&&c[0]!=='')return;var e=el('a','chip'+(c[0]===now?' on':''),c[1]+(c[2]!=null?' '+c[2]:''));e.onclick=function(){set(c[0]);f.n=40;draw()};box.appendChild(e)})};
 var counts=function(){
  chips(id('state'),STATES.map(function(s){return [s[0],s[1],jobs.filter(s[2]).length]}),f.state,function(x){f.state=x});
- var here=jobs.filter(inState),lands=['','ch','lu','bg','remote'];here.forEach(function(j){if(j.tag&&lands.indexOf(j.tag)<0)lands.push(j.tag)});lands.push('?');
+ var here=jobs.filter(inState),lands=['','ch','lu','no','bg','remote'];here.forEach(function(j){if(j.tag&&lands.indexOf(j.tag)<0)lands.push(j.tag)});lands.push('?');
  chips(id('land'),lands.map(function(l){var was=f.land;f.land=l;var n=here.filter(inLand).length;f.land=was;return [l,l===''?'Навсякъде':l==='?'?'Без място':LAND[l]||l.toUpperCase(),n]}),f.land,function(x){f.land=x})};
 var draw=function(){counts();var out=id('out'),list=jobs.filter(inState).filter(inLand).filter(inText);out.textContent='';
  var weight=function(j){return v(j)==='yes'?2:v(j)==='maybe'?1:0};
