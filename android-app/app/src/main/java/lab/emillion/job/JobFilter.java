@@ -99,6 +99,10 @@ final class JobFilter {
         if (!Places.fits(place, countries, remote, trustPlace)) return new Answer(PLACE, place, a.rank);
         if (date > 0 && date < oldest) return new Answer(OLD, "", a.rank);
         String written = Language.detect(title, text);
+        if (!languages.isEmpty() && (written.isEmpty() || languages.contains(written))) {
+            String other = Language.foreign(title, text, languages);
+            if (!other.isEmpty()) written = other;
+        }
         if (written.isEmpty() && text.length() < 300 && !language.isEmpty()) {
             Set<String> named = Language.codes(language);
             written = named.isEmpty() ? language.toLowerCase(Locale.ROOT) : named.iterator().next();
