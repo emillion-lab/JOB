@@ -72,6 +72,13 @@ final class JobFilter {
         boolean keep() { return reason.isEmpty(); }
     }
 
+    /** The title names something the person never wants. */
+    boolean excludes(String title) {
+        String[] t = tokens(title);
+        for (String[] words : excluded) if (holds(t, words)) return true;
+        return false;
+    }
+
     /** Title only: cheap enough to run on thousands before any page is opened. */
     Answer title(String title) {
         String[] t = tokens(title);
