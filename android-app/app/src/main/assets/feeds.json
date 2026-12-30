@@ -48,6 +48,13 @@
       "detail": {"date": "\"datePosted\"\\s*:\\s*\"([^\"]+)\"", "text": "\"description\"\\s*:\\s*\"(.*?)\"\\s*,\\s*\"[a-zA-Z@]+\"\\s*:"}
     },
     {
+      "name": "Working Nomads",
+      "type": "json",
+      "url": "https://www.workingnomads.com/api/exposed_jobs/",
+      "list": "",
+      "fields": {"title": "title", "company": "company_name", "place": "location", "url": "url", "date": "pub_date", "text": "description"}
+    },
+    {
       "name": "SwissDevJobs",
       "type": "json",
       "countries": ["ch"],
