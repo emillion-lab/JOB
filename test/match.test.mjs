@@ -34,6 +34,6 @@ test('an advertisement is dropped only when both models say no', () => {
 test('a foreign language counts only when its quote stands in the advertisement', () => {
   const ai = quote => ({ role_fit: 9, requirements: [], languages: [{ language: 'German', level: 'required', quote }] });
   const job = ad('Service Manager', { text: 'You speak fluent German. '.padEnd(1000, 'x') });
-  assert.deepEqual(M.verdict(ai('You speak fluent German'), job, who).asks, ['немски']);
+  assert.deepEqual(M.verdict(ai('You speak fluent German'), job, who).asks, ['de']);
   assert.deepEqual(M.verdict(ai('Deutsch zwingend'), job, who).asks, []);
 });
