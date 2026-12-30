@@ -241,6 +241,8 @@ public class MainActivity extends Activity implements Agent.Host {
 
         profileNote = Look.item(panel, T.t("Профили"), "", v -> profileScreens.list());
         Look.item(panel, T.t("Моето CV"), T.t("Файлът, който се предлага, когато сайт поиска CV"), v -> profileScreens.chooseCv());
+        final TextView[] aiNote = new TextView[1];
+        aiNote[0] = Look.item(panel, T.t("Моят ИИ"), OwnKeyScreen.note(), v -> OwnKeyScreen.open(this, aiNote[0]));
         Look.item(panel, T.t("LinkedIn и други"), T.t("Сайтове, които отваряш ти, а ИИ оценява обявата"), v -> profileScreens.manualSites());
         Look.item(panel, T.t("Оцени отворената обява"), T.t("ИИ чете страницата на екрана и казва дали ти пасва"), v -> { setPanel(false); agent.readCurrent(); });
         Look.item(panel, T.t("Добави този сайт"), T.t("Агентът ще обикаля и отворената сега страница"), v -> profileScreens.addOpenSite());
