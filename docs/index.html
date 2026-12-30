@@ -36,6 +36,8 @@
   details summary{cursor:pointer; font-weight:500; min-height:44px; display:flex; align-items:center; text-decoration:underline; text-underline-offset:3px}
   #start .plain{margin-top:8px}
   #form > :first-child{margin-top:18px; padding-top:16px; border-top:1px solid var(--rule)}
+  .tick{display:flex; gap:10px; align-items:center; min-height:44px; margin-top:10px} .tick input{width:20px; height:20px; flex:none; accent-color:var(--ink)}
+  .hint a{color:inherit; display:inline-block; padding:6px 0}
   .error{border-left:5px solid var(--dead); font-weight:500}
 
   .steps{list-style:none; margin:14px 0 0; padding:0}
@@ -109,11 +111,18 @@
   </section>
   <p class="hint" id="live" role="status" hidden></p>
 
-  <details class="box" id="reserve"><summary data-t>Резервен ИИ с твой ключ</summary>
-    <p class="hint" data-t>Когато безплатният ИИ свърши, обявите чете BgGPT с твоя ключ. Ключът стои само в този браузър. Минава през сървъра на JOB към BgGPT и не се записва там.</p>
-    <label class="field" for="key" data-t>Ключ за BgGPT</label><input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <details class="box" id="reserve"><summary><span data-t>Твой ИИ (по желание)</span></summary>
+    <p class="hint" data-t>Без ключ работи общият безплатен ИИ, който има дневен лимит. С твой API ключ търсиш без този лимит.</p>
+    <label class="field" for="key" data-t>API ключ</label><input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label class="field" for="service" data-t>Чий е ключът</label><select id="service"></select>
+    <p class="hint"><a id="getkey" target="_blank" rel="noopener" data-t>Вземи ключ от тази услуга</a></p>
+    <div id="custom" hidden><label class="field" for="base" data-t>Адрес на услугата</label><input type="text" id="base" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://…/v1"><p class="hint" data-t>За всяка услуга, съвместима с OpenAI, която приема заявки от уеб страници.</p></div>
+    <div id="chosen" hidden><label class="field" for="model" data-t>Модел</label><select id="model"></select><p class="hint" id="price"></p>
+      <label class="tick"><input type="checkbox" id="freefirst"><span data-t>Първо безплатният ИИ, моят ключ е резерва</span></label></div>
     <p id="keysay" role="status" style="margin:10px 0 0; font-weight:500" hidden></p>
-    <div class="row"><button type="button" id="savekey" data-t>Провери и запази</button><button type="button" class="plain" id="dropkey" data-t hidden>Изтрий ключа</button></div></details>
+    <div class="row"><button type="button" id="savekey" data-t>Провери и запази</button><button type="button" class="plain" id="dropkey" data-t hidden>Изтрий ключа</button></div>
+    <p class="hint" id="route"></p>
+    <p class="hint" data-t>Абонамент за ChatGPT, Claude или Gemini не е API ключ. Ключът се взема отделно и повечето услуги таксуват по него.</p></details>
 
   <section id="results" hidden>
     <div class="box"><h2 data-t>Резултати</h2><p class="hint" id="when"></p><div class="tabs" id="tabs"></div></div>
@@ -125,6 +134,7 @@
 <script type="module">
 import * as M from './match.mjs';
 import { t, english, translate, languageButtons } from './lang.mjs';
+import * as Own from './ownkey.mjs';
 const $ = id => document.getElementById(id), API = 'https://ai-workshop.mihov-emil.workers.dev';
 const QUICK = '@cf/meta/llama-3.3-70b-instruct-fp8-fast', CAREFUL = '@cf/openai/gpt-oss-120b', AT_ONCE = 10;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -144,7 +154,7 @@ for (const [code, name] of PLACES) {
 const chosen = () => [...$('places').querySelectorAll('input:checked')].map(i => i.value);
 
 // ------------------------------------------------------------ one run: file, CV, search, judging
-const STEPS = [['file', 'Чета файла', 5], ['cv', 'ИИ разбира опита ти', 25], ['search', 'Търся обяви', 20], ['judge', 'Два ИИ модела четат обявите', 50]];
+const STEPS = [['file', 'Чета файла', 5], ['cv', 'ИИ разбира опита ти', 25], ['search', 'Търся обяви', 20], ['judge', 'ИИ чете обявите', 50]];
 let run = null;            // { ctl, started, ended, steps: { name: { state, detail, part } } }
 const stopped = () => Object.assign(new Error('stopped'), { stopped: true });
 function begin(from) {
@@ -171,7 +181,7 @@ function finish(me, how, message) {
 function progress() {
   if (!run) return;
   const list = STEPS.slice(run.from), whole = list.reduce((s, x) => s + x[2], 0); let sum = 0;
-  $('ptitle').textContent = !run.ended ? t('Докъде стигна') : run.how === 'ok' ? t('Готово за {0} сек', Math.round((run.ended - run.started) / 1000)) : run.how === 'limit' ? t('Безплатният ИИ за днес свърши') : run.how === 'bad' ? t('Не стана') : t('Търсенето е спряно');
+  $('ptitle').textContent = !run.ended ? t('Докъде стигна') : run.how === 'ok' ? t('Готово за {0} сек', Math.round((run.ended - run.started) / 1000)) : run.how === 'limit' ? t(mine ? 'Твоят ИИ не отговаря' : 'Безплатният ИИ за днес свърши') : run.how === 'bad' ? t('Не стана') : t('Търсенето е спряно');
   $('stop').hidden = !!run.ended;
   $('steps').replaceChildren(...list.map(([name, title, weight], i) => {
     const s = run.steps[name] || { state: '' }, li = el('li', s.state), text = el('div');
@@ -199,51 +209,80 @@ function buttons() {
 }
 
 // ------------------------------------------------------------ AI
-// The free models share one daily allowance (it starts again at 00:00 UTC). After that the visitor's own BgGPT key reads, if there is one.
+// The free models share one daily allowance (it starts again at 00:00 UTC). A visitor's own key reads instead of them, or after them.
 const today = () => new Date().toISOString().slice(0, 10);
-let key = read('job-bggpt-key', ''), spentDay = read('job-ai-spent', ''), nextCall = 0;
-const spent = () => spentDay === today(), noFree = () => Object.assign(new Error('Безплатният ИИ за днес свърши.'), { limit: true });
-const BG = { [QUICK]: 'BgGPT-4-Q3.8-27B', [CAREFUL]: 'BgGPT-4-G4-31B' };
+let mine = read('job-own-ai', null), spentDay = read('job-ai-spent', ''), nextCall = 0;
+if (!mine && read('job-bggpt-key', '')) { mine = { service: 'bggpt', key: read('job-bggpt-key', ''), model: 'BgGPT-4-G4-31B', second: 'BgGPT-4-Q3.8-27B', freeFirst: true, list: [] }; write('job-own-ai', mine); }
+try { localStorage.removeItem('job-bggpt-key'); } catch {}
+const spent = () => spentDay === today(), own = () => !!mine && (!mine.freeFirst || spent());
+const halt = text => Object.assign(new Error(text), { limit: true });
+const OWN_STOP = { bad_key: 'Услугата не прие ключа ти. Провери го в „Твой ИИ“.', no_credit: 'По твоя ключ няма кредит. Зареди го при услугата или го изтрий в „Твой ИИ“.' };
 async function ask(me, model, system, user) {
+  const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
   for (let attempt = 0; ;) {
-    const turn = nextCall = Math.max(Date.now(), nextCall + 3300);   // both services allow 20 questions a minute
-    while (Date.now() < turn) { await sleep(Math.min(300, Math.max(0, turn - Date.now()))); if (me.ctl.signal.aborted) throw stopped(); if (spent() && !key) throw noFree(); }
-    const own = spent();
-    if (own && !key) throw noFree();
-    const late = AbortSignal.timeout(120000);
+    const turn = nextCall = Math.max(Date.now(), nextCall + 3300);   // 20 questions a minute at most
+    while (Date.now() < turn) { await sleep(Math.min(300, Math.max(0, turn - Date.now()))); if (me.ctl.signal.aborted) throw stopped(); if (me.halt) throw me.halt; if (spent() && !mine) throw halt('Безплатният ИИ за днес свърши.'); }
+    const late = AbortSignal.timeout(150000), signal = AbortSignal.any ? AbortSignal.any([me.ctl.signal, late]) : me.ctl.signal, byOwn = own();
+    if (spent() && !byOwn) throw halt('Безплатният ИИ за днес свърши.');
     try {
-      const r = await fetch(API + (own ? '/api/bggpt' : '/api/complete'), { method: 'POST', headers: { 'content-type': 'application/json', ...(own ? { 'X-User-BgGPT-Key': key } : {}) }, signal: AbortSignal.any ? AbortSignal.any([me.ctl.signal, late]) : me.ctl.signal,
-        body: JSON.stringify({ model: own ? BG[model] : model, max_tokens: 3000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
+      if (byOwn) return M.firstJson(await Own.complete(mine, model === QUICK ? mine.second : mine.model, messages, signal));
+      const r = await fetch(API + '/api/complete', { method: 'POST', headers: { 'content-type': 'application/json' }, signal, body: JSON.stringify({ model, max_tokens: 3000, messages }) });
       const d = await r.json().catch(() => ({}));
-      if (!own && /daily_limit|free_allocation_used/.test(d.error || '')) { spentDay = today(); write('job-ai-spent', spentDay); reserve(); continue; }
-      if (own && d.error === 'bad_key') throw Object.assign(new Error('BgGPT не прие ключа. Провери го в „Резервен ИИ“.'), { limit: true });
+      if (/daily_limit|free_allocation_used/.test(d.error || '')) { spentDay = today(); write('job-ai-spent', spentDay); reserve(); continue; }
       if (!r.ok) throw new Error('AI ' + r.status);
       return M.firstJson(d.text);
-    } catch (e) { if (me.ctl.signal.aborted) throw stopped(); if (e.limit || ++attempt >= 2) throw e; await sleep(/429/.test(e.message) ? 20000 : 2000); }
+    } catch (e) {
+      if (me.ctl.signal.aborted) throw stopped();
+      if (OWN_STOP[e.code]) throw me.halt = halt(OWN_STOP[e.code]);
+      if (e.limit || ++attempt >= 3) throw e;
+      await sleep(e.code === 'too_fast' || /429/.test(e.message) ? 20000 : 2000);
+    }
   }
 }
-let keyNote = '';
+
+// ------------------------------------------------------------ the visitor's own AI
+let keyNote = '', noteName = '';
+for (const [id, s] of Object.entries(Own.SERVICES)) { const o = el('option', '', s.name || 'Друга (съвместима с OpenAI)'); o.value = id; if (!s.name) o.dataset.t = ''; $('service').append(o); }
+const money = v => v === null || v === undefined ? '' : v === 0 ? t('Безплатен модел.') : t('Около ${0} за 100 обяви.', (v * 100).toFixed(2));
 function reserve() {
-  $('dropkey').hidden = !key; $('key').placeholder = key ? '••••••••' : '';
-  const text = keyNote || (key ? (spent() ? 'Безплатният ИИ за днес свърши. Сега чете BgGPT с твоя ключ.' : 'Ключът е запазен и чака, ако безплатният ИИ свърши.') : '');
-  $('keysay').textContent = t(text); $('keysay').hidden = !text;
+  const s = Own.SERVICES[$('service').value];
+  $('dropkey').hidden = $('chosen').hidden = !mine; $('key').placeholder = mine ? '••••••••' : '';
+  $('custom').hidden = !s.custom; $('getkey').hidden = !s.keys; if (s.keys) $('getkey').href = s.keys;
+  $('route').textContent = t($('service').value === 'bggpt' ? 'Ключът стои само в този браузър. Минава през сървъра на JOB към BgGPT, защото BgGPT не приема заявки от страници, и не се записва там.' : 'Ключът стои само в този браузър и отива направо при избраната услуга, не през JOB.');
+  if (mine) {
+    const list = mine.list?.length ? mine.list : [{ id: mine.model }];
+    $('model').replaceChildren(...list.map(m => { const o = el('option', '', m.id); o.value = m.id; return o; })); $('model').value = mine.model; $('freefirst').checked = !!mine.freeFirst;
+    $('price').textContent = money(list.find(m => m.id === mine.model)?.cost);
+  }
+  const text = keyNote || (!mine ? '' : own() ? 'Обявите чете твоят ИИ: {0}.' : 'Ключът е запазен и чака, ако безплатният ИИ свърши.');
+  $('keysay').textContent = t(text, noteName || mine?.model || ''); $('keysay').hidden = !text;
 }
+const keepMine = () => { write('job-own-ai', mine); keyNote = noteName = ''; reserve(); };
+$('key').addEventListener('input', () => { const g = Own.guess($('key').value.trim()); if (g) { $('service').value = g; reserve(); } });
+$('service').addEventListener('change', reserve);
+$('model').addEventListener('change', () => { mine.model = $('model').value; keepMine(); });
+$('freefirst').addEventListener('change', () => { mine.freeFirst = $('freefirst').checked; keepMine(); });
+const KEY_SAY = { bad_key: '{0} не прие този ключ. Провери дали е копиран целият и дали е избрана вярната услуга.', no_credit: 'Ключът е верен, но по него няма кредит. Зареди го при услугата.', too_fast: '{0} казва, че лимитът на ключа е стигнат. Опитай пак по-късно.', bad_address: 'Адресът трябва да започва с https://', no_models: 'Няма подходящ модел за този ключ.' };
 $('savekey').addEventListener('click', async () => {
-  const typed = $('key').value.trim(); if (!typed) return $('key').focus();
-  $('savekey').disabled = true; keyNote = 'Проверявам ключа…'; reserve();
+  const service = $('service').value, sameService = mine?.service === service, typed = $('key').value.trim() || (sameService ? mine.key : '');
+  if (!typed) return $('key').focus();
+  const c = { service, key: typed, base: $('base').value.trim(), freeFirst: sameService && !!mine.freeFirst }, signal = AbortSignal.timeout(100000);
+  noteName = Own.SERVICES[service].name || c.base; $('savekey').disabled = true; keyNote = 'Проверявам ключа…'; reserve();
   let ok = false;
   try {
-    const r = await fetch(API + '/api/bggpt', { method: 'POST', headers: { 'content-type': 'application/json', 'X-User-BgGPT-Key': typed }, signal: AbortSignal.timeout(100000), body: JSON.stringify({ model: 'BgGPT-4-G4-31B', messages: [{ role: 'user', content: 'Отговори само с думата ДА.' }] }) });
-    const d = await r.json().catch(() => ({})); ok = r.ok;
-    keyNote = ok ? '' : d.error === 'bad_key' ? 'BgGPT не прие този ключ. Провери дали е копиран целият.' : 'BgGPT не отговори. Ключът не е запазен, опитай пак след минута.';
-  } catch { keyNote = 'BgGPT не отговори. Ключът не е запазен, опитай пак след минута.'; }
+    const found = await Own.models(c, signal);
+    c.list = found.list.slice(0, 60); c.model = found.best; c.second = found.second;
+    await Own.complete(c, c.model, [{ role: 'user', content: 'Reply with the single word OK.' }], signal);
+    ok = true;
+  } catch (e) { keyNote = KEY_SAY[e.code] || '{0} не отговори. Ключът не е запазен, опитай пак след минута.'; }
   $('savekey').disabled = false;
-  if (ok) { key = typed; write('job-bggpt-key', key); $('key').value = ''; }
-  reserve();
-  if (ok && !busy() && run?.how === 'limit') { $('reserve').open = false; run.again(); }   // go on from where the free allowance ended
+  if (!ok) return reserve();
+  mine = c; $('key').value = ''; keepMine();
+  if (!busy() && run?.how === 'limit') run.again();   // go on from where the AI ended
 });
 $('key').addEventListener('keydown', e => { if (e.key === 'Enter') $('savekey').click(); });
-$('dropkey').addEventListener('click', () => { key = keyNote = ''; try { localStorage.removeItem('job-bggpt-key'); } catch {} reserve(); });
+$('dropkey').addEventListener('click', () => { mine = null; keyNote = noteName = ''; try { localStorage.removeItem('job-own-ai'); } catch {} reserve(); });
+if (mine) { $('service').value = mine.service; $('base').value = mine.base || ''; }
 const inTongue = rules => english() ? rules.replaceAll('in Bulgarian', 'in English').replace('български, английски', 'Bulgarian, English') : rules;
 
 // ------------------------------------------------------------ CV
@@ -287,7 +326,7 @@ function placed() { if (chosen().length) return true; $('error').textContent = t
 /** The free allowance ended and there is no working key: say what is still possible, and continue by itself once a key is saved. */
 function outOfAi(me, e, again) {
   me.again = again; $('reserve').open = true;
-  finish(me, 'limit', t(e.message) + ' ' + t(jobs.length ? 'Обявите са намерени и ги виждаш подредени по заглавие. За оценка добави свой ключ по-долу или опитай след полунощ UTC (2:00 в България).' : 'Добави свой ключ по-долу или опитай след полунощ UTC (2:00 в България).'));
+  finish(me, 'limit', t(e.message) + ' ' + (jobs.length ? t('Обявите са намерени и ги виждаш подредени по заглавие.') + ' ' : '') + (mine ? '' : t('Добави свой ключ по-долу или опитай след полунощ UTC (2:00 в България).')));
 }
 async function understand(me, text) {
   step(me, 'cv', 'now', ['до половин минута']);
@@ -318,7 +357,7 @@ function summary() {
 }
 for (const id of ['profile', 'places']) $(id).addEventListener('change', () => { saveProfile(); summary(); });
 $('edit').addEventListener('click', () => { open = !open; $('form').hidden = !open; $('edit').setAttribute('aria-expanded', String(open)); buttons(); });
-$('forget').addEventListener('click', () => { if (!confirm(t('Да изтрия ли профила и резултатите от този браузър?'))) return; for (const k of ['job-cv-profile', 'job-cv-results', 'job-cv-marks', 'job-bggpt-key']) try { localStorage.removeItem(k); } catch {} location.reload(); });
+$('forget').addEventListener('click', () => { if (!confirm(t('Да изтрия ли профила и резултатите от този браузър?'))) return; for (const k of ['job-cv-profile', 'job-cv-results', 'job-cv-marks', 'job-own-ai']) try { localStorage.removeItem(k); } catch {} location.reload(); });
 $('search').addEventListener('click', () => {
   if (!placed()) return;
   if (!lines($('words').value).length) { $('error').textContent = t('Напиши поне една дума за заглавието.'); $('error').hidden = false; return; }
@@ -374,13 +413,16 @@ async function search(me) {
 // ------------------------------------------------------------ judging: two models, a "no" needs both
 async function judge(me, who) {
   const batch = jobs.filter(j => !j.v && !j.error && marks[j.url] !== 'hidden').slice(0, AT_ONCE), rules = inTongue(M.adRules(who)); let calls = 0, done = 0, limit = null;
-  const count = () => step(me, 'judge', 'now', [spent() && key ? 'BgGPT: прочетени {0} от {1}' : 'прочетени {0} от {1}', done, batch.length], limit ? 0 : batch.length ? calls / batch.length / 2 : 1);
+  const count = () => step(me, 'judge', 'now', [own() ? '{2}: прочетени {0} от {1}' : 'прочетени {0} от {1}', done, batch.length, mine?.model], limit ? 0 : batch.length ? calls / batch.length / 2 : 1);
   batch.forEach(j => { j.busy = true; }); count(); draw();
   await Promise.all(batch.map(async j => {
     const one = async model => { if (limit) return null; try { return M.verdict(await ask(me, model, rules, M.adText(j)), j, who); } catch (e) { if (e.limit) limit = e; return null; } finally { calls++; count(); } };
-    const [a, b] = await Promise.all([one(QUICK), one(CAREFUL)]);
+    // The free models are asked together. An own key pays for every question: its second model is asked only to confirm a "no".
+    let a, b; const byOwn = own();
+    if (byOwn) { b = await one(CAREFUL); if (b && b.score < 45 && b.role > 1) a = await one(QUICK); else calls++; }
+    else [a, b] = await Promise.all([one(QUICK), one(CAREFUL)]);
     j.busy = false; if (me !== run || me.ended) return;
-    j.v = M.together(a, b) || undefined; if (!j.v && !limit) j.error = true;
+    j.v = M.together(a, b) || undefined; if (j.v && byOwn) j.v.by = mine?.model; if (!j.v && !limit) j.error = true;
     if (j.v || j.error) done++; count(); keep(); draw();
   }));
   if (me !== run || me.ended) return;
@@ -409,7 +451,7 @@ function card(j) {
   if (v) {
     if (v.differ) b.append(el('p', 'flag', t('Двата модела не са съгласни ({0}). Погледни я сам.', v.scores.join(' / '))));
     if (v.reason) b.append(el('p', '', v.reason));
-    const facts = [v.asks.length ? t('Иска {0}', names(v.asks)) : v.unsure.length ? t('Може да иска {0}', names(v.unsure)) : '', v.pay, MODE[v.mode] ? t(MODE[v.mode]) : '', v.missing.length ? t('Липсва: {0}', v.missing.join(', ')) : '', v.partial ? t('само откъс от обявата') : '', v.checks < 2 ? t('прочетена от един модел') : ''].filter(Boolean);
+    const facts = [v.asks.length ? t('Иска {0}', names(v.asks)) : v.unsure.length ? t('Може да иска {0}', names(v.unsure)) : '', v.pay, MODE[v.mode] ? t(MODE[v.mode]) : '', v.missing.length ? t('Липсва: {0}', v.missing.join(', ')) : '', v.partial ? t('само откъс от обявата') : '', v.by ? t('прочете: {0}', v.by) : v.checks < 2 ? t('прочетена от един модел') : ''].filter(Boolean);
     if (facts.length) b.append(el('p', 'meta', facts.join(' · ')));
   } else if (j.error) b.append(el('p', 'meta', t('ИИ не успя да я прочете. Отвори я сам.')));
   const row = el('div', 'row'), link = el('a', 'button', t('Отвори обявата')); link.href = j.url; link.target = '_blank'; link.rel = 'noopener'; row.append(link);
