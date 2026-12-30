@@ -90,7 +90,7 @@ final class Found {
                     int good = search.judgeBest(QuickSearch.JUDGE_AT_ONCE, progress);
                     note += T.t(". ИИ прочете най-близките, подходящи: ") + good;
                 }
-            } catch (Ai.Failure e) { note = e.dayLimit ? T.t("Обявите са готови. Безплатният ИИ е изчерпан за днес, оценките продължават утре.") : T.t("Обявите са готови. ИИ не отговаря в момента."); }
+            } catch (Ai.Failure e) { note = e.dayLimit ? e.say(T.t("Обявите са готови. Безплатният ИИ е изчерпан за днес, оценките продължават утре.")) : T.t("Обявите са готови. ИИ не отговаря в момента."); }
             catch (Exception e) { android.util.Log.w("JOBAgent", "found failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
             finally { WORKING.set(false); running = false; }
             final String last = note;
@@ -171,7 +171,7 @@ final class Found {
                     try {
                         JSONObject one = search.find(url);
                         if (one != null) { search.judge(one); ai = search.find(url).optJSONObject("ai"); }
-                    } catch (Ai.Failure e) { error = e.dayLimit ? T.t("Безплатният ИИ е изчерпан за днес.") : T.t("ИИ не отговаря. Опитай пак."); }
+                    } catch (Ai.Failure e) { error = e.dayLimit ? e.say(T.t("Безплатният ИИ е изчерпан за днес.")) : T.t("ИИ не отговаря. Опитай пак."); }
                     catch (Exception e) { error = T.t("ИИ не отговори разбираемо. Опитай пак."); }
                     final JSONObject v = ai; final String why = error;
                     onScreen(() -> tell(url, v, why));
