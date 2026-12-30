@@ -101,7 +101,7 @@ MENU=$(python3 - "$OUT/menu.xml" "$(adb shell wm density | grep -o '[0-9]*' | ta
 import re, sys
 try: s = open(sys.argv[1], encoding='utf-8').read().split('class="android.webkit.WebView"')[0]
 except OSError: s = ''
-names = ['Профили', 'Моето CV', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Настолен изглед', 'Език / Language', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
+names = ['Профили', 'Моето CV', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Workday', 'Настолен изглед', 'Език / Language', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
 bad = [n for n in names if '"' + n + '"' not in s and not (n.startswith('Старт') and '"Продължи"' in s)]
 sizes = [round((int(b) - int(a)) * 160 / int(sys.argv[2])) for a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)]
 sizes = sizes[1:]   # the first is the status line, not a button
@@ -120,6 +120,11 @@ tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
 tap "Провери сайтовете"           # no AI calls: which of the sites really give advertisements
 for i in $(seq 34); do sleep 6; grep -q "Работят .* сайта" "$OUT/agent.log" && break; done
 step "sites checked: $(grep -o "Работят .* сайта" "$OUT/agent.log" | head -1)"
+# The Workday round: opens search pages of employers one by one. Reported only; a refusal must not fail the build.
+tap "Панел"; sleep 2; tap "Workday"
+for i in $(seq 20); do sleep 6; [ "$(grep -c 'landed https://[^ ]*myworkday' "$OUT/agent.log")" -ge 3 ] && break; done
+sleep 8; shot 12-workday; tap "Стоп"; sleep 3
+step "workday pages opened: $(grep -c 'landed https://[^ ]*myworkday' "$OUT/agent.log")"
 # Slow mobile network from here on: the agent must wait for the new page, never reread the old one.
 step "slow network: $(adb emu network delay 2000:3000 | tr -d "\r\n") $(adb emu network speed umts | tr -d "\r\n")"
 tap "Старт на ИИ агента"          # must go on with waiting jobs or new lists, not repeat the walked ones
