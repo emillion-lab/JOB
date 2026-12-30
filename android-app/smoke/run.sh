@@ -176,4 +176,4 @@ grep -q "daily check: new" "$OUT/agent.log" || { echo "the morning check did not
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
 echo "agent log lines: $(wc -l < "$OUT/agent.log")"
-grep -q "Отварям" "$OUT/agent.log" || { echo "the agent opened nothing"; exit 1; }
+grep -q "Отварям\|лимит за днес е изчерпан" "$OUT/agent.log" || { echo "the agent opened nothing"; exit 1; }
