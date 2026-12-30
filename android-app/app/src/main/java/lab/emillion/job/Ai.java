@@ -17,13 +17,21 @@ final class Ai {
 
     private static final String ADDRESS = "https://ai-workshop.mihov-emil.workers.dev/api/complete";
 
+    // Measured on real advertisements on 2026-12-30: 3 to 12 seconds against 10 to 27 for the default model (GPT-OSS 120B),
+    // and it never called hopeless what the default one found worth a look. It is too generous, so it only sieves.
+    private static final String QUICK = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+    private static final int HOPELESS = 35;
+
     static final class Failure extends IOException {
         final boolean dayLimit;
         Failure(String m, boolean dayLimit) { super(m); this.dayLimit = dayLimit; }
     }
 
-    static JSONObject ask(String system, String user) throws Exception {
-        JSONObject body = new JSONObject().put("max_tokens", 3000).put("messages", new JSONArray()
+    static JSONObject ask(String system, String user) throws Exception { return ask("", system, user); }
+
+    /** An empty model is the default one of the AI Workshop. */
+    private static JSONObject ask(String model, String system, String user) throws Exception {
+        JSONObject body = new JSONObject().put("model", model).put("max_tokens", 3000).put("messages", new JSONArray()
             .put(new JSONObject().put("role", "system").put("content", system))
             .put(new JSONObject().put("role", "user").put("content", user)));
         Exception last = null;
@@ -87,7 +95,16 @@ final class Ai {
             "\nLocation data: " + ad.optString("place") + "\nPay data: " + ad.optString("pay") + "\n" + ad.optString("text") + "\n</advertisement>";
     }
 
-    static JSONObject judge(JSONObject ad, Profile who) throws Exception { return AgentRules.verdict(ask(adRules(who), adText(ad)), ad.optString("text"), who); }
+    /** The quick model rejects what clearly does not fit; everything else gets the careful reading. "calls" says how many questions it took. */
+    static JSONObject judge(JSONObject ad, Profile who) throws Exception {
+        String rules = adRules(who), text = adText(ad);
+        try {
+            JSONObject first = AgentRules.verdict(ask(QUICK, rules, text), ad.optString("text"), who);
+            if (first.optInt("score") < HOPELESS) return first.put("calls", 1);
+        } catch (Failure e) { if (e.dayLimit) throw e; }
+        catch (JSONException | IOException ignored) { }   // the careful model decides alone
+        return AgentRules.verdict(ask(rules, text), ad.optString("text"), who).put("calls", 2);
+    }
 
     // ------------------------------------------------------------ a profile out of a CV
     private static final String CV_RULES = "You turn one CV into the settings of a job search. Use only what the CV says; never invent employers, skills or languages." +
