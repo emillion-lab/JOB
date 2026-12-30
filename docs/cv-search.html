@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOB: обяви по твоето CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--steel:#DCE1E6; --card:#FFF; --ink:#0E1620; --muted:#4F5C68; --rule:#B9C2CB; --signal:#E8940C; --live:#1F7A55; --dead:#A5342C}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--steel); color:var(--ink); font:400 16px/1.5 'Fira Sans', system-ui, sans-serif}
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 72px}
+  h1,h2,h3{font-family:'Fira Sans Condensed', 'Fira Sans', sans-serif; line-height:1.2; margin:0; text-wrap:balance}
+  header{background:var(--ink); color:#EDF1F4; border-radius:3px; padding:16px}
+  header h1{font-size:25px}
+  header p{margin:8px 0 0; color:#B4C0CA}
+  header a{color:#F2B24C}
+  section{background:var(--card); border:1px solid var(--rule); border-radius:3px; padding:16px; margin-top:12px}
+  h2{font-size:20px; margin-bottom:10px}
+  label{display:block; font-weight:600; margin:14px 0 5px}
+  .hint{color:var(--muted); font-size:14px; margin:4px 0 0}
+  textarea,input[type=text],select{width:100%; font:400 16px/1.45 'Fira Sans', sans-serif; padding:10px; border:1px solid var(--rule); border-radius:3px; background:#fff; color:var(--ink)}
+  textarea{min-height:96px; resize:vertical}
+  input[type=file]{width:100%; padding:14px; border:2px dashed var(--rule); border-radius:3px; font:inherit}
+  button{font:600 16px/1.2 'Fira Sans', sans-serif; min-height:48px; padding:12px 18px; border-radius:3px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer}
+  button.plain{background:#fff; color:var(--ink)}
+  button:disabled{opacity:.5; cursor:default}
+  :focus-visible{outline:3px solid var(--signal); outline-offset:2px}
+  .row{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .checks{display:flex; flex-wrap:wrap; gap:8px}
+  .checks label{display:flex; align-items:center; gap:8px; margin:0; font-weight:500; border:1px solid var(--rule); border-radius:3px; padding:9px 12px; min-height:44px}
+  .checks input{width:19px; height:19px; accent-color:var(--ink)}
+  #say{margin:0; font-weight:500}
+  #say.bad{color:var(--dead)}
+  .ad{background:var(--card); border:1px solid var(--rule); border-radius:3px; margin-top:10px; display:grid; grid-template-columns:62px 1fr}
+  .score{border-right:1px solid var(--rule); padding:14px 4px; text-align:center; font:700 23px/1.1 'Fira Sans Condensed', sans-serif; font-variant-numeric:tabular-nums; color:var(--muted)}
+  .score small{display:block; font:500 12px/1.2 'Fira Sans', sans-serif; margin-top:4px}
+  .yes .score{color:var(--live)} .maybe .score{color:#955A00} .no .score{color:var(--dead)}
+  .body{padding:12px 14px; min-width:0; overflow-wrap:anywhere}
+  .body h3{font-size:19px}
+  .body h3 a{color:inherit; text-decoration-color:var(--signal); text-underline-offset:3px}
+  .body p{margin:6px 0 0}
+  .meta{color:var(--muted); font-size:14px}
+  .flag{font-weight:600; color:#955A00}
+  details{margin-top:12px} summary{cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Обяви по твоето CV</h1>
+    <p>Качи CV, провери какво е разбрал ИИ и виж кои обяви ти подхождат. <a href="index.html">Към таблото</a></p>
+  </header>
+
+  <section>
+    <h2>Твоето CV</h2>
+    <input type="file" id="file" accept=".pdf,.docx,.txt,.md" aria-label="Файл с CV">
+    <p class="hint">PDF, Word (.docx) или текст. Файлът се чете в телефона. Към ИИ отива само текстът, без имейл, телефон и линкове. CV-то не се записва никъде.</p>
+    <details id="paste"><summary>Или постави текста</summary>
+      <textarea id="cv" aria-label="Текст на CV" rows="7"></textarea>
+    </details>
+    <div class="row"><button id="read" disabled>Прочети CV-то</button><button id="forget" class="plain" hidden>Изтрий профила</button></div>
+  </section>
+
+  <section id="profile" hidden>
+    <h2>Какво да търся</h2>
+    <p class="hint">Поправи каквото не е вярно. Резултатите зависят от тези полета.</p>
+    <label for="goal">Каква работа</label><textarea id="goal"></textarea>
+    <p class="hint">Добави и желаната заплата, ако искаш да се отчита.</p>
+    <label for="about">Опит</label><textarea id="about"></textarea>
+    <label for="languages">Езици</label><input type="text" id="languages">
+    <label for="words">Думи в заглавието, по една на ред</label><textarea id="words" rows="7"></textarea>
+    <label for="exclude">Не показвай, ако в заглавието има</label><textarea id="exclude" rows="4"></textarea>
+    <label id="where">Къде</label><div class="checks" id="places" role="group" aria-labelledby="where"></div>
+    <label for="days">Колко стари обяви</label>
+    <select id="days"><option value="7">до 7 дни</option><option value="14">до 14 дни</option><option value="30" selected>до 30 дни</option><option value="60">до 60 дни</option></select>
+    <div class="row"><button id="search">Намери обяви</button></div>
+  </section>
+
+  <section id="status" hidden><p id="say" role="status"></p></section>
+  <main id="list"></main>
+  <div class="row"><button id="more" hidden>Оцени още 10</button></div>
+  <details id="dropped" hidden><summary></summary><div></div></details>
+</div>
+
+<script type="module">
+import * as M from './match.mjs';
+const $ = id => document.getElementById(id), API = 'https://ai-workshop.mihov-emil.workers.dev';
+const QUICK = '@cf/meta/llama-3.3-70b-instruct-fp8-fast', CAREFUL = '@cf/openai/gpt-oss-120b', AT_ONCE = 10;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const say = (text, bad) => { $('status').hidden = !text; $('say').textContent = text; $('say').className = bad ? 'bad' : ''; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const plainText = html => { const d = new DOMParser().parseFromString(String(html || '').replace(/<(br|\/p|\/li|\/h\d|\/div)[^>]*>/gi, '\n$&'), 'text/html'); return d.body.textContent.replace(/[ \t]+/g, ' ').trim(); };
+let jobs = [], run = 0;
+
+const PLACES = [['bg', 'България'], ['ch', 'Швейцария'], ['lu', 'Люксембург'], ['de', 'Германия'], ['at', 'Австрия'], ['nl', 'Нидерландия'], ['ie', 'Ирландия'], ['cz', 'Чехия'], ['remote', 'Дистанционно']];
+for (const [code, name] of PLACES) {
+  const l = el('label'), i = el('input'); i.type = 'checkbox'; i.value = code; i.checked = ['bg', 'remote'].includes(code);
+  l.append(i, name); $('places').append(l);
+}
+
+// ------------------------------------------------------------ AI
+let nextCall = 0;
+async function ask(model, system, user) {
+  for (let attempt = 0; ; attempt++) {
+    const wait = nextCall - Date.now(); nextCall = Math.max(Date.now(), nextCall) + 3300;   // the server allows 20 questions a minute
+    if (wait > 0) await sleep(wait);
+    try {
+      const r = await fetch(API + '/api/complete', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(120000),
+        body: JSON.stringify({ model, max_tokens: 3000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
+      const d = await r.json().catch(() => ({}));
+      if (/daily_limit|free_allocation_used/.test(d.error || '')) throw Object.assign(new Error('Безплатният ИИ за днес свърши. Опитай утре след 2:00.'), { stop: true });
+      if (!r.ok) throw new Error('ИИ ' + r.status);
+      return M.firstJson(d.text);
+    } catch (e) { if (e.stop || attempt >= 1) throw e; await sleep(/429/.test(e.message) ? 20000 : 2000); }
+  }
+}
+
+// ------------------------------------------------------------ CV
+async function readFile(file) {
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+    const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/', pdfjs = await import(base + 'pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs';
+    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+    let out = '';
+    for (let p = 1; p <= Math.min(pdf.numPages, 12); p++) {
+      let last = null;
+      for (const i of (await (await pdf.getPage(p)).getTextContent()).items) { const y = i.transform?.[5]; if (last !== null && Math.abs(y - last) > 2) out += '\n'; out += i.str + (i.hasEOL ? '\n' : ' '); last = i.hasEOL ? null : y; }
+      out += '\n';
+    }
+    return out;
+  }
+  if (/\.docx$/i.test(file.name)) {
+    await new Promise((ok, no) => { if (window.mammoth) return ok(); const s = el('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js'; s.onload = ok; s.onerror = () => no(new Error('четецът за Word не се зареди')); document.head.append(s); });
+    return (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value;
+  }
+  if (/\.doc$/i.test(file.name)) throw new Error('старият формат .doc не се чете, запази го като .docx или PDF');
+  return file.text();
+}
+$('cv').addEventListener('input', () => { $('read').disabled = $('cv').value.trim().length < 200; });
+$('file').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  say('Чета файла…'); $('read').disabled = true;
+  try {
+    const text = (await readFile(file)).replace(/[ \t]+/g, ' ').trim();
+    $('cv').value = text;
+    if (text.length < 200) { $('paste').open = true; return say('Във файла почти няма текст, вероятно е сканиран. Постави текста на ръка.', true); }
+    $('read').disabled = false; await understand();
+  } catch (err) { $('paste').open = true; say('Файлът не се прочете: ' + err.message + '. Можеш да поставиш текста.', true); }
+});
+async function understand() {
+  $('read').disabled = true; say('ИИ чете CV-то. Отнема до половин минута…');
+  try {
+    const p = await ask(CAREFUL, M.CV_RULES, '<cv>\n' + M.withoutContacts($('cv').value).slice(0, 14000) + '\n</cv>');
+    const list = v => (Array.isArray(v) ? v : String(v || '').split(/[,\n]/)).map(s => String(s).trim()).filter(Boolean).join('\n');
+    show({ goal: String(p.goal || ''), about: String(p.about || ''), languages: Array.isArray(p.languages) ? p.languages.join(', ') : String(p.languages || ''), words: list(p.words), exclude: list(p.exclude) });
+    save(); say('Готово. Провери полетата и натисни „Намери обяви“.'); $('profile').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  } catch (e) { say('ИИ не успя да прочете CV-то: ' + e.message, true); }
+  $('read').disabled = false;
+}
+$('read').addEventListener('click', understand);
+
+// ------------------------------------------------------------ profile
+const FIELDS = ['goal', 'about', 'languages', 'words', 'exclude', 'days'];
+function show(p) {
+  for (const f of FIELDS) if (p[f] !== undefined) $(f).value = p[f];
+  if (p.places) for (const i of $('places').querySelectorAll('input')) i.checked = p.places.includes(i.value);
+  $('profile').hidden = false; $('forget').hidden = false;
+}
+const raw = () => ({ ...Object.fromEntries(FIELDS.map(f => [f, $(f).value])), places: [...$('places').querySelectorAll('input:checked')].map(i => i.value) });
+const save = () => { try { localStorage.setItem('job-cv-profile', JSON.stringify(raw())); } catch {} };
+function profile() {
+  const r = raw(), lines = s => s.split('\n').map(x => x.trim()).filter(Boolean);
+  const names = r.places.map(c => PLACES.find(p => p[0] === c)[1]).join(', ');
+  return { goal: r.goal + '\nМясто: ' + names, about: r.about, languages: r.languages, words: lines(r.words), exclude: lines(r.exclude), places: r.places.filter(p => p !== 'remote'), remote: r.places.includes('remote'), days: Number(r.days) };
+}
+$('profile').addEventListener('change', save);
+$('forget').addEventListener('click', () => { try { localStorage.removeItem('job-cv-profile'); } catch {} location.reload(); });
+try { const p = JSON.parse(localStorage.getItem('job-cv-profile')); if (p?.words) show(p); } catch {}
+
+// ------------------------------------------------------------ sources
+const get = async url => { const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+const time = v => typeof v === 'number' ? v * (v < 1e11 ? 1000 : 1) : Date.parse(v) || 0;
+const board = (d, trusted) => (d.data || []).map(j => ({ title: j.title, company: j.company_name, place: (j.location || '') + (j.remote ? ' remote' : ''), url: j.url, date: time(j.created_at), text: plainText(j.description), trusted }));
+function sources(who) {
+  const out = [], latin = who.words.filter(w => !/[а-я]/i.test(w)), cyrillic = who.words.filter(w => /[а-я]/i.test(w));
+  const own = M.languageCodes(who.languages).join(',');
+  if (who.places.length) for (const w of [...latin.slice(0, 14), ...cyrillic.slice(0, 3)]) out.push(['freehire', async () => (await get(`${API}/api/jobs/search?` + new URLSearchParams({ q: w, countries: who.places.join(','), languages: own }))).jobs.map(j => ({ ...j, date: time(j.date), text: plainText(j.text), trusted: true }))]);
+  if (who.places.includes('ch')) {
+    out.push(['arbeitnow.ch', async () => board(await get('https://www.arbeitnow.ch/api/job-board-api'), true)]);
+    out.push(['swissdevjobs.ch', async () => (await get('https://swissdevjobs.ch/api/jobsLight')).map(j => ({ title: j.name, company: j.company, place: j.actualCity || '', url: 'https://swissdevjobs.ch/jobs/' + j.jobUrl, date: time(j.activeFrom), text: [j.name, 'Technologies: ' + (j.technologies || []).join(', '), 'Language: ' + (j.language || '')].join('\n'), pay: j.annualSalaryFrom ? `CHF ${j.annualSalaryFrom} - ${j.annualSalaryTo}` : '', trusted: true }))]);
+  }
+  if (who.remote || who.places.includes('de')) for (const n of [1, 2, 3]) out.push(['arbeitnow', async () => board(await get('https://www.arbeitnow.com/api/job-board-api?page=' + n))]);
+  if (who.remote) {
+    out.push(['remotive', async () => (await get('https://remotive.com/api/remote-jobs')).jobs.map(j => ({ title: j.title, company: j.company_name, place: j.candidate_required_location || 'remote', url: j.url, date: time(j.publication_date), text: plainText(j.description), pay: j.salary }))]);
+    out.push(['remoteok', async () => (await get('https://remoteok.com/api')).filter(j => j.position).map(j => ({ title: j.position, company: j.company, place: j.location || 'remote', url: j.url, date: time(j.date), text: plainText(j.description) }))]);
+    out.push(['jobicy', async () => (await get('https://jobicy.com/api/v2/remote-jobs?count=100')).jobs.map(j => ({ title: plainText(j.jobTitle), company: plainText(j.companyName), place: j.jobGeo || 'remote', url: j.url, date: time(j.pubDate), text: plainText(j.jobDescription) }))]);
+  }
+  return out;
+}
+
+$('search').addEventListener('click', async () => {
+  const who = profile(), me = ++run;
+  if (!who.words.length) return say('Напиши поне една дума, която да стои в заглавието.', true);
+  if (!who.places.length && !who.remote) return say('Избери поне едно място.', true);
+  save(); jobs = []; draw([]); $('search').disabled = true; $('more').hidden = true;
+  const todo = sources(who), all = [], failed = new Set(); let done = 0;
+  await Promise.all(todo.map(async ([name, load], i) => {
+    await sleep(i * 250);
+    try { for (const j of await load()) if (j.title && /^https?:\/\//.test(j.url || '')) all.push({ ...j, source: name, company: j.company || '', place: String(j.place || '').replace(/,?\s*\bNULL\b/g, '') }); } catch { failed.add(name); }
+    if (me === run) say(`Търся: ${++done} от ${todo.length} заявки, ${all.length} обяви`);
+  }));
+  if (me !== run) return;
+  const seen = new Set(), dropped = [];
+  for (const j of all) {
+    const key = M.sameKey(j), long = M.tokens(j.title).length > 6 ? 't:' + M.tokens(j.title).join(' ') : key;
+    if (seen.has(j.url) || seen.has(key) || seen.has(long)) continue;
+    seen.add(j.url).add(key).add(long);
+    const c = M.check(who, j);
+    if (!c.why) jobs.push({ ...j, rank: c.rank }); else if (c.why !== 'words') dropped.push({ ...j, ...c });
+  }
+  jobs.sort((a, b) => b.rank - a.rank || b.date - a.date);
+  draw(dropped); $('search').disabled = false;
+  const missing = failed.size ? ` Не отговориха: ${[...failed].join(', ')}.` : '';
+  if (!jobs.length) return say(`Няма подходящи сред ${seen.size ? all.length : 0} обяви.${missing} Добави по-общи думи или още държави.`, true);
+  say(`${jobs.length} подходящи по заглавие от ${all.length}.${missing} ИИ чете първите…`);
+  judge(who, me, missing);
+});
+
+// ------------------------------------------------------------ judging: two models, a "no" needs both
+async function judge(who, me, note = '') {
+  const batch = jobs.filter(j => !j.v && !j.busy && !j.error).slice(0, AT_ONCE); let done = 0, stop = '';
+  $('more').hidden = true;
+  batch.forEach(j => { j.busy = true; }); draw();
+  const rules = M.adRules(who);
+  await Promise.all(batch.map(async j => {
+    const one = async model => { if (stop || me !== run) return null; try { return M.verdict(await ask(model, rules, M.adText(j)), j, who); } catch (e) { if (e.stop) stop = e.message; return null; } };
+    const [a, b] = await Promise.all([one(QUICK), one(CAREFUL)]);
+    j.v = M.together(a, b); j.busy = false; if (!j.v && !stop) j.error = true;
+    if (me !== run) return;
+    say(`ИИ прочете ${++done} от ${batch.length}…`); draw();
+  }));
+  if (me !== run) return;
+  const left = jobs.filter(j => !j.v && !j.error).length, good = jobs.filter(j => j.v && j.v.verdict !== 'no').length;
+  $('more').hidden = !left || !!stop; $('more').textContent = `Оцени още ${Math.min(AT_ONCE, left)}`;
+  say(stop || `Готово: ${good} си струва да видиш.${left ? ` Още ${left} чакат оценка.` : ''}${note}`, !!stop);
+}
+$('more').addEventListener('click', () => judge(profile(), run));
+
+// ------------------------------------------------------------ results
+const WHY = { excluded: 'изключена дума', place: 'друго място', old: 'стара', language: 'друг език' }, MODE = { remote: 'дистанционно', hybrid: 'хибридно', onsite: 'на място' };
+function card(j) {
+  const v = j.v, a = el('article', 'ad ' + (v?.verdict || '')), s = el('div', 'score', v ? String(v.score) : j.busy ? '…' : '–'), b = el('div', 'body'), h = el('h3'), link = el('a', '', j.title);
+  s.append(el('small', '', v ? { yes: 'става', maybe: 'виж', no: 'не' }[v.verdict] : j.busy ? 'чете' : 'чака'));
+  link.href = j.url; link.target = '_blank'; link.rel = 'noopener'; h.append(link);
+  b.append(h, el('p', 'meta', [j.company, j.place, j.date ? new Date(j.date).toLocaleDateString('bg-BG') : '', j.source].filter(Boolean).join(' · ')));
+  if (v) {
+    if (v.differ) b.append(el('p', 'flag', `Двата модела не са съгласни (${v.scores.join(' и ')}). Погледни я сам.`));
+    if (v.reason) b.append(el('p', '', v.reason));
+    const facts = [v.asks.length ? 'Иска ' + v.asks.join(', ') : v.unsure.length ? 'Може да иска ' + v.unsure.join(', ') : '', v.pay, MODE[v.mode], v.missing.length ? 'Липсва: ' + v.missing.join(', ') : '', v.partial ? 'само откъс от обявата' : '', v.checks < 2 ? 'прочетена от един модел' : ''].filter(Boolean);
+    if (facts.length) b.append(el('p', 'meta', facts.join(' · ')));
+  } else if (j.error) b.append(el('p', 'meta', 'ИИ не успя да я прочете. Отвори я сам.'));
+  a.append(s, b); return a;
+}
+function draw(dropped) {
+  const order = j => j.v ? { yes: 0, maybe: 1, no: 3 }[j.v.verdict] : 2;
+  $('list').replaceChildren(...[...jobs].sort((a, b) => order(a) - order(b) || (b.v?.score || 0) - (a.v?.score || 0) || b.rank - a.rank).map(card));
+  if (!dropped) return;
+  $('dropped').hidden = !dropped.length; $('dropped').querySelector('summary').textContent = `Отхвърлени, но с подходящо заглавие: ${dropped.length}`;
+  $('dropped').querySelector('div').replaceChildren(...dropped.sort((a, b) => b.rank - a.rank).slice(0, 80).map(j => { const p = el('p', 'meta'), l = el('a', '', j.title); l.href = j.url; l.target = '_blank'; l.rel = 'noopener'; p.append(l, ` · ${j.company} · ${WHY[j.why]}${j.detail ? ': ' + j.detail : ''}`); return p; }));
+}
+</script>
+</body>
+</html>
