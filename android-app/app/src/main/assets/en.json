@@ -1,5 +1,34 @@
 {
 "app":{
+"Двата модела не са съгласни (":"The two models disagree (",
+" и ":" and ",
+"По желание: търси с твой API ключ, без дневния лимит":"Optional: search with your own API key, without the daily limit",
+"Резерва, ако безплатният свърши: ":"Backup when the free one is used up: ",
+"Обявите чете ":"The ads are read by ",
+"Без ключ работи общият безплатен ИИ с дневен лимит. С твой API ключ търсиш без него. Ключът стои само в телефона и отива направо при избраната услуга.":"Without a key the shared free AI works, with a daily limit. With your own API key you search without it. The key stays only on this phone and goes straight to the chosen service.",
+"API ключ":"API key",
+"Чий е ключът":"Whose key it is",
+"Друга (съвместима с OpenAI)":"Other (OpenAI-compatible)",
+"Вземи ключ от тази услуга":"Get a key from this service",
+"Няма браузър за този линк.":"No browser for this link.",
+"Модел":"Model",
+"Безплатен модел.":"Free model.",
+"Приблизителна цена за 100 обяви: $":"Approximate price of 100 ads: $",
+"Първо безплатният ИИ, моят ключ е резерва":"Free AI first, my key as a backup",
+"Абонамент за ChatGPT, Claude или Gemini не е API ключ. Ключът се взема отделно и повечето услуги таксуват по него.":"A ChatGPT, Claude or Gemini subscription is not an API key. The key is obtained separately and most services charge for its use.",
+"Моят ИИ":"My AI",
+"Провери и запази":"Check and save",
+"Изтрий ключа":"Delete the key",
+"Ключът е изтрит.":"The key was deleted.",
+"В ключа има интервал или непознат знак. Копирай го пак.":"The key contains a space or an unknown character. Copy it again.",
+"Проверявам ключа…":"Checking the key\u2026",
+"Ключът работи. Обявите чете ":"The key works. The ads are read by ",
+"Услугата не прие този ключ. Провери дали е копиран целият и дали е избрана вярната услуга.":"The service did not accept this key. Check that all of it was copied and that the right service is chosen.",
+"По този ключ няма кредит. Зареди го при услугата.":"This key has no credit. Top it up at the service.",
+"Лимитът на този ключ е стигнат. Опитай пак по-късно.":"The limit of this key is reached. Try again later.",
+"Адресът трябва да започва с https://":"The address has to begin with https://",
+"Няма подходящ модел за този ключ.":"No suitable model for this key.",
+"Услугата не отговори. Ключът не е запазен, опитай пак след минута.":"The service did not answer. The key was not saved, try again in a minute.",
 "Пауза. Можеш да разглеждаш страницата. ▶ продължава.":"Paused. You can look around the page. ▶ goes on.",
 "Липсва част от приложението: agent.js":"A part of the app is missing: agent.js",
 "Зареждам сайтовете за „":"Loading the sites for “",
@@ -488,7 +517,5 @@
 "Няма.":"None.",
 "❌ Отхвърлени (":"❌ Rejected (",
 "Скрити от теб":"Hidden by you"
-},
-"Двата модела не са съгласни (":"The two models disagree (",
-" и ":" and "
+}
 }
