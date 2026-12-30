@@ -46,19 +46,30 @@ PY
   step "tap $1 at: $xy"
   [ -n "$xy" ] && [ "$xy" != None ] && adb shell input tap $xy
 }
+# The menu is longer than its window: seen from the top and, after a swipe, from the bottom. It ends scrolled back up.
+menu_dump() {
+  rm -f "$1" "$OUT/part1.xml" "$OUT/part2.xml"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/part1.xml" >/dev/null 2>&1
+  adb shell input swipe 540 1700 540 700 400; sleep 2
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/part2.xml" >/dev/null 2>&1
+  [ "${2:-}" = stay ] || { adb shell input swipe 540 700 540 1700 400; sleep 2; }
+  cat "$OUT/part1.xml" "$OUT/part2.xml" > "$1" 2>/dev/null
+}
 # The emulator speaks English, so the app starts in English: not one Bulgarian word in the bar and the menu.
 # Then the switch in the menu turns it to Bulgarian, and everything below looks for the Bulgarian texts.
 ENGLISH=no
 for try in 1 2 3; do
 tap "Panel"; sleep 2
-rm -f "$OUT/english.xml"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/english.xml" >/dev/null 2>&1
+menu_dump "$OUT/english.xml" stay     # the language stands near the end
 ENGLISH=$(python3 - "$OUT/english.xml" <<'PY'
 import re, sys
-try: s = open(sys.argv[1], encoding='utf-8').read().split('class="android.webkit.WebView"')[0]
+try:
+    s = open(sys.argv[1], encoding='utf-8').read()
+    s = ''.join(part.split('class="android.webkit.WebView"')[0] for part in s.split('<?xml'))
 except OSError: s = ''
 texts = [t.replace('ИИ + ITSM', '') for t in re.findall(r'(?:text|content-desc)="([^"]+)"', s)]
 left = [t for t in texts if re.search('[А-Яа-я]', t) and 'Език / Language' not in t and 'Натисни за' not in t]
-names = ['Profiles', 'My CV', 'Rate the open job', 'Search everywhere', 'Results', 'Old manual tools']
+names = ['Profiles', 'My CV', 'My AI', 'Rate the open job', 'Search everywhere', 'Results', 'Old manual tools']
 print('ok' if not left and all(n in texts for n in names) else 'left %s texts %s' % (left, len(texts)))
 PY
 )
@@ -92,21 +103,28 @@ for i in 1 2 3 4 5; do
   grep -q "Какво намери ИИ" "$OUT/results.xml" && grep -q "Отвори обявата\|Отхвърлени" "$OUT/results.xml" && { RESULTS=yes; break; }
 done
 step "results page parts: title $(grep -c "Какво намери ИИ" "$OUT/results.xml"), open $(grep -c "Отвори обявата" "$OUT/results.xml"), rejected $(grep -c "Отхвърлени" "$OUT/results.xml"), texts $(grep -o 'text="[^"]' "$OUT/results.xml" | wc -l)"
+# With the shared free allowance used up there is nothing to judge: then the page has to open and the agent has to say why.
+[ "$RESULTS" = no ] && grep -q "Какво намери ИИ" "$OUT/results.xml" && grep -q "лимит за днес е изчерпан" "$OUT/agent.log" && RESULTS=yes && step "no free AI left today: verdicts NOT tested in this run"
 step "results page shown: $RESULTS"
 tap "Панел"; sleep 2
 # Every button of the bar and of the menu is there and at least 48dp high: a finger must hit it.
 MENU=no
 for try in 1 2 3 4; do
-rm -f "$OUT/menu.xml"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/menu.xml" >/dev/null 2>&1
+menu_dump "$OUT/menu.xml"
 MENU=$(python3 - "$OUT/menu.xml" "$(adb shell wm density | grep -o '[0-9]*' | tail -1)" <<'PY'
 import re, sys
-try: s = open(sys.argv[1], encoding='utf-8').read().split('class="android.webkit.WebView"')[0]
+try:
+    s = open(sys.argv[1], encoding='utf-8').read()
+    s = ''.join(part.split('class="android.webkit.WebView"')[0] for part in s.split('<?xml'))
 except OSError: s = ''
-names = ['Профили', 'Моето CV', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Workday', 'Настолен изглед', 'Език / Language', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
+names = ['Профили', 'Моето CV', 'Моят ИИ', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Workday', 'Настолен изглед', 'Език / Language', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
 bad = [n for n in names if '"' + n + '"' not in s and not (n.startswith('Старт') and '"Продължи"' in s)]
-sizes = [round((int(b) - int(a)) * 160 / int(sys.argv[2])) for a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)]
-sizes = sizes[1:]   # the first is the status line, not a button
-print('ok' if not bad and len(sizes) >= 13 and min(sizes) >= 48 else 'missing %s sizes %s' % (bad, sizes))
+window = re.search(r'class="android.widget.ScrollView"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)
+top, bottom = (int(window[1]), int(window[2])) if window else (0, 99999)
+spans = {(int(a), int(b)) for a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)}
+spans = {(a, b) for a, b in spans if a != top and b != bottom}        # cut by the edge of the window
+sizes = [round((b - a) * 160 / int(sys.argv[2])) for a, b in sorted(spans)][1:]   # the first is the status line, not a button
+print('ok' if not bad and len(sizes) >= 9 and min(sizes) >= 48 else 'missing %s sizes %s' % (bad, sizes))
 PY
 )
 [ "$MENU" = ok ] && break; sleep 4
@@ -118,6 +136,11 @@ PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "
 step "profile editor shown: $PROFILE"
 tap "Откажи"; sleep 2
 tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
+tap "Моят ИИ"; sleep 3               # the person's own key: the question opens and closes; no key is typed here
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ownkey.xml" >/dev/null 2>&1
+OWNKEY=no; grep -q "API ключ" "$OUT/ownkey.xml" && grep -q "Провери и запази" "$OUT/ownkey.xml" && OWNKEY=yes
+step "own key screen shown: $OWNKEY"
+tap "Затвори"; sleep 2
 tap "Провери сайтовете"           # no AI calls: which of the sites really give advertisements
 for i in $(seq 34); do sleep 6; grep -q "Работят .* сайта" "$OUT/agent.log" && break; done
 step "sites checked: $(grep -o "Работят .* сайта" "$OUT/agent.log" | head -1)"
@@ -147,7 +170,8 @@ if ! adb shell echo yes >/dev/null 2>&1; then
   [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] && exit 0
   exit 1
 fi
-[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] && [ "$WORKDAY" = yes ] || exit 1
+[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] && [ "$OWNKEY" = yes ] || exit 1
+[ "$WORKDAY" = yes ] || grep -q "лимит за днес е изчерпан" "$OUT/agent.log" || exit 1
 grep -q "daily check: new" "$OUT/agent.log" || { echo "the morning check did not run"; exit 1; }
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
