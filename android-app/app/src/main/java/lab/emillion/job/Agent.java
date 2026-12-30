@@ -49,10 +49,13 @@ final class Agent {
 
     private static final String RAW = "https://raw.githubusercontent.com/emillion-lab/JOB/main/";
     private static final String SEEDS_URL = RAW + "android-app/app/src/main/assets/agent-seeds.json";
+    private static final String WORKDAY_URL = RAW + "android-app/app/src/main/assets/agent-workday.json";
     static final int MAX_AI_CALLS = 80;          // per run; the free allocation is 400 a day for all projects
     private static final int MAX_PER_LISTING = 6;
     private static final int MIN_GAP_MS = 4000;             // between any two pages
     private static final int SITE_GAP_MS = 12000;           // between two pages of the same site: slow, so as not to load it
+    private static final int WORKDAY_GAP_MS = 15000;        // all Workday employers share one limit, so the pause is between any two pages
+    private static final int WORKDAY_MISSES = 3;            // refusals or unreadable lists in a row, then the round ends
     private static final int MAX_PER_SITE = 30;             // pages of one site in one run
     private static final int KEEP_RESULTS = 300;
     private static final long SEEN_MS = 21L * 24 * 3600 * 1000;
@@ -86,7 +89,8 @@ final class Agent {
     private int resting, aiFailures, listingsTotal, listingsOpened;
     private String script = "";
     private Profile me = Profile.main();
-    private boolean active, paused, opened, probing;
+    private boolean active, paused, opened, probing, workday;
+    private int misses;
     private final List<String> probe = new ArrayList<>();
     private int run;                 // every step carries this number; a late callback of an old step is dropped
     private int aiCalls, read, good, maybe;
@@ -108,13 +112,24 @@ final class Agent {
         if (!active) probing = false;
     }
 
+    /** A round of its own: only the career pages of employers that use Workday, from agent-workday.json. */
+    void startWorkday() {
+        if (active) return;
+        workday = true;
+        start();
+        if (!active) workday = false;
+    }
+
+    /** Advertisements waiting from a Workday round are kept apart from those of ▶. */
+    private String pendingKey() { return me.key(workday ? PENDING + "_workday" : PENDING); }
+
     void start() {
         if (active) { if (paused) resume(); else pause(T.t("Пауза. Можеш да разглеждаш страницата. ▶ продължава.")); return; }
         try { script = host.asset("agent.js"); }
         catch (IOException e) { host.status(T.t("Липсва част от приложението: agent.js")); return; }
         me = host.profile();
         active = true; paused = false; current = null; excerpt = null;
-        aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = 0;
+        aiCalls = read = good = maybe = resting = aiFailures = listingsOpened = misses = 0;
         listings.clear(); jobs.clear(); refused.clear(); robots.clear(); pagesBySite.clear(); skipped.clear(); retried.clear(); bySite.clear(); counted.clear();
         loadMemory();
         if (probing) { jobs.clear(); walked = new JSONObject(); }
@@ -123,18 +138,20 @@ final class Agent {
         say(T.t("Зареждам сайтовете за „") + me.name + T.t("“…"));
         background(step, () -> {
             String seeds;
-            try { seeds = String.valueOf(get(SEEDS_URL)); new JSONObject(seeds).getJSONArray("listings"); }
-            catch (Exception offline) { seeds = host.asset("agent-seeds.json"); }
+            final boolean wd = workday;
+            try { seeds = String.valueOf(get(wd ? WORKDAY_URL : SEEDS_URL)); new JSONObject(seeds).getJSONArray(wd ? "companies" : "listings"); }
+            catch (Exception offline) { seeds = host.asset(wd ? "agent-workday.json" : "agent-seeds.json"); }
             return seeds;
         }, (value, error) -> {
             if (error != null) { stop(T.t("Не мога да заредя списъка със сайтове.")); return; }
-            for (String site : Profile.lines(me.sites)) {
+            for (String site : Profile.lines(workday ? "" : me.sites)) {
                 if (!site.startsWith("https://")) continue;
                 if (System.currentTimeMillis() - walked.optLong(site) < REST_MS) { resting++; continue; }
                 listings.add(new Page("listing", site, hostOf(site), "", ""));
             }
             try {
                 JSONObject all = new JSONObject(value);
+                if (workday) addWorkday(all);
                 // Search pages made from the person's own words, mixed with the fixed lists, so neither waits for the other.
                 List<ArrayDeque<Page>> lanes = new ArrayList<>();
                 JSONArray searches = all.optJSONArray("searches");
@@ -145,7 +162,7 @@ final class Agent {
                     lanes.add(lane);
                 }
                 ArrayDeque<Page> fixed = new ArrayDeque<>();
-                JSONArray list = all.getJSONArray("listings");
+                JSONArray list = workday ? new JSONArray() : all.getJSONArray("listings");
                 for (int i = 0; me.standardSites && i < list.length(); i++) addListing(fixed, list.getJSONObject(i).getString("url"), list.getJSONObject(i));
                 lanes.add(0, fixed);
                 for (boolean more = true; more; ) {
@@ -162,6 +179,26 @@ final class Agent {
                 : T.t("Този профил няма сайтове. Добави ги в ☰ → Профили.")); return; }
             next();
         });
+    }
+
+    /** One search page per employer and topic; the first topic of every employer comes before the second of any. */
+    private void addWorkday(JSONObject all) throws JSONException {
+        JSONArray companies = all.getJSONArray("companies");
+        List<String> wanted = me.countries();
+        for (int round = 0, left = companies.length(); left > 0; round++) {
+            left = 0;
+            for (int i = 0; i < companies.length(); i++) {
+                JSONObject c = companies.getJSONObject(i);
+                if (!wanted.isEmpty() && !wanted.contains(c.optString("country"))) continue;
+                JSONArray topics = c.has("topics") ? c.getJSONArray("topics") : all.getJSONArray("topics");
+                if (round >= topics.length()) continue;
+                left++;
+                String base = c.getString("base"), words = (c.optString("place") + " " + topics.getString(round)).trim();
+                JSONObject o = new JSONObject().put("site", c.getString("site"))
+                    .put("jobLink", all.getString("jobLink").replace("{host}", hostOf(base).replace(".", "\\.")));
+                addListing(listings, base + (words.isEmpty() ? "" : "?q=" + android.net.Uri.encode(words)), o);
+            }
+        }
     }
 
     private void addListing(ArrayDeque<Page> lane, String url, JSONObject o) throws JSONException {
@@ -190,7 +227,7 @@ final class Agent {
         requeue();
         savePending();
         saveReport();
-        probing = false;
+        probing = false; workday = false;
         active = false; paused = false; run++;
         ui.removeCallbacksAndMessages(null);
         say(why + " " + totals());
@@ -207,6 +244,7 @@ final class Agent {
 
     private void finish(String why) {
         savePending();
+        workday = false;
         if (probing) {
             probing = false;
             active = false; paused = false; run++; current = null;
@@ -305,7 +343,7 @@ final class Agent {
             if (pages >= MAX_PER_SITE) { skip(where + T.t(": стига за днес, ") + MAX_PER_SITE + T.t(" страници")); return; }
             pagesBySite.put(where, pages + 1);
             long now = System.currentTimeMillis(), site = lastBySite.containsKey(where) ? lastBySite.get(where) : 0;
-            long wait = Math.max(0, Math.max(lastLoad + MIN_GAP_MS, site + SITE_GAP_MS) - now);
+            long wait = Math.max(0, Math.max(lastLoad + (workday ? WORKDAY_GAP_MS : MIN_GAP_MS), site + SITE_GAP_MS) - now);
             if (wait > 1500) host.status(T.t("Изчаквам ") + (wait + 999) / 1000 + T.t(" сек., за да не натоварвам ") + where);
             later(step, wait, () -> {
                 // Mark the page being left first; load only then (or after a second, if it does not answer).
@@ -374,10 +412,11 @@ final class Agent {
         final Page page = current;
         // The person's own sites have no known address pattern: offer every longer link and let the model tell jobs from menus.
         final boolean open = page.pattern.isEmpty();
-        js(script + ";JSON.stringify({ready:document.readyState,anchors:document.links.length,jobs:JSON.parse(__jobAgent.list(" + JSONObject.quote(page.pattern) + "))})", raw -> {
+        js(script + ";JSON.stringify({ready:document.readyState,anchors:document.links.length,none:/\\b0 jobs found/i.test(document.body?document.body.innerText:''),jobs:JSON.parse(__jobAgent.list(" + JSONObject.quote(page.pattern) + "))})", raw -> {
             if (step != run) return;
             final List<JSONObject> fresh = new ArrayList<>();
             int total = 0;
+            final JobFilter sieve = new JobFilter(me, System.currentTimeMillis());
             JSONObject answer = object(raw);
             boolean ready = answer != null && answer.optString("ready").equals("complete");
             try {
@@ -390,9 +429,17 @@ final class Agent {
                 }
                 for (int i = 0; i < all.length() && fresh.size() < (open ? 80 : 40); i++) {
                     JSONObject o = all.getJSONObject(i);
-                    if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url"))) fresh.add(o);
+                    // On Workday most of a list is engineers and interns: the person's own exclusions spare the AI requests.
+                    if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url")) && !(workday && sieve.excludes(title(o)))) fresh.add(o);
                 }
             } catch (Exception e) { total = 0; }
+            if (total > 0) misses = 0;
+            if (total == 0 && workday && answer != null && answer.optBoolean("none")) {
+                misses = 0; walked(page.url);
+                say(page.site + T.t(": няма обяви за това търсене."));
+                later(step, 1500, this::next);
+                return;
+            }
             // A list still loading over a slow network gets up to a minute before it counts as empty.
             if (total == 0 && tries < (ready ? 4 : 30)) { later(step, 2000, () -> choose(step, tries + 1)); return; }
             if (total == 0) Log.i("JOBAgent", "no job links: ready=" + ready + " links=" + (answer == null ? -1 : answer.optInt("anchors")));
@@ -403,13 +450,14 @@ final class Agent {
                 return;
             }
             if (total == 0 && !probing && retried.add(page.url)) {
+                if (workdayRefuses()) return;
                 listings.addLast(page); listingsTotal++;
                 say(page.site + T.t(": списъкът не се зареди. Ще опитам пак накрая."));
                 later(step, 1500, this::next);
                 return;
             }
             if (total == 0) { skip(page.site + T.t(": не намирам обяви на ") + page.url); return; }
-            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + T.t(" обяви, всички вече прегледани.")); later(step, 1500, this::next); return; }
+            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + T.t(workday ? " обяви, нищо ново за теб." : " обяви, всички вече прегледани.")); later(step, 1500, this::next); return; }
             say(page.site + ": " + fresh.size() + T.t(" нови обяви. ИИ избира кои да отвори…"));
             js("__jobAgent.glide(9000)", null);
             StringBuilder list = new StringBuilder();
@@ -551,8 +599,16 @@ final class Agent {
         }
         if (!skipped.contains(why) && skipped.size() < 40) skipped.add(why);
         say(T.t("Пропускам · ") + why);
+        if (current != null && current.kind.equals("listing") && workdayRefuses()) return;
         final int step = ++run;
         later(step, 1800, this::next);
+    }
+
+    /** Several failures in a row mean Workday has had enough: stop the round instead of trying employer after employer. */
+    private boolean workdayRefuses() {
+        if (!workday || ++misses < WORKDAY_MISSES) return false;
+        finish(T.t("Workday отказа няколко пъти подред. Спрях, за да не го натоварвам. Опитай пак по-късно."));
+        return true;
     }
 
     // ------------------------------------------------------------ callbacks from the browser
@@ -593,7 +649,7 @@ final class Agent {
     }
 
     void forget(Profile p) {
-        host.prefs().edit().remove(p.key(RESULTS)).remove(p.key(SEEN)).remove(p.key(PENDING)).remove(p.key(WALKED)).remove(p.key(REPORT)).apply();
+        host.prefs().edit().remove(p.key(RESULTS)).remove(p.key(SEEN)).remove(p.key(PENDING)).remove(p.key(PENDING + "_workday")).remove(p.key(WALKED)).remove(p.key(REPORT)).apply();
     }
 
     private void store(JSONObject ad, JSONObject verdict, String key, String site) {
@@ -627,7 +683,7 @@ final class Agent {
         JSONArray out = new JSONArray();
         Set<String> urls = new HashSet<>();
         for (Page p : jobs) if (!seen.has(p.url) && urls.add(p.url)) out.put(new JSONArray().put(p.url).put(p.site).put(p.title));
-        host.prefs().edit().putString(me.key(PENDING), out.toString()).apply();
+        host.prefs().edit().putString(pendingKey(), out.toString()).apply();
     }
 
     private void loadMemory() {
@@ -640,7 +696,7 @@ final class Agent {
                 long at = old.optLong(names.getString(i));
                 if (System.currentTimeMillis() - at < SEEN_MS) seen.put(names.getString(i), at);
             }
-            JSONArray waiting = new JSONArray(host.prefs().getString(me.key(PENDING), "[]"));
+            JSONArray waiting = new JSONArray(host.prefs().getString(pendingKey(), "[]"));
             for (int i = 0; i < waiting.length(); i++) {
                 JSONArray p = waiting.getJSONArray(i);
                 jobs.add(new Page("job", p.getString(0), p.getString(1), "", p.getString(2)));
