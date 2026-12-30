@@ -15,6 +15,12 @@ final class AgentRules {
 
     static final int SHORT_TEXT = 900;
 
+    /** Milliseconds to wait before the next page; never longer than the longer gap, whatever the clock says. */
+    static long pause(long now, long lastLoad, long gap, long lastOfSite, long siteGap) {
+        long until = Math.max(lastLoad + gap, lastOfSite + siteGap);
+        return Math.max(0, Math.min(until - now, Math.max(gap, siteGap)));
+    }
+
     // ------------------------------------------------------------ robots.txt (RFC 9309: longest match, allow wins a tie)
     static boolean robotsAllow(String robots, String pathAndQuery) {
         List<String[]> rules = new ArrayList<>();
