@@ -1,0 +1,49 @@
+// One language for all pages, remembered in this browser. The Bulgarian text is the key, so a missing translation shows Bulgarian.
+const EN = {
+  'JOB: обяви по твоето CV': 'JOB: jobs that match your CV', 'Обяви по твоето CV': 'Jobs that match your CV', 'Търсене по CV': 'Search by CV', 'Сутрешен отчет': 'Morning report', 'Приложение': 'Android app',
+  'Къде търсиш работа?': 'Where do you want to work?', 'Качи CV и намери обяви': 'Upload CV and find jobs', 'Качи друго CV': 'Upload another CV',
+  'PDF, Word (.docx) или текст. Останалото става само, обикновено за 1–2 минути.': 'PDF, Word (.docx) or text. The rest happens by itself, usually in 1–2 minutes.',
+  'Файлът се чете в телефона. Към ИИ отива само текстът, без имейл, телефон и линкове. CV-то не се записва.': 'The file is read on your device. Only its text goes to the AI, without e-mail, phone and links. The CV is not stored.',
+  'Или постави текста на CV-то': 'Or paste the text of your CV', 'Продължи с този текст': 'Continue with this text', 'Текст на CV': 'CV text',
+  'Докъде стигна': 'Progress', 'Чета файла': 'Reading the file', 'ИИ разбира опита ти': 'AI works out your experience', 'Търся обяви': 'Looking for jobs', 'Два ИИ модела четат обявите': 'Two AI models read the ads',
+  'Спри': 'Stop', 'чака': 'waiting', 'готово': 'done', 'спряно': 'stopped', '{0} сек': '{0} s', 'Остави страницата отворена.': 'Keep this page open.',
+  '{0} думи': '{0} words', 'до половин минута': 'up to half a minute', '{0} от {1} заявки, {2} обяви': '{0} of {1} queries, {2} ads', '{0} обяви, {1} с подходящо заглавие': '{0} ads, {1} with a suitable title', 'прочетени {0} от {1}': '{0} of {1} read',
+  'Готово за {0} сек': 'Done in {0} s', '{0} обяви, {1} с подходящо заглавие, {2} подходящи след прочитане': '{0} ads, {1} with a suitable title, {2} suitable after reading', 'Новото CV заменя сегашния профил.': 'The new CV replaces the current profile.', 'Откажи': 'Cancel', 'Търсенето е спряно': 'The search was stopped', 'Не стана': 'It did not work',
+  'Какво търся за теб': 'What I look for', 'Промени': 'Edit', 'Затвори': 'Close', 'Търси пак': 'Search again', 'Търси с промените': 'Search with the changes', 'Изтрий всичко': 'Delete everything', 'и още {0}': 'and {0} more',
+  'Каква работа': 'What kind of job', 'Можеш да добавиш и желаната заплата.': 'You can add the pay you want.', 'Опит': 'Experience', 'Езици, които говориш': 'Languages you speak', 'Думи в заглавието, по една на ред': 'Words in the title, one per line', 'Не показвай, ако в заглавието има': 'Hide when the title contains', 'Колко стари обяви': 'How old the ads may be',
+  'до 7 дни': 'up to 7 days', 'до 14 дни': 'up to 14 days', 'до 30 дни': 'up to 30 days', 'до 60 дни': 'up to 60 days',
+  'Резултати': 'Results', 'Последно търсене: {0}': 'Last search: {0}', 'Подходящи': 'Suitable', 'Запазени': 'Saved', 'Чакат оценка': 'Not read yet', 'Не стават': 'Not suitable', 'Отпаднали': 'Filtered out',
+  'Оцени още {0}': 'Read {0} more', 'става': 'fits', 'виж': 'check', 'не': 'no', 'чете': 'reading', 'Отвори обявата': 'Open the ad', 'Запази': 'Save', 'Запазена': 'Saved ✓', 'Скрий': 'Hide', 'Нова': 'New',
+  'Двата модела не са съгласни ({0}). Погледни я сам.': 'The two models disagree ({0}). Look at it yourself.', 'Иска {0}': 'Asks for {0}', 'Може да иска {0}': 'May ask for {0}', 'Липсва: {0}': 'Missing: {0}', 'само откъс от обявата': 'only an excerpt of the ad', 'прочетена от един модел': 'read by one model', 'ИИ не успя да я прочете. Отвори я сам.': 'The AI could not read it. Open it yourself.',
+  'дистанционно': 'remote', 'хибридно': 'hybrid', 'на място': 'on site', 'изключена дума: {0}': 'excluded word: {0}', 'друго място: {0}': 'another place: {0}', 'по-стара от избраното': 'older than chosen', 'иска друг език: {0}': 'another language: {0}',
+  'Още няма оценени като подходящи. Виж „Чакат оценка“.': 'Nothing judged suitable yet. See “Not read yet”.', 'Тук няма нищо.': 'Nothing here.', 'ИИ чете първите обяви. Подходящите ще се появят тук.': 'The AI is reading the first ads. Suitable ones will appear here.',
+  'Няма обяви с такова заглавие. Натисни „Промени“ и добави по-общи думи, още държави или по-стари обяви.': 'No ads with such a title. Press “Edit” and add more general words, more countries or older ads.',
+  'Не отговориха: {0}.': 'Did not answer: {0}.', 'Избери поне едно място.': 'Choose at least one place.', 'Напиши поне една дума за заглавието.': 'Write at least one word for the title.',
+  'Във файла почти няма текст, вероятно е сканиран. Постави текста на ръка.': 'The file has almost no text, it is probably a scan. Paste the text by hand.', 'Файлът не се прочете: {0}. Можеш да поставиш текста.': 'The file could not be read: {0}. You can paste the text.',
+  'старият формат .doc не се чете, запази го като .docx или PDF': 'the old .doc format is not supported, save it as .docx or PDF', 'четецът за Word не се зареди': 'the Word reader did not load',
+  'ИИ не успя да прочете CV-то. Опитай пак след минута.': 'The AI could not read the CV. Try again in a minute.', 'Безплатният ИИ за днес свърши. Опитай утре след 2:00.': 'The free AI is used up for today. Try tomorrow.', 'Да изтрия ли профила и резултатите от този браузър?': 'Delete the profile and the results from this browser?',
+  'България': 'Bulgaria', 'Швейцария': 'Switzerland', 'Люксембург': 'Luxembourg', 'Германия': 'Germany', 'Австрия': 'Austria', 'Нидерландия': 'Netherlands', 'Ирландия': 'Ireland', 'Чехия': 'Czechia', 'Норвегия': 'Norway', 'Дистанционно': 'Remote',
+  // the morning report
+  'JOB: сутрешен отчет': 'JOB: morning report', 'Зареждане…': 'Loading…', 'Търсене': 'Search', 'заглавие, фирма, текст': 'title, company, text', 'Държава': 'Country', 'Източник': 'Source', 'Съвпадение': 'Match', 'Друг език': 'Another language', 'Всички': 'All', 'Не искат друг език': 'Ask for no other language', 'Изискват друг език': 'Require another language', 'Немски (задължителен или желан)': 'German (required or preferred)', 'Непроверени от модела': 'Not checked by the model',
+  'Заплата': 'Pay', 'Над моя праг': 'Above my floor', 'Под моя праг': 'Below my floor', 'Не е посочена': 'Not stated', 'AI в ролята': 'AI in the role', 'Само с AI': 'Only with AI', 'Мое решение': 'My decision', 'Без решение': 'No decision', 'Кандидатствано': 'Applied', 'Отхвърлени': 'Rejected', 'Отхвърли': 'Reject', 'Само дистанционни': 'Only remote', 'Само на място': 'Only on site', 'Мин. резултат': 'Lowest score', 'Подреди по': 'Sort by', 'Резултат': 'Score', 'Дата': 'Date', 'Фирма': 'Company', 'Нови': 'New', 'Само нови': 'Only new', 'Свали CSV': 'Download CSV',
+  'Силно': 'Strong', 'Правдоподобно': 'Plausible', 'Разтягане': 'Stretch', 'Слабо': 'Weak', 'Само ключови думи': 'Keywords only', 'Без оценка': 'Not rated', 'Хибридно': 'Hybrid', 'На място': 'On site', 'Друг език не се иска': 'No other language asked for', 'Езикът не е проверен — отвори обявата': 'Language not checked, open the ad', 'Заплата: не е посочена': 'Pay: not stated', 'Повече': 'More', 'Изречения за език: ': 'Sentences about language: ', 'Съвпада: ': 'Matches: ', 'Липсва: ': 'Missing: ', 'Пречи: ': 'Obstacles: ', 'Отвори обявата ↗': 'Open the ad ↗', 'Няма валиден линк': 'No valid link', '(без заглавие)': '(no title)', 'Няма обяви с тези филтри.': 'No ads with these filters.', 'Решение': 'Decision', 'Показани {0} от {1}': '{0} of {1} shown', '{0}: задължителен': '{0}: required', '{0}: желан': '{0}: preferred', 'споменат {0}': 'mentions {0}',
+  'Данни от {0} UTC · събрани {1} · над прага {2}': 'Data from {0} UTC · collected {1} · above the floor {2}', 'Отчетът се прави сам в делнични дни. Търси в: {0}.': 'The report is made by itself on weekdays. It searches in: {0}.', 'Не успях да заредя отчета: {0}': 'The report did not load: {0}', '≈ {0} нето/мес · праг {1}': '≈ {0} net/month · floor {1}', '≈ {0} нето/мес · под прага {1}': '≈ {0} net/month · below the floor {1}', 'Пълен текст: ': 'Full text: ', 'Откъс: ': 'Excerpt: ',
+  'Езикът, режимът на работа и заплатата идват от модела, който е чел пълния текст на обявата. При „непроверени“ е видян само откъс — отвори обявата. Заплатата е груба сметка към евро нето на месец.': 'Language, work mode and pay come from the model that read the full ad. For “not checked” only an excerpt was seen, so open the ad. Pay is a rough estimate in net euro a month.',
+  'За напреднали: отчетът в GitHub': 'Advanced: the report on GitHub', 'Тези страници се отварят в GitHub и искат вход.': 'These pages open on GitHub and need a sign-in.', 'Пусни отчета сега': 'Run the report now', 'Файл с държави и източници': 'File with countries and sources', 'Роли и думи за отчета': 'Roles and words of the report', 'Старото табло': 'The old board'
+};
+let lang = 'bg';
+try { lang = localStorage.getItem('job-lang') || (/^bg/i.test(navigator.language) ? 'bg' : 'en'); } catch {}
+export const english = () => lang === 'en';
+export const t = (text, ...values) => ((english() && EN[text]) || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+/** Elements marked data-t hold their Bulgarian text; data-t-label names an attribute text. */
+export function translate(root = document) {
+  document.documentElement.lang = lang;
+  for (const e of root.querySelectorAll('[data-t]')) { e.dataset.t ||= e.textContent.trim(); e.textContent = t(e.dataset.t); }
+  for (const e of root.querySelectorAll('[data-t-hint]')) { e.dataset.tHint ||= e.placeholder; e.placeholder = t(e.dataset.tHint); }
+  for (const b of root.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+}
+/** Wires the БГ | EN buttons; changed() redraws what the page wrote by itself. */
+export function languageButtons(changed) {
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('job-lang', lang); } catch {} translate(); changed(); });
+  translate();
+}
