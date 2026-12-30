@@ -138,7 +138,7 @@ tap "Откажи"; sleep 2
 tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
 tap "Моят ИИ"; sleep 3               # the person's own key: the question opens and closes; no key is typed here
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ownkey.xml" >/dev/null 2>&1
-OWNKEY=no; grep -q "API ключ" "$OUT/ownkey.xml" && grep -q "Провери и запази" "$OUT/ownkey.xml" && OWNKEY=yes
+OWNKEY=no; grep -q "API ключ" "$OUT/ownkey.xml" && grep -q "Чий е ключът" "$OUT/ownkey.xml" && grep -q "Провери и запази\|ПРОВЕРИ И ЗАПАЗИ" "$OUT/ownkey.xml" && OWNKEY=yes
 step "own key screen shown: $OWNKEY"
 tap "Затвори"; sleep 2
 tap "Провери сайтовете"           # no AI calls: which of the sites really give advertisements
