@@ -120,11 +120,14 @@ tap "Моето CV"; sleep 2; tap "Затвори"; sleep 1
 tap "Провери сайтовете"           # no AI calls: which of the sites really give advertisements
 for i in $(seq 34); do sleep 6; grep -q "Работят .* сайта" "$OUT/agent.log" && break; done
 step "sites checked: $(grep -o "Работят .* сайта" "$OUT/agent.log" | head -1)"
-# The Workday round: opens search pages of employers one by one. Reported only; a refusal must not fail the build.
+# The Workday round: opens search pages of employers one by one. A refusal by Workday must not fail the build,
+# but the round has to end by itself or go from page to page: a round that hangs is our fault.
 tap "Панел"; sleep 2; tap "Workday"
 for i in $(seq 20); do sleep 6; [ "$(grep -c 'landed https://[^ ]*myworkday' "$OUT/agent.log")" -ge 3 ] && break; done
 sleep 8; shot 12-workday; tap "Стоп"; sleep 3
-step "workday pages opened: $(grep -c 'landed https://[^ ]*myworkday' "$OUT/agent.log")"
+WD_OPENED=$(grep -c 'landed https://[^ ]*myworkday' "$OUT/agent.log"); WD_REFUSED=$(grep -c 'skip [^ ]*myworkday' "$OUT/agent.log")
+WORKDAY=no; [ $((WD_OPENED + WD_REFUSED)) -ge 3 ] && WORKDAY=yes
+step "workday pages opened: $WD_OPENED, refused: $WD_REFUSED, goes on: $WORKDAY"
 # Slow mobile network from here on: the agent must wait for the new page, never reread the old one.
 step "slow network: $(adb emu network delay 2000:3000 | tr -d "\r\n") $(adb emu network speed umts | tr -d "\r\n")"
 tap "Старт на ИИ агента"          # must go on with waiting jobs or new lists, not repeat the walked ones
@@ -143,7 +146,7 @@ if ! adb shell echo yes >/dev/null 2>&1; then
   [ "$READ" -ge 3 ] && [ "$STARTS" -ge 2 ] && [ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] && exit 0
   exit 1
 fi
-[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] || exit 1
+[ "$RESULTS" = yes ] && [ "$PROFILE" = yes ] && [ "$FOUND" = yes ] && [ "$MENU" = ok ] && [ "$ENGLISH" = ok ] && [ "$WORKDAY" = yes ] || exit 1
 grep -q "daily check: new" "$OUT/agent.log" || { echo "the morning check did not run"; exit 1; }
 step "alive: $(adb shell echo yes 2>&1) pid: $(adb shell pidof "$PKG" 2>&1)"
 adb shell pidof "$PKG" >/dev/null || { echo "the app is not running"; exit 1; }
