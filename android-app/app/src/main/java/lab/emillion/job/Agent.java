@@ -54,7 +54,7 @@ final class Agent {
     private static final int MAX_PER_LISTING = 6;
     private static final int MIN_GAP_MS = 4000;             // between any two pages
     private static final int SITE_GAP_MS = 12000;           // between two pages of the same site: slow, so as not to load it
-    private static final int WORKDAY_GAP_MS = 15000;        // all Workday employers share one limit, so the pause is between any two pages
+    private static final int WORKDAY_GAP_MS = 8000;        // all Workday employers share one limit, so the pause is between any two pages
     private static final int WORKDAY_MISSES = 3;            // refusals or unreadable lists in a row, then the round ends
     private static final int MAX_PER_SITE = 30;             // pages of one site in one run
     private static final int KEEP_RESULTS = 300;
@@ -343,7 +343,7 @@ final class Agent {
             if (pages >= MAX_PER_SITE) { skip(where + T.t(": стига за днес, ") + MAX_PER_SITE + T.t(" страници")); return; }
             pagesBySite.put(where, pages + 1);
             long now = System.currentTimeMillis(), site = lastBySite.containsKey(where) ? lastBySite.get(where) : 0;
-            long wait = Math.max(0, Math.max(lastLoad + (workday ? WORKDAY_GAP_MS : MIN_GAP_MS), site + SITE_GAP_MS) - now);
+            long wait = Math.max(0, workday ? lastLoad + WORKDAY_GAP_MS : Math.max(lastLoad + MIN_GAP_MS, site + SITE_GAP_MS) - now);
             if (wait > 1500) host.status(T.t("Изчаквам ") + (wait + 999) / 1000 + T.t(" сек., за да не натоварвам ") + where);
             later(step, wait, () -> {
                 // Mark the page being left first; load only then (or after a second, if it does not answer).
@@ -430,7 +430,8 @@ final class Agent {
                 for (int i = 0; i < all.length() && fresh.size() < (open ? 80 : 40); i++) {
                     JSONObject o = all.getJSONObject(i);
                     // On Workday most of a list is engineers and interns: the person's own exclusions spare the AI requests.
-                    if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url")) && !(workday && sieve.excludes(title(o)))) fresh.add(o);
+                    if (own.matcher(o.optString("url")).find() && !seen.has(o.optString("url")) 
+                        && !(workday && sieve.excludes(title(o))) && foreign(sieve, o.optString("title"), "").isEmpty()) fresh.add(o);
                 }
             } catch (Exception e) { total = 0; }
             if (total > 0) misses = 0;
@@ -457,7 +458,7 @@ final class Agent {
                 return;
             }
             if (total == 0) { skip(page.site + T.t(": не намирам обяви на ") + page.url); return; }
-            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + T.t(workday ? " обяви, нищо ново за теб." : " обяви, всички вече прегледани.")); later(step, 1500, this::next); return; }
+            if (fresh.isEmpty()) { walked(page.url); say(page.site + ": " + total + T.t(" обяви, нищо ново за теб.")); later(step, 1500, this::next); return; }
             say(page.site + ": " + fresh.size() + T.t(" нови обяви. ИИ избира кои да отвори…"));
             js("__jobAgent.glide(9000)", null);
             StringBuilder list = new StringBuilder();
@@ -529,6 +530,23 @@ final class Agent {
             later(step, 1500, this::next);
             return;
         }
+        // The language is seen at a glance: no AI request and no slow reading for an advertisement in German.
+        String foreign = foreign(new JobFilter(me, System.currentTimeMillis()), ad.optString("title"), text);
+        if (!foreign.isEmpty()) {
+            JSONObject no = new JSONObject();
+            try {
+                no.put("score", 0).put("verdict", "no").put("isJob", true).put("partial", false).put("language", foreign).put("salary", "").put("salaryFit", "unknown")
+                    .put("asked", 0).put("met", 0).put("missing", "").put("reason", "").put("workMode", "unknown").put("location", "").put("aiRole", false);
+            } catch (JSONException ignored) { }
+            String key = page.kind.equals("original") ? page.pattern : page.url;
+            store(ad, no, key.isEmpty() ? page.url : key, page.site);
+            read++;
+            site(page.site)[2]++;
+            js(banner(T.t("❌ Не е за теб"), foreign, "#7a2430"), null);
+            say("❌ " + foreign + " · " + ad.optString("title"));
+            later(step, 1200, this::next);
+            return;
+        }
         say(T.t("ИИ чете: ") + ad.optString("title"));
         js("window.__jobAgent&&__jobAgent.glide(12000)", null);
         askAboutAd(step, ad, (ai, error) -> {
@@ -543,8 +561,17 @@ final class Agent {
             if (v.optString("verdict").equals("yes")) site(page.site)[4]++;
             if (v.optString("verdict").equals("yes")) good++; else if (v.optString("verdict").equals("maybe")) maybe++;
             show(ad, v);
-            later(step, v.optString("verdict").equals("no") ? 3500 : 6000, this::next);
+            later(step, v.optString("verdict").equals("no") ? (workday ? 2000 : 3500) : 6000, this::next);
         });
+    }
+
+    /** Why the language of an advertisement rules it out, or "" when it does not. */
+    private static String foreign(JobFilter filter, String title, String text) {
+        if (filter.languages.isEmpty()) return "";
+        String written = Language.detect(title, text);
+        if (!written.isEmpty() && !filter.languages.contains(written)) return T.t("Обявата е на ") + Language.name(written);
+        Language.Demand d = Language.demanded(title, text, filter.languages);
+        return d == null ? "" : T.t("Иска ") + Language.name(d.code) + T.t(": „") + d.quote + T.t("“");
     }
 
     /** One advertisement the person opened: also the only way sites like LinkedIn are ever read. */
@@ -621,12 +648,15 @@ final class Agent {
 
     void httpError(int code) {
         if (!active || paused || !opened || current == null) return;
+        opened = false;   // the browser may report one refusal twice
         if (code == 403 || code == 429) refused.add(hostOf(current.url));
         if (code >= 400) skip(hostOf(current.url) + T.t(": отговори с грешка ") + code);
     }
 
     void loadError() {
-        if (active && !paused && opened && current != null) skip(hostOf(current.url) + T.t(": не се отваря"));
+        if (!active || paused || !opened || current == null) return;
+        opened = false;
+        skip(hostOf(current.url) + T.t(": не се отваря"));
     }
 
     /** The page's process died and the browser is new: leave that page and go on. */
