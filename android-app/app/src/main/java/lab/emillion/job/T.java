@@ -26,6 +26,7 @@ final class T {
     private T() { }
 
     static void load(Context c) {
+        OwnKeyScreen.load(c);
         String choice = c.getSharedPreferences("MainActivity", Context.MODE_PRIVATE).getString(CHOICE, "");
         english = choice.isEmpty() ? !Locale.getDefault().getLanguage().equals("bg") : choice.equals("en");
         if (!english || !app.isEmpty()) return;
