@@ -1,10 +1,11 @@
 # JOB Android
 
-Current version 0.10: three ways of searching, one profile.
+Current version 0.11: three ways of searching, one profile.
 
 - **⚡ Quick search** reads all sources in `app/src/main/assets/feeds.json` at once (2 to 4 minutes), filters by the profile and shows one list. The app loads this file live from the `main` branch, so a source can be added or repaired without a new APK; the copy in the APK is the fallback. Only public feeds, APIs and pages whose rules allow it are listed. LinkedIn, jobs.ch, jobup.ch, Indeed and Talent.com forbid automation and stay manual.
 - **▶ Agent** opens allowed sites in the visible browser and lets the AI read them one by one.
-- **☰ → Workday** is the same agent on a round of its own: only the employers in `app/src/main/assets/agent-workday.json` (also read live from `main`), one search page per employer and topic, 8 seconds between any two pages. Three refusals or unreadable lists in a row end the round. A round stops at the AI limit; the next one goes on with what was not visited in the last 6 hours.
+- **Speed 1× / 2× / 3×**: a button that takes the place of ⚡ while the agent works. Above 1× the AI judges in the background (at most 2 or 4 advertisements behind) and the pauses are shorter. A 429 puts it back to 1×.
+- **☰ → Workday** is the same agent on a round of its own: only the employers in `app/src/main/assets/agent-workday.json` (also read live from `main`), one search page per employer and topic, 8, 5 or 3 seconds between any two pages, by speed. Three refusals or unreadable lists in a row end the round. A round stops at the AI limit; the next one goes on with what was not visited in the last 6 hours.
 - **Morning check** (`DailyCheck`): off until the person agrees; around 6:40, notifies only when something new fits.
 
 | File | Task |
