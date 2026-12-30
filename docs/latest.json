@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T13:35:20.249Z",
+  "generatedAt": "2026-12-30T12:52:43.760Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 831,
+      "collected": 834,
       "status": "ok"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 694,
+      "collected": 692,
       "status": "ok"
     },
     {
@@ -129,27 +129,28 @@
     },
     {
       "source": "jobswithoutgerman",
-      "collected": 225,
+      "collected": 222,
       "status": "ok"
     }
   ],
-  "totalCollected": 1799,
-  "totalBeforeLanguageFilter": 2557,
+  "totalCollected": 1841,
+  "totalBeforeLanguageFilter": 2583,
   "byLanguage": {
-    "en": 1700,
-    "de": 656,
-    "unknown": 99,
-    "fr": 54,
-    "no": 48
+    "en": 1743,
+    "de": 624,
+    "it": 2,
+    "unknown": 98,
+    "fr": 55,
+    "no": 61
   },
-  "totalScored": 29,
-  "llmScored": 3,
+  "totalScored": 28,
+  "llmScored": 0,
   "llm": {
-    "provider": "openai",
-    "batches": 1,
+    "provider": "",
+    "batches": 0,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 3,
+    "sentToModel": 0,
     "floor": 40
   },
   "totalMatched": 6,

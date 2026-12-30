@@ -16,363 +16,6 @@
       "next_action": ""
     }
   },
-  "f12b349868b21995": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Senior Professional Services Project Manager (EMEA)",
-    "company": "gitlab",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 17,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "f1c2b823bd5c3725": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Client Solutions Director (Advertising & Creative Operations)",
-    "company": "OLIVER Agency",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 15,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "62ca6e97c8d7d31c": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Client Solutions Director (Advertising & Creative Operations)",
-    "company": "OLIVER Agency",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 15,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "a32c526a9078c1e4": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Expert IT Architect in Consumer Finance Service Domain",
-    "company": "Nordea Bank Abp, filial i Sverige",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "65b263735b9e41f9": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Cyber Defence Expert - Incident Management & Response",
-    "company": "Aktiebolaget Electrolux",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "22082d984bc54e7b": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Deployment Lead - ERP Solutions",
-    "company": "Rillet",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "e2099469b520cc8c": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Accounting Solutions Consultant",
-    "company": "Rillet",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "c938f2a4eef3f004": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Deployment Lead - Accounting Solutions",
-    "company": "Rillet",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "9247a8b2b6f00be2": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Team Lead - Site Reliability Engineering (all genders)",
-    "company": "FactFinder",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "0ae4bba23ab8e8c6": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Senior Talent Partner - Generalist",
-    "company": "The Rec Hub",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "d35500bc4f3d8957": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Senior Talent Acquisition Partner – Technology (Data, ML & AI)",
-    "company": "The Rec Hub",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "c57eb0c0a4c95dee": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Knit - Research Manager",
-    "company": "Eleve Talent",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "b16d46fe98056b1f": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Knit - Research Director",
-    "company": "Eleve Talent",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "33f74befccac8541": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Endear - Onboarding Manager",
-    "company": "Eleve Talent",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "981ab1b4bbbf4039": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Recruiter (GTM & Business)",
-    "company": "Whitecircle",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "cf0dc1b2c2e9183a": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Billing Manager (FitMe)",
-    "company": "Gismart",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "0d7fe4d0e8a5f1a1": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Site Reliability Engineers (SRE)",
-    "company": "Xm",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "32d762cb73a5f44e": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "(Senior) Factory Planning & Design Engineer",
-    "company": "Hypersonica",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "e7d0cb960b490db2": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "IT System Administrator (all genders)",
-    "company": "NFON",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "0103e7910e8c3b4e": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Software IV&V Lead",
-    "company": "Stark",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 10,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
-  "cefec5a844cc32a8": {
-    "firstSeen": "2026-09-01T10:09:35.766Z",
-    "lastSeen": "2026-09-01T10:09:35.766Z",
-    "title": "Sr. Project MG, Network Transformation",
-    "company": "Johnson and Johnson",
-    "by": "prefilter",
-    "v": 4,
-    "match": {
-      "score": 5,
-      "fit": "unscored",
-      "matched": [],
-      "gaps": [],
-      "disqualifiers": [],
-      "reason": "",
-      "next_action": ""
-    }
-  },
   "d517cd75dc09bc83": {
     "firstSeen": "2026-09-02T09:40:04.785Z",
     "lastSeen": "2026-09-02T09:40:04.785Z",
@@ -12527,13 +12170,13 @@
   },
   "070a7d9db955aff7": {
     "firstSeen": "2026-11-11T12:44:55.716Z",
-    "lastSeen": "2026-11-11T12:44:55.716Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Salesforce Lead",
     "company": "Andercore",
     "by": "prefilter",
     "v": 4,
     "match": {
-      "score": 10,
+      "score": 20,
       "fit": "unscored",
       "matched": [],
       "gaps": [],
@@ -21222,7 +20865,7 @@
   },
   "77eef0322a83278f": {
     "firstSeen": "2026-12-18T10:59:15.671Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "AI Enablement & Automation Engineer 80-100%",
     "company": "Job-Room",
     "by": "prefilter",
@@ -22076,7 +21719,7 @@
   },
   "1a405802ebac1918": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Incident and Escalations Manager 3 - US-West",
     "company": "Datadog",
     "by": "prefilter",
@@ -22093,7 +21736,7 @@
   },
   "5f8ae49ed8723956": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Senior Incident and Escalations Manager",
     "company": "Datadog",
     "by": "prefilter",
@@ -22110,7 +21753,7 @@
   },
   "93865b7f3c0e54d2": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Developer Advocate - Service Management",
     "company": "Datadog",
     "by": "prefilter",
@@ -22127,7 +21770,7 @@
   },
   "f1885b45aec2d666": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Senior Enablement Program Associate - Technical Solutions Enablement",
     "company": "Datadog",
     "by": "prefilter",
@@ -22144,7 +21787,7 @@
   },
   "30a06f931ff5699c": {
     "firstSeen": "2026-12-21T13:03:59.971Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Senior Product Manager, Chat, Video, and Collaboration Integrations",
     "company": "Datadog",
     "by": "prefilter",
@@ -23444,7 +23087,7 @@
   },
   "10711e44066b98ec": {
     "firstSeen": "2026-12-24T11:04:46.343Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Procurement Excellence Manager",
     "company": "mistral.ai",
     "by": "prefilter",
@@ -23478,7 +23121,7 @@
   },
   "dba2fa801501bcec": {
     "firstSeen": "2026-12-24T11:04:46.343Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Regional Sales Manager, Enterprise Install Base (Remote, East)",
     "company": "Glean",
     "by": "prefilter",
@@ -23786,7 +23429,7 @@
   },
   "6abddee33ad88783": {
     "firstSeen": "2026-12-25T12:16:38.838Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Associate Systems Admin",
     "company": "Unisys",
     "by": "prefilter",
@@ -23803,7 +23446,7 @@
   },
   "6a57df7907b92b7a": {
     "firstSeen": "2026-12-25T12:16:38.838Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Senior Associate / Manager - Technical AI Security Expert",
     "company": "Job-Room",
     "by": "prefilter",
@@ -24344,7 +23987,7 @@
   },
   "24ee2cb346a6be39": {
     "firstSeen": "2026-12-28T14:22:53.478Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "IT Business Process Engineer - Aviation",
     "company": "OnTarget Communications",
     "by": "prefilter",
@@ -24361,7 +24004,7 @@
   },
   "9ff600e94de5e456": {
     "firstSeen": "2026-12-28T14:22:53.478Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "1279 | Technical Project Manager / Technical Lead",
     "company": "Intetics 2",
     "by": "prefilter",
@@ -24497,7 +24140,7 @@
   },
   "5f82cfc20cdade92": {
     "firstSeen": "2026-12-29T13:35:20.242Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Technical Manager – Customer Success (AI Field Services | AI & ML) | USA",
     "company": "Neuron7.ai",
     "by": "prefilter",
@@ -24514,7 +24157,7 @@
   },
   "efc4d6dd35850ffc": {
     "firstSeen": "2026-12-29T13:35:20.242Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Bid & Tender Manager",
     "company": "Alan",
     "by": "prefilter",
@@ -24565,7 +24208,7 @@
   },
   "d8294e85d55bea88": {
     "firstSeen": "2026-12-29T13:35:20.242Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Growth Engineer",
     "company": "NetBird",
     "by": "prefilter",
@@ -24599,7 +24242,7 @@
   },
   "07efa14109d3eeb2": {
     "firstSeen": "2026-12-29T13:35:20.242Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "Customer Success Manager",
     "company": "Payflows",
     "by": "prefilter",
@@ -24650,9 +24293,179 @@
   },
   "6980a55da0922e78": {
     "firstSeen": "2026-12-29T13:35:20.242Z",
-    "lastSeen": "2026-12-29T13:35:20.242Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
     "title": "AI Creative Production Lead – Media & Social",
     "company": "Jellyfish",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "3116ab985d90540b": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Operational Service Excellence Manager",
+    "company": "Radiant",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 35,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "4105f3246ac7077e": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Platform Site Reliability Engineer",
+    "company": "Radiant",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 30,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "1bcf3e24ebc42ea2": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Operational Service Intelligence Manager",
+    "company": "Radiant",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "13e26a956449074c": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Commercial Account Executive",
+    "company": "Gleanwork",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "39ccaf5db3b880bf": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Security Engineer, GRC",
+    "company": "1Password",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "7e1801d6e49ec6bd": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Senior HPC Networking Engineer",
+    "company": "Mirantis",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 25,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "f59eabe8c1ebf11a": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Applied AI Engineer",
+    "company": "Bjak",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "369b95ebba040da3": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Applied AI Engineer - AI Finance Agent",
+    "company": "Bjak",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "9b4fd04e04b1b59c": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Senior Consultant (Data Engineer)",
+    "company": "Coeo",
+    "by": "prefilter",
+    "v": 4,
+    "match": {
+      "score": 20,
+      "fit": "unscored",
+      "matched": [],
+      "gaps": [],
+      "disqualifiers": [],
+      "reason": "",
+      "next_action": ""
+    }
+  },
+  "d781d06269dfcbb0": {
+    "firstSeen": "2026-12-30T12:52:43.754Z",
+    "lastSeen": "2026-12-30T12:52:43.754Z",
+    "title": "Solutions Architect",
+    "company": "veeamsoftware",
     "by": "prefilter",
     "v": 4,
     "match": {
