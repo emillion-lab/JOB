@@ -10,6 +10,17 @@ android {
         versionCode 17
         versionName '0.10.1'
     }
+    // CI hands over the permanent key; a local build without it uses the usual debug key.
+    if (System.getenv('JOB_KEYSTORE')) {
+        signingConfigs {
+            debug {
+                storeFile file(System.getenv('JOB_KEYSTORE'))
+                storePassword 'android'
+                keyAlias 'job'
+                keyPassword 'android'
+            }
+        }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
