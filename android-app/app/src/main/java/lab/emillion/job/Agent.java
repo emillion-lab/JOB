@@ -56,7 +56,7 @@ final class Agent {
     private static final int[] MIN_GAP_MS = {4000, 3000, 2000};       // between any two pages
     private static final int[] SITE_GAP_MS = {12000, 8000, 5000};     // between two pages of the same site: slow, so as not to load it
     private static final int[] WORKDAY_GAP_MS = {8000, 5000, 3000};   // all Workday employers share one limit, so the pause is between any two pages
-    private static final int[] AHEAD = {0, 2, 4};                     // advertisements the AI may be behind with
+    private static final int[] AHEAD = {0, 3, 5};                     // questions the AI may be behind with; one takes it 15 to 25 seconds
     private static final String SPEED = "agent_speed_v1";
     private static final int WORKDAY_MISSES = 3;            // refusals or unreadable lists in a row, then the round ends
     private static final int MAX_PER_SITE = 30;             // pages of one site in one run
@@ -79,7 +79,7 @@ final class Agent {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     // Verdicts that come while another page is open. A handler of their own: a pause clears the steps, not these.
     private final Handler verdicts = new Handler(Looper.getMainLooper());
-    private final ExecutorService readers = Executors.newFixedThreadPool(2);
+    private final ExecutorService readers = Executors.newFixedThreadPool(4);
     private final List<Page> inFlight = new ArrayList<>();
     private int round;               // a verdict of an earlier round is dropped
     private boolean hungry;          // nothing to do until a verdict comes
@@ -269,7 +269,7 @@ final class Agent {
 
     /** Advertisements without a verdict yet go back to the queue. */
     private void recall() {
-        for (Page p : inFlight) jobs.addFirst(asJob(p));
+        for (Page p : inFlight) if (!p.kind.equals("listing")) jobs.addFirst(asJob(p));   // a list was not marked as walked and comes again by itself
         inFlight.clear();
         round++;
         hungry = false;
@@ -356,7 +356,7 @@ final class Agent {
         // Enough read ahead, or nothing left to open: the verdicts under way come first.
         if (!inFlight.isEmpty() && (aiCalls >= MAX_AI_CALLS || inFlight.size() >= Math.max(1, by(AHEAD)) || jobs.isEmpty() && listings.isEmpty())) {
             hungry = true;
-            say(T.t("ИИ дочита ") + inFlight.size() + T.t(" обяви…"));
+            say(T.t("ИИ дочита ") + inFlight.size() + "… " + totals());
             return;
         }
         if (aiCalls >= MAX_AI_CALLS) { finish(T.t("Стигнах тавана ИИ заявки за един обход.")); return; }
@@ -459,7 +459,7 @@ final class Agent {
             final JobFilter sieve = new JobFilter(me, System.currentTimeMillis());
             // Another search of the same employer may show an advertisement the AI is reading right now.
             Set<String> reading = new HashSet<>();
-            for (Page p : inFlight) reading.add(asJob(p).url);
+            for (Page p : inFlight) if (!p.kind.equals("listing")) reading.add(asJob(p).url);
             JSONObject answer = object(raw);
             boolean ready = answer != null && answer.optString("ready").equals("complete");
             try {
@@ -516,28 +516,41 @@ final class Agent {
                 "Skip only clear mismatches: another trade, a level the candidate does not want, or a title that names a language the candidate does not speak. " +
                 "Return an empty list only if every title is a clear mismatch." +
                 "\nReply with ONLY JSON: {\"open\":[numbers],\"note\":\"max 12 words in " + T.tongue() + "\"}";
+            if (speed() > 1) {
+                inBackground(page, () -> Ai.ask(system, "<list>\n" + list + "</list>"), ai -> chosen(page, fresh, ai));
+                current = null;
+                later(step, 300, this::next);
+                return;
+            }
             ask(step, system, "<list>\n" + list + "</list>", (ai, error) -> {
                 if (error != null) { skip(page.site + T.t(": ИИ не отговори (") + error.getMessage() + ")"); return; }
-                List<Integer> picks = AgentRules.picks(ai, fresh.size(), MAX_PER_LISTING);
-                JSONArray marked = new JSONArray();
-                for (int i = 0; i < fresh.size(); i++) {
-                    String url = fresh.get(i).optString("url");
-                    if (picks.contains(i)) continue;
-                    remember(url, "title");
-                }
-                for (int i : picks) {
-                    JSONObject o = fresh.get(i);
-                    jobs.add(new Page("job", o.optString("url"), page.site, "", title(o)));
-                    marked.put(o.optString("url"));
-                }
-                walked(page.url);
-                saveMemory(); savePending();
-                String head = picks.isEmpty() ? T.t("Нищо подходящо сред ") + fresh.size() + T.t(" обяви") : T.t("ИИ избра ") + picks.size() + T.t(" от ") + fresh.size();
+                JSONArray marked = chosen(page, fresh, ai);
+                String head = marked.length() == 0 ? T.t("Нищо подходящо сред ") + fresh.size() + T.t(" обяви") : T.t("ИИ избра ") + marked.length() + T.t(" от ") + fresh.size();
                 say(head);
                 js("clearInterval(window.__jobGlide);__jobAgent.mark(" + marked + ");" + banner(head, ai.optString("note"), "#1f3a5f"), null);
-                later(step, speed() == 1 ? 3500 : speed() == 2 ? 2000 : 1000, this::next);
+                later(step, 3500, this::next);
             });
         });
+    }
+
+    /** Queues what the AI picked from a list; returns the addresses. */
+    private JSONArray chosen(Page page, List<JSONObject> fresh, JSONObject ai) {
+        List<Integer> picks = AgentRules.picks(ai, fresh.size(), MAX_PER_LISTING);
+        Set<String> queued = new HashSet<>();
+        for (Page p : jobs) queued.add(p.url);
+        for (Page p : inFlight) if (!p.kind.equals("listing")) queued.add(asJob(p).url);
+        JSONArray marked = new JSONArray();
+        for (int i = 0; i < fresh.size(); i++) if (!picks.contains(i) && !queued.contains(fresh.get(i).optString("url"))) remember(fresh.get(i).optString("url"), "title");
+        for (int i : picks) {
+            JSONObject o = fresh.get(i);
+            String url = o.optString("url");
+            marked.put(url);
+            if (queued.add(url) && !seen.has(url)) jobs.add(new Page("job", url, page.site, "", title(o)));
+        }
+        walked(page.url);
+        saveMemory(); savePending();
+        Log.i("JOBAgent", "chosen " + marked.length() + " of " + fresh.size() + " at " + page.site);
+        return marked;
     }
 
     private void study(int step) {
@@ -591,7 +604,8 @@ final class Agent {
             return;
         }
         if (speed() > 1) {
-            ahead(page, ad);
+            final Profile who = me;
+            inBackground(page, () -> Ai.judge(ad, who), v -> record(page, ad, v));   // no banner: the verdicts wait in the results
             current = null;   // it is in the hands of the AI now; a pause must not open it again
             later(step, 300, this::next);
             return;
@@ -618,21 +632,22 @@ final class Agent {
         if (v.optString("verdict").equals("yes")) good++; else if (v.optString("verdict").equals("maybe")) maybe++;
     }
 
-    /** The AI judges this advertisement while the browser goes on. */
-    private void ahead(Page page, JSONObject ad) {
+    private interface Use { void with(JSONObject answer); }
+
+    /** A question to the AI about this page while the browser goes on. */
+    private void inBackground(Page page, Work<JSONObject> question, Use use) {
         final int mine = round;
-        final Profile who = me;
         inFlight.add(page);
         aiCalls++;
         readers.execute(() -> {
             JSONObject v = null; Exception error = null;
-            try { v = Ai.judge(ad, who); } catch (Exception e) { error = e; Log.w("JOBAgent", "reading failed", e); }
+            try { v = question.run(); } catch (Exception e) { error = e; Log.w("JOBAgent", "reading failed", e); }
             final JSONObject answer = v; final Exception problem = error;
-            verdicts.post(() -> { if (mine == round && active) landed(page, ad, answer, problem); });
+            verdicts.post(() -> { if (mine == round && active) landed(page, use, answer, problem); });
         });
     }
 
-    private void landed(Page page, JSONObject ad, JSONObject v, Exception error) {
+    private void landed(Page page, Use use, JSONObject answer, Exception error) {
         if (error instanceof Ai.Failure && ((Ai.Failure) error).dayLimit) {
             requeue();   // the page is still in flight, so finish() puts it back too
             finish(T.t("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук."));
@@ -646,11 +661,10 @@ final class Agent {
         }
         inFlight.remove(page);
         if (error != null) {
-            String why = page.title + T.t(": ИИ не успя да я прочете (") + error.getMessage() + ")";
+            String why = (page.title.isEmpty() ? page.site : page.title) + T.t(": ИИ не успя да я прочете (") + error.getMessage() + ")";
             if (skipped.size() < 40) skipped.add(why);
         } else {
-            record(page, ad, v);
-            if (!v.optString("verdict").equals("no")) show(ad, v);
+            use.with(answer);
         }
         if (hungry && !paused) { hungry = false; next(); }
     }
@@ -695,7 +709,7 @@ final class Agent {
         String kind = v.optString("verdict");
         String head = (kind.equals("yes") ? T.t("✅ Подходяща") : kind.equals("maybe") ? T.t("🤔 Провери я") : T.t("❌ Не е за теб")) + " · " + v.optInt("score") + "/100";
         String pay = v.optString("salary").isEmpty() ? T.t("Заплата: не е посочена") : T.t("Заплата: ") + v.optString("salary");
-        js(banner(head, (speed() > 1 ? ad.optString("title") + "\n" : "") + v.optString("language") + " · " + pay +
+        js(banner(head, v.optString("language") + " · " + pay +
             (v.optInt("asked") > 0 ? T.t("\nПокриваш ") + v.optInt("met") + T.t(" от ") + v.optInt("asked") + T.t(" изисквания") : "") +
             (v.optString("missing").isEmpty() ? "" : T.t(" · Липсва: ") + v.optString("missing")) + "\n" + v.optString("reason"),
             kind.equals("yes") ? "#0b7a53" : kind.equals("maybe") ? "#8a5a00" : "#7a2430"), null);
@@ -805,7 +819,7 @@ final class Agent {
         JSONArray out = new JSONArray();
         Set<String> urls = new HashSet<>();
         List<Page> waiting = new ArrayList<>(jobs);
-        for (Page p : inFlight) waiting.add(asJob(p));
+        for (Page p : inFlight) if (!p.kind.equals("listing")) waiting.add(asJob(p));
         for (Page p : waiting) if (!seen.has(p.url) && urls.add(p.url)) out.put(new JSONArray().put(p.url).put(p.site).put(p.title));
         host.prefs().edit().putString(pendingKey(), out.toString()).apply();
     }
