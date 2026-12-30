@@ -27,12 +27,12 @@ export async function writeReport(report) {
 
 /**
  * A single file with the data baked in. GitHub Pages is not available on a
- * private repository, and index.html opened from disk cannot fetch latest.json
+ * private repository, and board.html opened from disk cannot fetch latest.json
  * because the browser blocks it. This one just opens.
  */
 async function writeStandalone(report) {
   try {
-    const template = await fs.readFile('docs/index.html', 'utf8');
+    const template = await fs.readFile('docs/board.html', 'utf8');
     const payload = JSON.stringify(report).replace(/</g, '\\u003c');
     const tag = `<script id="report-data" type="application/json">${payload}</script>\n<script type="module">`;
     await fs.writeFile('docs/report.html', template.replace('<script type="module">', tag));
