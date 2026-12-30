@@ -23,6 +23,8 @@ Filter rules: a line of search words matches when all its words stand close toge
 
 **Permissions:** INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED (both for the morning check). Profiles and results stay on the phone; the profile and the text of an advertisement go to the AI. When a profile is filled from a CV, its text goes there too, without email, phone and links. The CV is never uploaded to this repository.
 
+**Signing:** from 0.10.1 every build carries one permanent key, so a new version installs over the old one and the data stays. `signing.enc` is that key, encrypted with the secret `ADZUNA_APP_KEY`; CI made it once (`signing.sh`). **Before changing `ADZUNA_APP_KEY`**, first keep the old value under a new secret name and point the workflow step to it, otherwise the build stops. Losing the key means uninstalling the app once more.
+
 A local build needs `pdf.min.js` and `pdf.worker.min.js` in the assets, see the CI step; without them only PDF reading fails.
 
 ---
