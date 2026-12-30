@@ -17,7 +17,7 @@ Current version 0.11: three ways of searching, one profile.
 | `Look` | buttons: at least 48dp high, never cut, a menu line says what it does |
 | `T`, `en.json` | Bulgarian and English. Texts stand in the code in Bulgarian, `en.json` has the English of each; a missing one shows in Bulgarian. The AI writes in the same language |
 | `Saved` | jobs kept with the old manual tools |
-| `Ai` | the free models of the AI Workshop: Llama 3.3 70B quickly rejects what clearly does not fit, GPT-OSS 120B reads the rest, picks from lists and turns a CV into a profile |
+| `Ai` | the free models of the AI Workshop: Llama 3.3 70B and GPT-OSS 120B both read an advertisement and a "no" needs both, GPT-OSS 120B also picks from lists and turns a CV into a profile |
 | `CvReader`, `CvText`, `cv.html` | words of a PDF (pdf.js, downloaded in CI and checked by SHA-256), .docx or text CV, read on the phone |
 
 Filter rules: a line of search words matches when all its words stand close together in the title. An advertisement written in a language outside the profile is hidden even if it demands no language. Everything hidden is listed with its reason at the bottom of the page.
