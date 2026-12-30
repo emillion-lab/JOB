@@ -152,7 +152,7 @@ final class AgentRules {
             : !unconfirmed.isEmpty() ? T.t("Може да иска ") + String.join(", ", unconfirmed) + T.t(" (провери)")
             : !preferred.isEmpty() ? String.join(", ", preferred) + T.t(" е предимство")
             : partial ? T.t("Език: неясно, само откъс") : T.t("Не иска друг език");
-        out.put("score", score).put("verdict", verdict).put("isJob", isJob).put("partial", partial);
+        out.put("role", role).put("score", score).put("verdict", verdict).put("isJob", isJob).put("partial", partial);
         out.put("language", language).put("salary", pay).put("salaryFit", payFit);
         out.put("asked", asked).put("met", met).put("missing", String.join(", ", missing.subList(0, Math.min(4, missing.size()))));
         out.put("reason", ai.optString("reason").trim());
@@ -160,6 +160,14 @@ final class AgentRules {
         out.put("location", ai.optString("location").trim());
         out.put("aiRole", ai.optBoolean("ai_role", false));
         return out;
+    }
+
+    /** Two readings of one advertisement. When only one of them says no, the person has to look. */
+    static JSONObject together(JSONObject first, JSONObject second) throws JSONException {
+        int a = first.optInt("score"), b = second.optInt("score");
+        if ((a >= 45) == (b >= 45)) return second;
+        return second.put("score", Math.max(45, (a + b) / 2)).put("verdict", "maybe")
+            .put("reason", T.t("Двата модела не са съгласни (") + a + T.t(" и ") + b + "). " + second.optString("reason"));
     }
 
     /** Which listing entries to open; only valid, unique positions, capped. */
