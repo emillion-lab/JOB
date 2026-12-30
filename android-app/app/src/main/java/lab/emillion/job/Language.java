@@ -102,8 +102,32 @@ final class Language {
         return "";
     }
 
+    /**
+     * The language outside the profile an advertisement is written in, or "". Employers wrap a German advertisement
+     * in an English cookie notice and an English "about us", so the text is also looked at piece by piece:
+     * foreign when it opens in that language and a good part of it goes on in it.
+     */
+    static String foreign(String title, String text, Set<String> own) {
+        String whole = detect(title, text);
+        if (!whole.isEmpty() && !own.contains(whole)) return whole;
+        int cut = text.indexOf("\n---\n");            // before it stands what the screen shows first: menus and banners
+        String[] words = (cut < 0 ? text : text.substring(cut + 5)).trim().split("\\s+");
+        int pieces = words.length / PIECE;
+        Map<String, Integer> all = new HashMap<>(), opening = new HashMap<>();
+        for (int i = 0; i < pieces; i++) {
+            String l = detect("", String.join(" ", java.util.Arrays.copyOfRange(words, i * PIECE, (i + 1) * PIECE)));
+            if (l.isEmpty() || own.contains(l)) continue;
+            all.merge(l, 1, Integer::sum);
+            if (i < 5) opening.merge(l, 1, Integer::sum);
+        }
+        for (Map.Entry<String, Integer> e : all.entrySet())
+            if (e.getValue() >= 3 && e.getValue() * 100 >= pieces * 25 && opening.getOrDefault(e.getKey(), 0) >= 2) return e.getKey();
+        return "";
+    }
+    private static final int PIECE = 40;
+
     private static final Pattern HARD = Pattern.compile("(?iu)fluen|native|mother tongue|muttersprach|proficien|mandatory|requir|\\bmust\\b|essential|\\b[ABC][12]\\b|speak|spoken|written|verbal|" +
-        "language|level|command|skills|bilingual|knowledge|kenntnisse|courant|ma[iî]trise|задължител|отлич|свобод|владеене|ниво|писмен|говорим|език");
+        "language|level|command|skills|bilingual|knowledge|kenntnisse|gutes? deutsch|flie(ss|ß)end|sicher in wort|courant|ma[iî]trise|задължител|отлич|свобод|владеене|ниво|писмен|говорим|език");
     private static final Pattern SOFT = Pattern.compile("(?iu)\\bplus\\b|advantage|\\basset\\b|nice[- ]to[- ]have|benefi|prefer|ideal|desir|bonus|optional|welcome|good to have|not (required|necessary|needed|mandatory)|" +
         "no [\\p{L} ]{0,20}(required|needed|necessary)|von vorteil|un atout|предимств|плюс|желател|не е (нужен|задължител)");
     private static final String THING = "(?!\\s*(market|compan|customer|client|law|tax|gaap|office|team|group|entit|subsidiar|headquarter|bank|econom|works? council|govern|citizen|passport|national|cuisine|speaking (countr|market|region)|[- ]based))";
