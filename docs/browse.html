@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JOB — Разглеждане на обяви</title>
+<title>JOB: сутрешен отчет</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e3e6eb;--ok:#137a3b;--warn:#b54708;--bad:#b42318;--acc:#1d4ed8}
   *{box-sizing:border-box}
   body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-  header{padding:14px 16px;background:#fff;border-bottom:1px solid var(--line)}
-  header h1{margin:0;font-size:18px}
-  header p{margin:4px 0 0;color:var(--mute);font-size:13px}
-  header a{color:var(--acc)}
-  .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .intro{max-width:980px;margin:0 auto;padding:12px 16px 0;color:var(--mute);font-size:14px}
+  .intro p{margin:0 0 6px}
+  .bar{margin-top:8px;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .bar label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
   select,input[type=search],button{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
   button{cursor:pointer;width:auto}
@@ -37,67 +36,75 @@
   summary{cursor:pointer;color:var(--mute)}
   ul{margin:6px 0 0 18px;padding:0}
   .note{font-size:12px;color:var(--mute);margin-top:6px}
+  .adv a{display:inline-block;padding:10px 0;color:var(--acc)}
   .empty{padding:30px;text-align:center;color:var(--mute)}
 </style>
+<link rel="stylesheet" href="top.css">
 </head>
 <body>
-<header>
-  <h1>JOB — разглеждане на обяви</h1>
-  <p id="meta">Зареждане…</p>
-  <p><a href="index.html">← към таблото</a></p>
-</header>
+<header class="top"><div class="in">
+  <div class="line"><h1 data-t>Сутрешен отчет</h1>
+    <div class="langs" role="group" aria-label="Език / Language"><button type="button" data-lang="bg" lang="bg" aria-label="Български">БГ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div>
+  <nav><a href="index.html" data-t>Търсене по CV</a><a href="browse.html" aria-current="page" data-t>Сутрешен отчет</a><a href="https://github.com/emillion-lab/JOB/releases/latest/download/JOB-Browser.apk" data-t>Приложение</a></nav>
+</div></header>
+<div class="intro"><p id="scope"></p><p id="meta"></p></div>
 
 <div class="bar">
-  <label>Търсене<input type="search" id="q" placeholder="заглавие, фирма, текст"></label>
-  <label>Държава<select id="country"></select></label>
-  <label>Източник<select id="source"></select></label>
-  <label>Съвпадение<select id="fit"></select></label>
-  <label>Друг език
+  <label><span data-t>Търсене</span><input type="search" id="q" placeholder="заглавие, фирма, текст" data-t-hint></label>
+  <label><span data-t>Държава</span><select id="country"></select></label>
+  <label><span data-t>Източник</span><select id="source"></select></label>
+  <label><span data-t>Съвпадение</span><select id="fit"></select></label>
+  <label><span data-t>Друг език</span>
     <select id="lang">
-      <option value="">Всички</option>
-      <option value="ok">Не искат друг език</option>
-      <option value="req">Изискват друг език</option>
-      <option value="de">Немски (задължителен или желан)</option>
-      <option value="unchecked">Непроверени от модела</option>
+      <option value="" data-t>Всички</option>
+      <option value="ok" data-t>Не искат друг език</option>
+      <option value="req" data-t>Изискват друг език</option>
+      <option value="de" data-t>Немски (задължителен или желан)</option>
+      <option value="unchecked" data-t>Непроверени от модела</option>
     </select>
   </label>
-  <label>Заплата
-    <select id="pay"><option value="">Всички</option><option value="meets">Над моя праг</option><option value="below">Под моя праг</option><option value="unknown">Не е посочена</option></select>
+  <label><span data-t>Заплата</span>
+    <select id="pay"><option value="" data-t>Всички</option><option value="meets" data-t>Над моя праг</option><option value="below" data-t>Под моя праг</option><option value="unknown" data-t>Не е посочена</option></select>
   </label>
-  <label>AI в ролята
-    <select id="ai"><option value="">Всички</option><option value="yes">Само с AI</option></select>
+  <label><span data-t>AI в ролята</span>
+    <select id="ai"><option value="" data-t>Всички</option><option value="yes" data-t>Само с AI</option></select>
   </label>
-  <label>Мое решение
+  <label><span data-t>Мое решение</span>
     <select id="status">
-      <option value="">Всички</option>
-      <option value="open">Без решение</option>
-      <option value="saved">Запазени</option>
-      <option value="applied">Кандидатствано</option>
-      <option value="rejected">Отхвърлени</option>
+      <option value="" data-t>Всички</option>
+      <option value="open" data-t>Без решение</option>
+      <option value="saved" data-t>Запазени</option>
+      <option value="applied" data-t>Кандидатствано</option>
+      <option value="rejected" data-t>Отхвърлени</option>
     </select>
   </label>
-  <label>Дистанционно
-    <select id="remote"><option value="">Всички</option><option value="yes">Само дистанционни</option><option value="no">Само на място</option></select>
+  <label><span data-t>Дистанционно</span>
+    <select id="remote"><option value="" data-t>Всички</option><option value="yes" data-t>Само дистанционни</option><option value="no" data-t>Само на място</option></select>
   </label>
-  <label>Мин. резултат
+  <label><span data-t>Мин. резултат</span>
     <select id="min"><option value="0">0</option><option value="40">40</option><option value="55">55</option><option value="70">70</option><option value="80">80</option></select>
   </label>
-  <label>Подреди по
-    <select id="sort"><option value="score">Резултат</option><option value="posted">Дата</option><option value="company">Фирма</option></select>
+  <label><span data-t>Подреди по</span>
+    <select id="sort"><option value="score" data-t>Резултат</option><option value="posted" data-t>Дата</option><option value="company" data-t>Фирма</option></select>
   </label>
-  <label>Нови<select id="isnew"><option value="">Всички</option><option value="yes">Само нови</option></select></label>
+  <label><span data-t>Нови</span><select id="isnew"><option value="" data-t>Всички</option><option value="yes" data-t>Само нови</option></select></label>
 </div>
 
 <main>
-  <div class="count"><span id="count"></span><button id="csv" type="button">Свали CSV</button></div>
+  <div class="count"><span id="count"></span><button id="csv" type="button" data-t>Свали CSV</button></div>
   <div id="list"></div>
-  <p class="note">Езикът, режимът на работа и заплатата идват от модела, който е чел пълния текст на обявата. При „непроверени“ е видян само откъс — отвори обявата. Заплатата е груба сметка към евро нето на месец.</p>
+  <p class="note" data-t>Езикът, режимът на работа и заплатата идват от модела, който е чел пълния текст на обявата. При „непроверени“ е видян само откъс — отвори обявата. Заплатата е груба сметка към евро нето на месец.</p>
+  <details><summary data-t>За напреднали: отчетът в GitHub</summary><p class="note" data-t>Тези страници се отварят в GitHub и искат вход.</p>
+    <ul class="adv"><li><a href="https://github.com/emillion-lab/JOB/actions/workflows/career-agent.yml" data-t>Пусни отчета сега</a></li><li><a href="https://github.com/emillion-lab/JOB/blob/main/config/settings.json" data-t>Файл с държави и източници</a></li><li><a href="profile.html" data-t>Роли и думи за отчета</a></li><li><a href="board.html" data-t>Старото табло</a></li></ul></details>
 </main>
 
 <script type="module">
+import { t, english, languageButtons } from './lang.mjs';
+import { languageName, languageCodes } from './match.mjs';
 const $ = id => document.getElementById(id);
-const BG = { German: 'немски', French: 'френски', Italian: 'италиански', Swedish: 'шведски', Norwegian: 'норвежки', Dutch: 'нидерландски', Danish: 'датски', Finnish: 'фински', Polish: 'полски', Spanish: 'испански' };
-const bg = l => BG[l] || String(l).toLowerCase();
+const bg = l => { const c = languageCodes(String(l))[0]; return c ? languageName(c, english()) : String(l); };
+const COUNTRY = { bg: 'България', ch: 'Швейцария', lu: 'Люксембург', de: 'Германия', at: 'Австрия', nl: 'Нидерландия', ie: 'Ирландия', cz: 'Чехия', no: 'Норвегия' };
+const country = c => COUNTRY[c] ? t(COUNTRY[c]) : String(c).toUpperCase();
 const FIT = { strong: 'Силно', plausible: 'Правдоподобно', stretch: 'Разтягане', weak: 'Слабо', unscored: 'Само ключови думи', unrated: 'Без оценка' };
 const MODE = { remote: 'Дистанционно', hybrid: 'Хибридно', onsite: 'На място' };
 const FILTERS = ['q', 'country', 'source', 'fit', 'lang', 'pay', 'ai', 'status', 'remote', 'min', 'sort', 'isnew'];
@@ -113,7 +120,7 @@ function h(tag, attrs = {}, ...kids) {
     if (v === false || v == null) continue;
     if (k === 'class') el.className = v; else el.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) if (kid !== '' && kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
+  for (const kid of kids.flat()) if (kid !== '' && kid != null && kid !== false) el.append(kid instanceof Node ? kid : t(String(kid)));
   return el;
 }
 const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } };
@@ -172,20 +179,20 @@ function badges(j) {
   const L = j._lang;
   if (j.isNew) out.push(h('span', { class: 'b new' }, 'Нова'));
   if (j.fit) out.push(h('span', { class: 'b' }, FIT[j.fit] || j.fit));
-  for (const l of L.required) out.push(h('span', { class: 'b lang' }, `${bg(l.language)}: задължителен`));
-  for (const l of L.preferred) out.push(h('span', { class: 'b warn' }, `${bg(l.language)}: желан`));
+  for (const l of L.required) out.push(h('span', { class: 'b lang' }, t('{0}: задължителен', bg(l.language))));
+  for (const l of L.preferred) out.push(h('span', { class: 'b warn' }, t('{0}: желан', bg(l.language))));
   if (L.checked && !L.required.length && !L.preferred.length) out.push(h('span', { class: 'b ok' }, 'Друг език не се иска'));
   if (!L.checked) {
-    for (const m of L.mentions) out.push(h('span', { class: 'b warn', title: m.context }, `споменат ${bg(m.language)}`));
+    for (const m of L.mentions) out.push(h('span', { class: 'b warn', title: m.context }, t('споменат {0}', bg(m.language))));
     out.push(h('span', { class: 'b' }, 'Езикът не е проверен — отвори обявата'));
   }
-  if (j.work_mode && MODE[j.work_mode]) out.push(h('span', { class: 'b' + (j.work_mode === 'remote' ? ' ok' : '') }, MODE[j.work_mode] + (j.remote_region ? ` (${j.remote_region})` : '')));
+  if (j.work_mode && MODE[j.work_mode]) out.push(h('span', { class: 'b' + (j.work_mode === 'remote' ? ' ok' : '') }, t(MODE[j.work_mode]) + (j.remote_region ? ` (${j.remote_region})` : '')));
   else if (j.remote) out.push(h('span', { class: 'b ok' }, 'Дистанционно'));
-  if (j.salary_check === 'meets') out.push(h('span', { class: 'b ok' }, `≈ ${eur(j.salary_net_eur_month)} нето/мес · праг ${eur(j.salary_floor)}`));
-  else if (j.salary_check === 'below') out.push(h('span', { class: 'b lang' }, `≈ ${eur(j.salary_net_eur_month)} нето/мес · под прага ${eur(j.salary_floor)}`));
+  if (j.salary_check === 'meets') out.push(h('span', { class: 'b ok' }, t('≈ {0} нето/мес · праг {1}', eur(j.salary_net_eur_month), eur(j.salary_floor))));
+  else if (j.salary_check === 'below') out.push(h('span', { class: 'b lang' }, t('≈ {0} нето/мес · под прага {1}', eur(j.salary_net_eur_month), eur(j.salary_floor))));
   else out.push(h('span', { class: 'b' }, 'Заплата: не е посочена'));
   if (j.ai) out.push(h('span', { class: 'b new' }, 'AI' + (j.ai_note ? ': ' + j.ai_note : '')));
-  if (j.country) out.push(h('span', { class: 'b' }, String(j.country).toUpperCase()));
+  if (j.country) out.push(h('span', { class: 'b' }, country(j.country)));
   if (j.source) out.push(h('span', { class: 'b' }, j.source));
   return out;
 }
@@ -193,7 +200,7 @@ function badges(j) {
 function card(j) {
   const url = safeUrl(j.url);
   const st = state[j.id] || '';
-  const sel = h('select', { 'aria-label': 'Решение' },
+  const sel = h('select', { 'aria-label': t('Решение') },
     ...[['', 'Без решение'], ['saved', 'Запази'], ['applied', 'Кандидатствано'], ['rejected', 'Отхвърли']]
       .map(([v, t]) => h('option', { value: v, selected: v === st ? 'selected' : false }, t)));
   sel.addEventListener('change', () => { if (sel.value) state[j.id] = sel.value; else delete state[j.id]; saveState(); render(); });
@@ -206,7 +213,7 @@ function card(j) {
     matched.length ? h('div', {}, 'Съвпада: ', h('ul', {}, matched.map(x => h('li', {}, x)))) : '',
     gaps.length ? h('div', {}, 'Липсва: ', h('ul', {}, gaps.map(x => h('li', {}, x)))) : '',
     dq.length ? h('div', {}, 'Пречи: ', h('ul', {}, dq.map(x => h('li', {}, x)))) : '',
-    j.description ? h('p', { class: 'note' }, (j.fullText ? 'Пълен текст: ' : 'Откъс: ') + j.description.slice(0, 1500)) : '');
+    j.description ? h('p', { class: 'note' }, t(j.fullText ? 'Пълен текст: ' : 'Откъс: ') + j.description.slice(0, 1500)) : '');
 
   return h('div', { class: 'job' + (st === 'rejected' ? ' rejected' : '') },
     h('div', { class: 'top' },
@@ -223,7 +230,7 @@ function card(j) {
 
 function render() {
   const shown = jobs.filter(passes).sort(sorter());
-  $('count').textContent = `Показани ${shown.length} от ${jobs.length}`;
+  $('count').textContent = t('Показани {0} от {1}', shown.length, jobs.length);
   $('list').replaceChildren(...(shown.length ? shown.map(card) : [h('div', { class: 'empty' }, 'Няма обяви с тези филтри.')]));
   render.shown = shown;
 }
@@ -241,22 +248,29 @@ function toCsv() {
   document.body.append(a); a.click(); a.remove();
 }
 
+let data = null, problem = '';
+function fill() {
+  document.title = t('JOB: сутрешен отчет');
+  const kept = Object.fromEntries(['country', 'source', 'fit'].map(id => [id, $(id).value]));
+  fillSelect('country', t('Всички'), jobs.map(j => j.country), country);
+  fillSelect('source', t('Всички'), jobs.map(j => j.source));
+  fillSelect('fit', t('Всички'), jobs.map(j => j.fit), f => t(FIT[f] || f));
+  for (const id in kept) $(id).value = kept[id];
+  $('meta').textContent = problem ? t('Не успях да заредя отчета: {0}', problem) : data ? t('Данни от {0} UTC · събрани {1} · над прага {2}', String(data.generatedAt || '').slice(0, 16).replace('T', ' '), data.totalCollected ?? '?', data.totalMatched ?? jobs.length) : t('Зареждане…');
+  $('scope').textContent = data ? t('Отчетът се прави сам в делнични дни. Търси в: {0}.', (data.settings?.markets || []).map(m => country(m.country)).join(', ')) : '';
+  render();
+}
 async function init() {
+  languageButtons(fill);
   try {
     const r = await fetch('latest.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
+    data = await r.json();
     jobs = (data.jobs || []).map(j => ({ ...j, _lang: langInfo(j) }));
-    $('meta').textContent = `Данни от ${String(data.generatedAt || '').slice(0, 16).replace('T', ' ')} UTC · събрани ${data.totalCollected ?? '?'} · над прага ${data.totalMatched ?? jobs.length}`;
-  } catch (e) {
-    $('meta').textContent = 'Не успях да заредя latest.json: ' + e.message;
-  }
-  fillSelect('country', 'Всички', jobs.map(j => j.country), c => String(c).toUpperCase());
-  fillSelect('source', 'Всички', jobs.map(j => j.source));
-  fillSelect('fit', 'Всички', jobs.map(j => j.fit), f => FIT[f] || f);
+  } catch (e) { problem = e.message; }
   for (const id of FILTERS) $(id).addEventListener(id === 'q' ? 'input' : 'change', render);
   $('csv').addEventListener('click', toCsv);
-  render();
+  fill();
 }
 init();
 </script>
