@@ -343,7 +343,7 @@ final class Agent {
             if (pages >= MAX_PER_SITE) { skip(where + T.t(": стига за днес, ") + MAX_PER_SITE + T.t(" страници")); return; }
             pagesBySite.put(where, pages + 1);
             long now = System.currentTimeMillis(), site = lastBySite.containsKey(where) ? lastBySite.get(where) : 0;
-            long wait = Math.max(0, workday ? lastLoad + WORKDAY_GAP_MS : Math.max(lastLoad + MIN_GAP_MS, site + SITE_GAP_MS) - now);
+            long wait = workday ? AgentRules.pause(now, lastLoad, WORKDAY_GAP_MS, 0, 0) : AgentRules.pause(now, lastLoad, MIN_GAP_MS, site, SITE_GAP_MS);
             if (wait > 1500) host.status(T.t("Изчаквам ") + (wait + 999) / 1000 + T.t(" сек., за да не натоварвам ") + where);
             later(step, wait, () -> {
                 // Mark the page being left first; load only then (or after a second, if it does not answer).
@@ -472,7 +472,7 @@ final class Agent {
                 "for a manager; the equivalent for other trades). Missing facts such as pay, place or AI are not a reason to skip. " +
                 "Skip only clear mismatches: another trade, a level the candidate does not want, or a title that names a language the candidate does not speak. " +
                 "Return an empty list only if every title is a clear mismatch." +
-                "\nReply with ONLY JSON: {\"open\":[numbers],\"note\":\"max 12 words in Bulgarian\"}";
+                "\nReply with ONLY JSON: {\"open\":[numbers],\"note\":\"max 12 words in " + T.tongue() + "\"}";
             ask(step, system, "<list>\n" + list + "</list>", (ai, error) -> {
                 if (error != null) { skip(page.site + T.t(": ИИ не отговори (") + error.getMessage() + ")"); return; }
                 List<Integer> picks = AgentRules.picks(ai, fresh.size(), MAX_PER_LISTING);
