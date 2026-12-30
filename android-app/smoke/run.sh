@@ -78,9 +78,10 @@ step "quick results shown: $FOUND"
 step "morning check: $(adb shell cmd jobscheduler run -f $PKG 700 2>&1 | tr -d "\r\n")"
 for i in $(seq 40); do sleep 5; grep -q "daily check" "$OUT/agent.log" && break; done
 step "morning check result: $(grep -o "daily check.*" "$OUT/agent.log" | tail -1)"
-tap "Старт на ИИ агента"
+tap "Старт на ИИ агента"; sleep 3
+tap "Скорост"; tap "Скорост"          # 3×: the AI reads in the background while pages go on
 for i in $(seq -w 2 11); do sleep 9; shot "$i"; done
-step "watched the first run"
+step "watched the first run at 3x: verdicts $(grep -c "verdict {" "$OUT/agent.log")"
 adb shell echo yes >/dev/null 2>&1 || { step "the emulator died before the test could start"; exit 1; }
 tap "Стоп"; sleep 3
 tap "Резултати"
