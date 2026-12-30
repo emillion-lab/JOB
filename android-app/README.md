@@ -19,6 +19,7 @@ Current version 0.11: three ways of searching, one profile.
 | `Saved` | jobs kept with the old manual tools |
 | `Ai` | the free models of the AI Workshop: Llama 3.3 70B and GPT-OSS 120B both read an advertisement and a "no" needs both, GPT-OSS 120B also picks from lists and turns a CV into a profile |
 | `CvReader`, `CvText`, `cv.html` | words of a PDF (pdf.js, downloaded in CI and checked by SHA-256), .docx or text CV, read on the phone |
+| `OwnKey`, `OwnKeyScreen` | an AI key of the person's own (OpenAI, Anthropic, Google, OpenRouter, Groq, Mistral, DeepSeek, BgGPT or any OpenAI-compatible address): straight from the phone to the service, instead of the free AI or after it; same rules as `docs/ownkey.mjs` |
 
 Filter rules: a line of search words matches when all its words stand close together in the title. An advertisement written in a language outside the profile is hidden even if it demands no language. Everything hidden is listed with its reason at the bottom of the page.
 
