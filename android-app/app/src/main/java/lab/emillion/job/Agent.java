@@ -603,8 +603,8 @@ final class Agent {
             later(step, speed() == 1 ? 1200 : 600, this::next);
             return;
         }
+        final Profile who = me;
         if (speed() > 1) {
-            final Profile who = me;
             inBackground(page, () -> Ai.judge(ad, who), v -> record(page, ad, v));   // no banner: the verdicts wait in the results
             current = null;   // it is in the hands of the AI now; a pause must not open it again
             later(step, 300, this::next);
@@ -612,10 +612,8 @@ final class Agent {
         }
         say(T.t("ИИ чете: ") + ad.optString("title"));
         js("window.__jobAgent&&__jobAgent.glide(12000)", null);
-        askAboutAd(step, ad, (ai, error) -> {
+        answer(step, () -> Ai.judge(ad, who), (v, error) -> {
             if (error != null) { skip(page.title + T.t(": ИИ не успя да я прочете (") + error.getMessage() + ")"); return; }
-            JSONObject v;
-            try { v = AgentRules.verdict(ai, text, me); } catch (JSONException e) { skip(page.title + T.t(": неясен отговор от ИИ")); return; }
             record(page, ad, v);
             show(ad, v);
             later(step, v.optString("verdict").equals("no") ? (workday ? 2000 : 3500) : workday ? 4000 : 6000, this::next);
@@ -626,6 +624,7 @@ final class Agent {
         // The board address is what listings show, so that is what must be remembered as read.
         String key = page.kind.equals("original") ? page.pattern : page.url;
         store(ad, v, key.isEmpty() ? page.url : key, page.site);
+        aiCalls += Math.max(0, v.optInt("calls", 1) - 1);
         read++;
         site(page.site)[2]++;
         if (v.optString("verdict").equals("yes")) site(page.site)[4]++;
@@ -843,9 +842,11 @@ final class Agent {
     }
 
     // ------------------------------------------------------------ AI and network (background thread)
-    private void ask(int step, String system, String user, Done<JSONObject> done) {
+    private void ask(int step, String system, String user, Done<JSONObject> done) { answer(step, () -> Ai.ask(system, user), done); }
+
+    private void answer(int step, Work<JSONObject> question, Done<JSONObject> done) {
         aiCalls++;
-        background(step, () -> Ai.ask(system, user), (value, error) -> {
+        background(step, question, (value, error) -> {
             if (error instanceof Ai.Failure && ((Ai.Failure) error).dayLimit) {
                 if (!active) { done.with(null, error); return; }
                 requeue();
