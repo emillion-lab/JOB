@@ -649,7 +649,7 @@ final class Agent {
     private void landed(Page page, Use use, JSONObject answer, Exception error) {
         if (error instanceof Ai.Failure && ((Ai.Failure) error).dayLimit) {
             requeue();   // the page is still in flight, so finish() puts it back too
-            finish(T.t("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук."));
+            finish(((Ai.Failure) error).say(T.t("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук.")));
             return;
         }
         aiFailures = error == null ? 0 : aiFailures + 1;
@@ -850,7 +850,7 @@ final class Agent {
             if (error instanceof Ai.Failure && ((Ai.Failure) error).dayLimit) {
                 if (!active) { done.with(null, error); return; }
                 requeue();
-                finish(T.t("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук."));
+                finish(((Ai.Failure) error).say(T.t("Безплатният ИИ лимит за днес е изчерпан. Утре продължавам оттук.")));
                 return;
             }
             aiFailures = error == null ? 0 : aiFailures + 1;
