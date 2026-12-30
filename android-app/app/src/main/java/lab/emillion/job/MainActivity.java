@@ -246,6 +246,10 @@ public class MainActivity extends Activity implements Agent.Host {
             judgeButton.setVisibility(View.GONE);
             agent.checkSites();
         });
+        Look.item(panel, "Workday", T.t("Агентът обикаля само кариерните страници на фирмите в Workday"), v -> {
+            if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
+            openAgent(() -> agent.startWorkday());
+        });
         desktopNote = Look.item(panel, T.t("Настолен изглед"), "", v -> {
             if (agent.active()) { toast(T.t("Първо спри агента със ■ Стоп.")); return; }
             desktop(!desktopView);
@@ -1096,13 +1100,17 @@ public class MainActivity extends Activity implements Agent.Host {
     // ------------------------------------------------------------ live agent
     private void toggleAgent() {
         if (running || quick.running()) { toast(T.t("Първо спри търсенето с ■.")); return; }
+        openAgent(() -> agent.start()); // also pauses and resumes
+    }
+
+    private void openAgent(Runnable begin) {
         reviewingHA = false;
         fromResults = onResults = false;
         shownPage = RESULTS_URL;   // from now on "JOB" means what the agent reads
         setPanel(false);
         judgeButton.setVisibility(View.GONE);
         if (desktopView) desktop(false);
-        agent.start(); // also pauses and resumes
+        begin.run();
     }
 
     @Override public WebView browser() { return browser; }
