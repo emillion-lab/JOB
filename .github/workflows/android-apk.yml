@@ -44,8 +44,33 @@ jobs:
           cd app/src/main/assets
           echo "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c  pdf.min.js" | sha256sum -c
           echo "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2  pdf.worker.min.js" | sha256sum -c
+      # The same key every time, so the phone accepts an update without uninstalling.
+      - name: Permanent signing key
+        env:
+          SIGNING_PASS: ${{ secrets.ADZUNA_APP_KEY }}
+          ALLOW_NEW_KEY: ${{ github.ref == 'refs/heads/main' && 'yes' || 'no' }}
+        run: |
+          # A build started a moment earlier may have made the key already: take it, never make a second one.
+          git fetch -q origin main
+          git checkout -q origin/main -- signing.enc 2>/dev/null || true
+          git reset -q
+          bash signing.sh "$RUNNER_TEMP/job.p12"
+          echo "JOB_KEYSTORE=$RUNNER_TEMP/job.p12" >> "$GITHUB_ENV"
+          if ! git cat-file -e origin/main:android-app/signing.enc 2>/dev/null; then
+            git config user.name  "job-android[bot]"
+            git config user.email "job-android[bot]@users.noreply.github.com"
+            git add signing.enc
+            git commit -q -m "android: encrypted signing key"
+            git pull -q --rebase && git push -q
+          fi
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
+      - name: The APK carries the permanent key
+        run: |
+          WANT=$(keytool -list -keystore "$JOB_KEYSTORE" -storepass android -alias job 2>/dev/null | grep -io '[0-9A-F:]\{95\}' | tr -d ':' | tr 'A-F' 'a-f')
+          GOT=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -i 'SHA-256 digest' | head -1 | grep -o '[0-9a-f]\{64\}')
+          echo "key $WANT apk $GOT"
+          [ -n "$WANT" ] && [ "$WANT" = "$GOT" ]
       - uses: actions/upload-artifact@v4
         with:
           name: JOB-Browser-debug-APK
