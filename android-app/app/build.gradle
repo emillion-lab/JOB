@@ -7,8 +7,8 @@ android {
         applicationId 'lab.emillion.job'
         minSdk 26
         targetSdk 35
-        versionCode 17
-        versionName '0.10.1'
+        versionCode 18
+        versionName '0.10.2'
     }
     // CI hands over the permanent key; a local build without it uses the usual debug key.
     if (System.getenv('JOB_KEYSTORE')) {
