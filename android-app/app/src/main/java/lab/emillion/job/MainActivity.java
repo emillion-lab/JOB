@@ -73,7 +73,7 @@ public class MainActivity extends Activity implements Agent.Host {
     private Button agentButton;
     private Agent agent;
     private Found quick;
-    private Button quickButton;
+    private Button quickButton, speedButton;
     private String shownPage = "";
     private boolean pausedByBackground;
     private boolean fromResults, onResults;
@@ -207,6 +207,10 @@ public class MainActivity extends Activity implements Agent.Host {
         Look.caption(quickButton, "⚡", T.t("Търси"));
         quickButton.setContentDescription(T.t("Търси навсякъде"));
         quickButton.setOnClickListener(v -> { setPanel(false); quick.start(); });
+        speedButton = Look.bar(bar, false);   // instead of ⚡ while the agent works
+        speedButton.setContentDescription(T.t("Скорост"));
+        speedButton.setOnClickListener(v -> toast(agent.nextSpeed()));
+        speedButton.setVisibility(View.GONE);
         Button results = Look.bar(bar, false);
         Look.caption(results, "≡", T.t("Резултати"));
         results.setContentDescription(T.t("Резултати"));
@@ -1133,6 +1137,9 @@ public class MainActivity extends Activity implements Agent.Host {
         agentButton.setContentDescription(working ? T.t("Пауза") : agent.active() ? T.t("Продължи") : T.t("Старт на ИИ агента"));
         int keepOn = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         if (working || quick.running()) getWindow().addFlags(keepOn); else if (!running) getWindow().clearFlags(keepOn);
+        quickButton.setVisibility(agent.active() ? View.GONE : View.VISIBLE);
+        speedButton.setVisibility(agent.active() ? View.VISIBLE : View.GONE);
+        Look.caption(speedButton, agent.speed() + "×", T.t("Скорост"));
         Look.caption(quickButton, quick.running() ? "…" : "⚡", quick.running() ? T.t("Търся") : T.t("Търси"));
         updateButtons();
     }
