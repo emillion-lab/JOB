@@ -34,6 +34,12 @@
   .stat b{display:block; font:600 20px/1.2 'JetBrains Mono', monospace; color:#EDF1F4}
   .stat.new b{color:var(--signal)}
 
+  .menu{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0}
+  .menu a{
+    font:600 15px/1 'Barlow Condensed', sans-serif; letter-spacing:.04em; text-decoration:none;
+    color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:3px; padding:14px 14px;
+  }
+
   .sources{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0}
   .pill{
     font:400 11px/1 'JetBrains Mono', monospace; letter-spacing:.04em;
@@ -135,6 +141,14 @@
     <div class="stat new">New<b id="s-new">—</b></div>
     <div class="stat" style="flex:1 1 100%">Profile<b id="s-profile" style="font-family:Barlow,sans-serif;font-weight:600">—</b></div>
   </header>
+
+  <nav class="menu">
+    <a href="browse.html">Browse and filter</a>
+    <a href="profile.html">Edit profile</a>
+    <a href="https://github.com/emillion-lab/JOB/actions/workflows/career-agent.yml">Run a new search</a>
+    <a href="https://github.com/emillion-lab/JOB/blob/main/config/settings.json">Settings</a>
+    <a href="https://github.com/emillion-lab/JOB/releases/latest/download/JOB-Browser.apk">Android app</a>
+  </nav>
 
   <div class="sources" id="sources"></div>
 
