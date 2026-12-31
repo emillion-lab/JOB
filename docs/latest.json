@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:52:43.760Z",
+  "generatedAt": "2026-12-31T13:09:59.141Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 834,
+      "collected": 828,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "source": "ashby",
-      "collected": 348,
+      "collected": 345,
       "status": "ok"
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "source": "remotive",
-      "collected": 150,
+      "collected": 135,
       "status": "ok"
     },
     {
@@ -129,28 +129,28 @@
     },
     {
       "source": "jobswithoutgerman",
-      "collected": 222,
+      "collected": 221,
       "status": "ok"
     }
   ],
-  "totalCollected": 1841,
-  "totalBeforeLanguageFilter": 2583,
+  "totalCollected": 1819,
+  "totalBeforeLanguageFilter": 2560,
   "byLanguage": {
-    "en": 1743,
-    "de": 624,
-    "it": 2,
-    "unknown": 98,
-    "fr": 55,
-    "no": 61
+    "en": 1723,
+    "de": 618,
+    "fr": 61,
+    "it": 3,
+    "unknown": 96,
+    "no": 59
   },
-  "totalScored": 28,
-  "llmScored": 0,
+  "totalScored": 31,
+  "llmScored": 3,
   "llm": {
-    "provider": "",
-    "batches": 0,
+    "provider": "openai",
+    "batches": 1,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 0,
+    "sentToModel": 3,
     "floor": 40
   },
   "totalMatched": 6,
