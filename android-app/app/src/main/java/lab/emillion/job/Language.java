@@ -70,6 +70,11 @@ final class Language {
         "verkäufer\\p{L}*|berater|beraterin|entwickler\\p{L}*|kaufm\\p{L}+|stellvertret\\p{L}*|für|und|\\p{L}+(spezialist|verantwortliche?r?|techniker|ingenieur)(in|:in|\\*in)?|praktikum|werkstudent\\p{L}*)(?!\\p{L})");
     private static final Pattern FRENCH_TITLE = Pattern.compile("(?iu)(?<!\\p{L})(responsable|charg[ée]e?|chef|cheffe|ing[ée]nieur\\p{L}*|gestionnaire|sp[ée]cialiste|technicien\\p{L}*|conseill\\p{L}+|stagiaire|directeur|directrice|et|des|pour)(?!\\p{L})|\\(h/f\\)");
 
+    // Words no English title holds. Norwegian and Danish are not told apart here: one is as foreign as the other.
+    private static final Pattern NORWEGIAN_TITLE = Pattern.compile("(?iu)(?<!\\p{L})(og|hos|innen|vil du|blir? med|bli en del|vi søker|søker|ønsker|våre?|vårt|ikke|fremtid\\p{L}*|framtid\\p{L}*|rådgiver\\p{L}*|prosjekt\\p{L}*|" +
+        "utvikle[rn]?|utvikling\\p{L}*|systemutvikl\\p{L}*|avdelingsleder\\p{L}*|fagansvarlig|ansvarlig|medarbeider\\p{L}*|virksomhet\\p{L}*|løsninger|sykepleier\\p{L}*|lærer|selger|vikariat|regnskap\\p{L}*|arbeidsmåter|erfaring)(?!\\p{L})");
+    private static final Pattern SWEDISH_TITLE = Pattern.compile("(?iu)(?<!\\p{L})(och|för|till|vi söker|söker|är|utvecklare|projektledare|ansvarig|medarbetare|verksamhet\\p{L}*)(?!\\p{L})");
+
     /** "" when unsure: silence is not evidence of a wrong language. */
     static String detect(String title, String text) {
         String all = (title + "\n" + text).toLowerCase(Locale.ROOT);
@@ -99,6 +104,8 @@ final class Language {
         }
         if (GERMAN_TITLE.matcher(title).find()) return "de";
         if (FRENCH_TITLE.matcher(title).find()) return "fr";
+        if (NORWEGIAN_TITLE.matcher(title).find()) return "no";
+        if (SWEDISH_TITLE.matcher(title).find()) return "sv";
         return "";
     }
 
