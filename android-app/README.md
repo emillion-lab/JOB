@@ -1,6 +1,6 @@
 # JOB Android
 
-Current version 0.11: three ways of searching, one profile.
+Current version 0.14: three ways of searching, one profile.
 
 - **⚡ Quick search** reads all sources in `app/src/main/assets/feeds.json` at once (2 to 4 minutes), filters by the profile and shows one list. The app loads this file live from the `main` branch, so a source can be added or repaired without a new APK; the copy in the APK is the fallback. Only public feeds, APIs and pages whose rules allow it are listed. LinkedIn, jobs.ch, jobup.ch, Indeed and Talent.com forbid automation and stay manual.
 - **▶ Agent** opens allowed sites in the visible browser and lets the AI read them one by one.
@@ -13,7 +13,8 @@ Current version 0.11: three ways of searching, one profile.
 | `Feeds` | interprets `feeds.json` (JSON or HTML sources, robots.txt respected) |
 | `JobFilter`, `Language`, `Places` | words to search and to exclude, language of the advertisement and languages it demands, places |
 | `QuickSearch` | runs the sources, joins duplicates, remembers results per profile |
-| `Found`, `found.html` | the ⚡ button and its page |
+| `Found`, `found.html` | the ⚡ button and its page. Under each job: which search word brought it, and "Не е за мен", which asks why and says how many jobs each answer hides |
+| `Tune` | changes the filters of the profile from that question; the last change can be undone |
 | `Look` | buttons: at least 48dp high, never cut, a menu line says what it does |
 | `T`, `en.json` | Bulgarian and English. Texts stand in the code in Bulgarian, `en.json` has the English of each; a missing one shows in Bulgarian. The AI writes in the same language |
 | `Saved` | jobs kept with the old manual tools |
