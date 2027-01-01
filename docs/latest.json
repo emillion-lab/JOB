@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:09:59.141Z",
+  "generatedAt": "2027-01-01T13:42:31.803Z",
   "settings": {
     "markets": [
       {
@@ -54,7 +54,7 @@
   "sources": [
     {
       "source": "adzuna",
-      "collected": 828,
+      "collected": 845,
       "status": "ok"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "source": "greenhouse",
-      "collected": 692,
+      "collected": 693,
       "status": "ok"
     },
     {
@@ -129,28 +129,28 @@
     },
     {
       "source": "jobswithoutgerman",
-      "collected": 221,
+      "collected": 216,
       "status": "ok"
     }
   ],
-  "totalCollected": 1819,
-  "totalBeforeLanguageFilter": 2560,
+  "totalCollected": 1827,
+  "totalBeforeLanguageFilter": 2567,
   "byLanguage": {
-    "en": 1723,
-    "de": 618,
-    "fr": 61,
-    "it": 3,
-    "unknown": 96,
-    "no": 59
+    "en": 1740,
+    "de": 628,
+    "fr": 54,
+    "it": 1,
+    "unknown": 87,
+    "no": 57
   },
-  "totalScored": 31,
-  "llmScored": 3,
+  "totalScored": 30,
+  "llmScored": 1,
   "llm": {
     "provider": "openai",
     "batches": 1,
     "failed": 0,
     "firstError": "",
-    "sentToModel": 3,
+    "sentToModel": 1,
     "floor": 40
   },
   "totalMatched": 6,
@@ -257,7 +257,7 @@
       "company": "Celonis",
       "location": "Zürich",
       "remote": false,
-      "description": "Language label (jobswithoutgerman.de): No German asked for Engineering & IT AI & machine. Celonis · Zürich , Switzerland No German asked for Engineering & IT AI & machine learning First seen 9 Dec A",
+      "description": "Language label (jobswithoutgerman.de): No German asked for Engineering & IT AI & machine. Celonis · Zürich , Switzerland No German asked for Engineering & IT AI & machine learning First seen 9 Dec 2026 A",
       "url": "https://www.jobswithoutgerman.de/job/client-engagement-manager-ai-driven-transformation-process-intelligence-pharma-l-8228381003/",
       "salary_min": null,
       "salary_max": null,
