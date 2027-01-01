@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'android-app/**'
+      # Read live from main by the installed app: a changed source needs no new APK, and the next version carries it.
+      - '!android-app/app/src/main/assets/feeds.json'
+      - '!android-app/app/src/main/assets/agent-seeds.json'
+      - '!android-app/app/src/main/assets/agent-workday.json'
+      - '!android-app/**/*.md'
       - '.github/workflows/android-apk.yml'
 permissions:
   contents: write   # to publish the APK as a release asset
