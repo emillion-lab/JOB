@@ -64,6 +64,17 @@
       "fields": {"title": "name", "company": "company", "place": "actualCity", "url": "https://swissdevjobs.ch/jobs/{jobUrl}", "date": "activeFrom", "lang": "language", "pay": "CHF {annualSalaryFrom} - {annualSalaryTo} на година"}
     },
     {
+      "name": "Jobs Without German",
+      "type": "html",
+      "countries": ["ch"],
+      "trustPlace": true,
+      "gapMs": 2000,
+      "url": "https://www.jobswithoutgerman.de/switzerland/{board}",
+      "boards": ["", "page/2/", "page/3/", "page/4/", "page/5/", "page/6/", "page/7/", "page/8/"],
+      "split": "<li class=\"card ",
+      "fields": {"title": "class=\"card-title\"[^>]*>(.*?)</a>", "company": "class=\"card-meta\">(?:<a[^>]*>)?([^<]+)", "place": "class=\"where\">(.*?)</p>", "url": "class=\"card-title\" href=\"([^\"]+)\"", "date": "<time datetime=\"([^\"]+)\"", "lang": "=en"}
+    },
+    {
       "name": "IamExpat",
       "type": "html",
       "countries": ["ch"],
@@ -123,7 +134,7 @@
       "gapMs": 300,
       "trustPlace": true,
       "url": "https://api.smartrecruiters.com/v1/companies/{board}/postings?limit=100&country={cc}",
-      "boards": ["Avaloq1", "BoschGroup", "SikaAG", "SGS", "Securitas", "Experian", "AccorHotel", "Ubisoft2", "Eurofins", "DeliveryHero", "Wabtec", "CERN", "Devexperts", "Sutherland", "mirabaudciesa"],
+      "boards": ["Avaloq1", "BoschGroup", "SikaAG", "SGS", "Securitas", "Experian", "AccorHotel", "Ubisoft2", "Eurofins", "DeliveryHero", "Wabtec", "CERN", "Devexperts", "Sutherland", "mirabaudciesa", "ARHS"],
       "list": "content",
       "fields": {"title": "name", "company": "company.name", "place": "location.fullLocation", "url": "https://jobs.smartrecruiters.com/{company.identifier}/{id}", "date": "releasedDate"},
       "detailApi": {"url": "https://api.smartrecruiters.com/v1/companies/{board}/postings/{id}", "text": "{jobAd.sections.jobDescription.text}<br>{jobAd.sections.qualifications.text}<br>{jobAd.sections.additionalInformation.text}"}
