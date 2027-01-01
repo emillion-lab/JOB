@@ -52,10 +52,12 @@ final class Places {
 
     private static final Pattern CODE = Pattern.compile("(?<![\\p{L}])(CH|LU|BG|AT|DE)(?![\\p{L}])");
 
+    private static final java.util.Map<String, Pattern> ROWS = new java.util.concurrent.ConcurrentHashMap<>();
+
     private static boolean matches(String row, String place) {
         java.util.regex.Matcher code = CODE.matcher(place);   // "Wollerau, SZ, CH, 8832"
         while (code.find()) if (row.startsWith(code.group(1).toLowerCase(Locale.ROOT))) return true;
-        return Pattern.compile("(?iu)" + row.substring(row.indexOf('|', 3) + 1)).matcher(place).find();
+        return ROWS.computeIfAbsent(row, r -> Pattern.compile("(?iu)" + r.substring(r.indexOf('|', 3) + 1))).matcher(place).find();
     }
 
     /** True unless the place clearly lies elsewhere. An empty place is not evidence of anything; trusted: the source itself searched by country. */
