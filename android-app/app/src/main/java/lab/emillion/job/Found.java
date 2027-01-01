@@ -32,6 +32,7 @@ final class Found {
     private final Handler screen = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile boolean running, stopped, gone;
+    private Profile before; private String beforeUrl = "";      // the filters as they were before the last change from a card
 
     Found(MainActivity app) { this.app = app; }
 
@@ -131,15 +132,68 @@ final class Found {
         try {
             Profile p = app.profile();
             JSONObject all = new QuickSearch(app.getFilesDir(), p).load();
-            JSONArray jobs = all.optJSONArray("jobs");
-            for (int i = 0; jobs != null && i < jobs.length(); i++) {
-                JSONObject o = jobs.getJSONObject(i);
+            JSONArray stored = all.optJSONArray("jobs"), jobs = new JSONArray();
+            JobFilter filter = new JobFilter(p, System.currentTimeMillis());
+            java.util.List<String> seen = new java.util.ArrayList<>();
+            for (int i = 0; stored != null && i < stored.length(); i++) {
+                JSONObject o = stored.getJSONObject(i);
+                if (o.optString("mark").isEmpty() && !filter.stillFits(o.optString("title"), o.optString("place"))) continue;
+                java.util.List<String> lands = Places.codes(o.optString("place"));
+                lands.retainAll(filter.countries);
+                jobs.put(o.put("hits", new JSONArray(filter.hits(o.optString("title")))).put("lands", new JSONArray(lands)));
+                JSONObject ai = o.optJSONObject("ai");
+                if (o.optString("mark").isEmpty() && (ai == null || ai.optString("verdict").matches("yes|maybe"))) seen.add(o.optString("place"));
                 String text = o.optString("text").replaceAll("\\s+", " ").trim();
                 o.put("board", QuickSearch.board(o)).put("full", text.length() >= 400).put("text", text.length() > 420 ? text.substring(0, 420) + "…" : text);
             }
+            all.put("jobs", jobs).put("words", Profile.lines(p.words).size()).put("loss", new JSONObject(Tune.placeLoss(p, seen))).put("undo", before != null && before.id.equals(p.id));
             all.put("note", note).put("profile", p.name).put("id", p.id).put("old", app.found().length()).put("daily", p.daily);
             app.page("found.html", all, PAGE);
         } catch (Exception e) { app.toast(T.t("Не мога да покажа резултатите.")); }
+    }
+
+    /** How many advertisements the list "All" shows with these filters. */
+    private int shownWith(Profile p) {
+        JSONArray jobs = new QuickSearch(app.getFilesDir(), p).load().optJSONArray("jobs");
+        JobFilter filter = new JobFilter(p, System.currentTimeMillis());
+        int n = 0;
+        for (int i = 0; jobs != null && i < jobs.length(); i++) {
+            JSONObject o = jobs.optJSONObject(i), ai = o.optJSONObject("ai");
+            if (o.optString("mark").isEmpty() && (ai == null || ai.optString("verdict").matches("yes|maybe")) && filter.stillFits(o.optString("title"), o.optString("place"))) n++;
+        }
+        return n;
+    }
+
+    private void keep(Profile changed) {
+        java.util.ArrayList<Profile> all = app.profiles();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(changed.id)) all.set(i, changed);
+        app.saveProfiles(all, changed.id);
+    }
+
+    /** "Not for me" with a reason: changes the filters, hides what no longer fits and can be undone. */
+    private void tune(QuickSearch search, String url, String kind, String value) throws IOException, JSONException {
+        Profile now = app.profile(), old = Profile.fromJson(now.toJson());
+        int had = shownWith(now);
+        if (!Tune.apply(now, kind, value)) { app.toast(T.t("Това е последното в този филтър. Промени го от „Какво търся и изключвам“.")); return; }
+        keep(now);
+        search.edit(url, o -> o.put("mark", "no"));
+        before = old; beforeUrl = url;
+        String what = kind.equals("word") ? T.t("Вече не търся „") + value + "“" : kind.equals("title") ? T.t("Вече не показвам заглавия с „") + value + "“" : T.t("Вече не търся в: ") + (value.equals("remote") ? T.t("дистанционно") : T.t(land(value)));
+        show(what + T.t(". Скрити обяви: ") + (had - shownWith(now)));
+    }
+
+    private static String land(String code) {
+        switch (code) { case "bg": return "България"; case "ch": return "Швейцария"; case "lu": return "Люксембург"; case "no": return "Норвегия"; case "de": return "Германия"; case "at": return "Австрия"; default: return Places.name(code); }
+    }
+
+    private void undo(QuickSearch search) throws IOException, JSONException {
+        if (before == null || !before.id.equals(app.profile().id)) return;
+        Profile now = app.profile();
+        now.words = before.words; now.exclude = before.exclude; now.places = before.places;
+        keep(now);
+        if (!beforeUrl.isEmpty()) search.edit(beforeUrl, o -> o.put("mark", ""));
+        before = null; beforeUrl = "";
+        show(T.t("Върнах филтъра, както беше"));
     }
 
     private void tell(String url, JSONObject ai, String error) {
@@ -157,6 +211,12 @@ final class Found {
             case "profile": app.editNow(); break;
             case "mark":
                 try { search.edit(url, o -> o.put("mark", mark == null ? "" : mark)); } catch (IOException | JSONException e) { app.toast(T.t("Не се записа.")); }
+                break;
+            case "tune":
+            case "undo":
+                if (running || WORKING.get()) { app.toast(T.t("Изчакай търсенето да свърши.")); break; }
+                try { if (what.equals("undo")) undo(search); else tune(search, url, String.valueOf(link.getQueryParameter("k")), String.valueOf(link.getQueryParameter("v"))); }
+                catch (IOException | JSONException e) { app.toast(T.t("Не се записа.")); }
                 break;
             case "find":
                 JSONObject ad = search.find(url);
