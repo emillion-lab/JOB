@@ -6,9 +6,11 @@ input,select{box-sizing:border-box;background:#14263a;color:#e8eef4;border:1px s
 .bar{display:flex;gap:8px;margin:8px 0;overflow-x:auto}.bar::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;padding:8px 13px;border:1px solid #3a526a;border-radius:18px;font-size:14.5px;color:#c9d6e2}
 .chip.on{background:#37eba7;border-color:#37eba7;color:#06281b;font-weight:700}
-.card{background:#14263a;border-left:5px solid #7a8a99;border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.card{overflow-wrap:anywhere;background:#14263a;border-left:5px solid #7a8a99;border-radius:10px;padding:12px 14px;margin:0 0 12px}
 .yes{border-color:#25c78f}.maybe{border-color:#e8a93a}.no{border-color:#b04a56}
 .t{font-weight:700;font-size:17px}.m,.at{color:#a9bac9;font-size:14px;margin:2px 0}.at{font-size:13px}
+.why{color:#8fd9bd;font-size:13.5px;margin:4px 0 0}.ask{margin-top:10px;border-top:1px solid #2b4259;padding-top:10px}.ask p{margin:0 0 8px;font-size:14.5px;color:#c9d6e2}
+.opt{display:block;padding:12px;margin:0 0 8px;border:1px solid #3a526a;border-radius:8px;color:#e8eef4;font-size:15px}.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.opts .opt{margin:0}
 .new{background:#25c78f;color:#06281b;border-radius:5px;padding:1px 6px;font-size:12px;margin-right:6px;vertical-align:2px}
 .x{font-size:14.5px;color:#c9d6e2;margin:8px 0 0}.ai{margin:8px 0 0;font-size:15px}.ai b{color:#fff}
 a{color:#37eba7;text-decoration:none}
@@ -18,7 +20,7 @@ details{margin-top:18px}summary{padding:10px 0;font-size:17px;font-weight:700}.h
 .empty{color:#a9bac9;padding:14px 0}.err{color:#f0a0a8}
 </style></head><body><h1 id="head"></h1><p class="sum" id="sum"></p>
 <div class="row"><a class="go" href="https://job.local/f/run">⚡ Търси пак</a><a class="mk" href="https://job.local/f/profile">Какво търся и изключвам</a></div>
-<div class="bar" id="state"></div><div class="bar" id="land"></div>
+<div id="undo"></div><div class="bar" id="state"></div><div class="bar" id="land"></div>
 <input id="q" type="search" placeholder="Филтър: дума, фирма, град" autocomplete="off">
 <div id="out" style="margin-top:12px"></div><div id="more"></div><div id="rest"></div>
 <script>
@@ -43,16 +45,37 @@ var inText=function(j){if(!f.q)return true;var t=(j.title+' '+j.company+' '+j.pl
 var opinion=function(box,j){box.textContent='';if(!j.ai)return;var a=j.ai,p=function(k,x){if(!x)return;var d=el('div');d.appendChild(el('b',null,k+': '));d.appendChild(document.createTextNode(x));box.appendChild(d)};
  p('ИИ',(v(j)==='yes'?'подходяща':v(j)==='maybe'?'за проверка':'не')+', '+a.score+' от 100'+(a.partial?' (само откъс)':''));
  p('Език',(a.language||'').replace(/^(Език|Language): /,''));p('Заплата',a.salary);p('Работа',MODE[a.workMode]);p('Липсва ти',a.missing);if(a.reason)box.appendChild(el('div',null,a.reason))};
+// The same comparison as JobFilter.same: "services" is "service", "manager" is "management".
+var END=/^(s|r|rs|er|ers|ment|al|y|me|mes|e|ed|ing|ion|ions|ation|ations|ization|isation|ize|и|та|то|ът|ят|а|я|ски|ска)$/;
+var same=function(a,b){if(a===b)return true;var n=0,m=Math.min(a.length,b.length);while(n<m&&a[n]===b[n])n++;if(n<4)return false;var x=a.slice(n),y=b.slice(n);
+ if(n===4)return !x&&y==='s'||!y&&x==='s';return (!x||END.test(x))&&(!y||END.test(y))};
+var tokens=function(s){return s.toLowerCase().split(/[^\p{L}\p{N}+#]+/u).filter(Boolean)};
+var seen=function(){return jobs.filter(STATES[0][2])};
+var SMALL=' with from your this that team work remote hybrid senior junior based time full part temporary limited november april ';
+// "Not for me" asks why, and says before the tap how many advertisements each answer hides.
+var ask=function(c,row,j){var b=el('div','ask'),all=seen(),hits=j.hits||[];b.appendChild(el('p',null,'Какво да не излиза повече?'));
+ var opt=function(box,text,n,k,x){var o=el('a','opt',text+(n?' (−'+n+')':''));o.onclick=function(){keep();go('tune',j,'&k='+k+'&v='+encodeURIComponent(x))};box.appendChild(o)};
+ var one=el('a','opt','Само тази обява');one.onclick=function(){j.mark='no';go('mark',j,'&m=no');draw()};b.appendChild(one);
+ if(hits.length===1&&DATA.words>1)opt(b,'Не търси „'+hits[0]+'“',all.filter(function(o){return (o.hits||[]).length===1&&o.hits[0]===hits[0]}).length,'word',hits[0]);
+ var l=(j.lands||[]).length===1?j.lands[0]:!(j.lands||[]).length&&j.tag==='remote'?'remote':'';
+ if(l&&DATA.loss&&DATA.loss[l])opt(b,'Без '+(LAND[l]||l.toUpperCase()),DATA.loss[l],'place',l);
+ var mine=[];hits.forEach(function(h){mine=mine.concat(tokens(h))});
+ var words=tokens(j.title).filter(function(w,i,a){return w.length>3&&!/^\d+$/.test(w)&&a.indexOf(w)===i&&SMALL.indexOf(' '+w+' ')<0&&!mine.some(function(m){return same(w,m)})}).slice(0,8);
+ if(words.length){b.appendChild(el('p',null,'Или никога заглавия с дума:'));var g=el('div','opts');words.forEach(function(w){var n=all.filter(function(o){return tokens(o.title).some(function(t){return same(t,w)})}).length;
+  // "manager" would hide half the list: such a word says nothing about this job.
+  if(n<=Math.max(3,all.length/4))opt(g,w,n,'title',w)});b.appendChild(g)}
+ var x=el('a','opt','Откажи');x.style.textAlign='center';x.onclick=function(){b.parentNode.replaceChild(row,b)};b.appendChild(x);row.parentNode.replaceChild(b,row)};
 var card=function(j){var c=el('div','card '+v(j)),t=el('div','t');if(j.fresh)t.appendChild(el('span','new','ново'));t.appendChild(document.createTextNode(j.title));c.appendChild(t);
  c.appendChild(el('div','m',[j.company,j.place,day(j.date||j.foundAt),j.pay].filter(Boolean).join(' · ')));
  c.appendChild(el('div','at',(j.seenAt||[]).join(', ')));
+ if((j.hits||[]).length)c.appendChild(el('div','why','Излиза, защото в заглавието има '+j.hits.map(function(h){return '„'+h+'“'}).join(', ')));
  var ai=el('div','ai');opinion(ai,j);c.appendChild(ai);
  if(j.text&&!j.ai){var x=el('div','x',j.text.length>150?j.text.slice(0,150)+'… още':j.text);x.onclick=function(){x.textContent=j.text};c.appendChild(x)}
  var r=el('div','row'),a=el('a','go','Отвори');a.href=j.url;r.appendChild(a);
  var b=el('a','mk',j.board?'Работодател':'Google');b.onclick=function(){keep();go('find',j)};r.appendChild(b);
  if(!j.ai&&j.full){var k=el('a','mk','ИИ оцени');k.onclick=function(){k.textContent='ИИ чете…';wait[j.url]=function(e){if(e)k.textContent=e;};go('judge',j)};r.appendChild(k)}
  c.appendChild(r);var r2=el('div','row'),mk=function(t,m){var l=el('a','mk',t);l.onclick=function(){j.mark=m;go('mark',j,'&m='+m);draw()};r2.appendChild(l)};
- if(j.mark)mk('Върни в списъка','');else{mk('Кандидатствах','applied');mk('Не ме интересува','no')}c.appendChild(r2);j.card=c;return c};
+ if(j.mark)mk('Върни в списъка','');else{mk('Кандидатствах','applied');var w=el('a','mk','Не е за мен');w.onclick=function(){ask(c,r2,j)};r2.appendChild(w)}c.appendChild(r2);j.card=c;return c};
 var wait={};
 judged=function(url,ai,error){jobs.forEach(function(j){if(j.url!==url)return;if(ai){j.ai=ai;var old=j.card;if(old&&old.parentNode){old.parentNode.replaceChild(card(j),old)}counts()}else if(wait[url])wait[url](error||'Не стана')})};
 // The suitable ones move to the top once the AI is done, unless the person is already reading further down.
@@ -70,6 +93,7 @@ var draw=function(){counts();var out=id('out'),list=jobs.filter(inState).filter(
  var more=id('more');more.textContent='';if(list.length>f.n){var m=el('a','go','Още '+(list.length-f.n));m.onclick=function(){f.n+=40;draw()};more.appendChild(m)}};
 id('head').textContent=(DATA.profile||'Обяви');
 id('sum').textContent=(DATA.note?DATA.note+'. ':'')+(DATA.at?'Последна проверка: '+new Date(DATA.at).toLocaleString('bg-BG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+', прочетени '+(DATA.seen||0)+'. ':'')+(DATA.daily?'Търся сам всяка сутрин.':'');
+if(DATA.undo){var un=el('a','mk','↩ Върни филтъра, както беше');un.style.display='block';un.style.margin='10px 0';un.onclick=function(){location.href='https://job.local/f/undo'};id('undo').appendChild(un)}
 id('q').value=f.q||'';id('q').oninput=function(){f.q=this.value;f.n=40;draw()};
 draw();
 var rest=id('rest');
