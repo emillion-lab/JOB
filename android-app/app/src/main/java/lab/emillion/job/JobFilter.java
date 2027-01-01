@@ -79,6 +79,26 @@ final class JobFilter {
         return false;
     }
 
+    /** All search words that stand in the title, as the person wrote them: the answer to "why do I see this". */
+    List<String> hits(String title) {
+        String[] t = tokens(title);
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i)) && !out.contains(wantedText.get(i))) out.add(wantedText.get(i));
+        return out;
+    }
+
+    /** The place alone. Here the source is not at hand, so an unknown place stays; "remote" goes when remote work is not wanted. */
+    boolean placeFits(String place) {
+        return Places.fits(place, countries, remote, true) && (remote || !Places.tag(place).equals("remote"));
+    }
+
+    /** What is already on the phone, looked at again after a change of the words: title and place only, so the page opens at once. */
+    boolean stillFits(String title, String place) {
+        if (!title(title).keep() || !placeFits(place)) return false;
+        String written = Language.detect(title, "");
+        return languages.isEmpty() || written.isEmpty() || languages.contains(written);
+    }
+
     /** Title only: cheap enough to run on thousands before any page is opened. */
     Answer title(String title) {
         String[] t = tokens(title);
