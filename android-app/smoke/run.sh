@@ -86,8 +86,13 @@ tap "Да, всяка сутрин"; sleep 3; tap "Allow"; sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/found.xml" >/dev/null 2>&1
 FOUND=no; grep -q "Последна проверка" "$OUT/found.xml" && grep -q "Отвори" "$OUT/found.xml" && FOUND=yes
 step "quick results shown: $FOUND"
+# "Not for me" asks why and offers the filters. Reported only: what stands on the first screen depends on the day's jobs.
+for i in 1 2 3; do grep -q 'text="Не е за мен"' "$OUT/found.xml" && break; adb shell input swipe 540 1700 540 1200 400; sleep 2; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/found.xml" >/dev/null 2>&1; done
+tap "Не е за мен"; sleep 2; shot 01-why
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/why.xml" >/dev/null 2>&1
+step "reason asked: $(grep -c "Само тази обява" "$OUT/why.xml"), filters offered: $(grep -o 'text="[^"]*(−[0-9]*)"' "$OUT/why.xml" | wc -l)"
 step "morning check: $(adb shell cmd jobscheduler run -f $PKG 700 2>&1 | tr -d "\r\n")"
-for i in $(seq 40); do sleep 5; grep -q "daily check" "$OUT/agent.log" && break; done
+for i in $(seq 80); do sleep 5; grep -q "daily check" "$OUT/agent.log" && break; done
 step "morning check result: $(grep -o "daily check.*" "$OUT/agent.log" | tail -1)"
 tap "Старт на ИИ агента"; sleep 3
 tap "Скорост"; tap "Скорост"          # 3×: the AI reads in the background while pages go on
@@ -96,11 +101,13 @@ step "watched the first run at 3x: verdicts $(grep -c "verdict {" "$OUT/agent.lo
 adb shell echo yes >/dev/null 2>&1 || { step "the emulator died before the test could start"; exit 1; }
 tap "Стоп"; sleep 3
 tap "Резултати"
-RESULTS=no
-for i in 1 2 3 4 5; do
-  sleep 4; rm -f "$OUT/results.xml"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/results.xml" >/dev/null 2>&1
+RESULTS=no; : > "$OUT/results.xml"
+for i in 1 2 3 4 5 6; do         # only what stands on the screen is in the dump: a long first card hides the buttons, so look further down
+  sleep 4; rm -f "$OUT/part.xml"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/part.xml" >/dev/null 2>&1
+  cat "$OUT/part.xml" >> "$OUT/results.xml" 2>/dev/null
   grep -q "Какво намери ИИ" "$OUT/results.xml" && grep -q "Отвори обявата\|Отхвърлени" "$OUT/results.xml" && { RESULTS=yes; break; }
+  [ "$i" -ge 2 ] && adb shell input swipe 540 1900 540 900 400
 done
 step "results page parts: title $(grep -c "Какво намери ИИ" "$OUT/results.xml"), open $(grep -c "Отвори обявата" "$OUT/results.xml"), rejected $(grep -c "Отхвърлени" "$OUT/results.xml"), texts $(grep -o 'text="[^"]' "$OUT/results.xml" | wc -l)"
 # With the shared free allowance used up there is nothing to judge: then the page has to open and the agent has to say why.
