@@ -21,7 +21,7 @@
 "Изтрий ключа":"Delete the key",
 "Ключът е изтрит.":"The key was deleted.",
 "В ключа има интервал или непознат знак. Копирай го пак.":"The key contains a space or an unknown character. Copy it again.",
-"Проверявам ключа…":"Checking the key\u2026",
+"Проверявам ключа…":"Checking the key…",
 "Ключът работи. Обявите чете ":"The key works. The ads are read by ",
 "Услугата не прие този ключ. Провери дали е копиран целият и дали е избрана вярната услуга.":"The service did not accept this key. Check that all of it was copied and that the right service is chosen.",
 "По този ключ няма кредит. Зареди го при услугата.":"This key has no credit. Top it up at the service.",
@@ -424,7 +424,20 @@
 "ГОТОВО":"DONE",
 "HA · В ПРОЦЕС":"HA · IN PROGRESS",
 "HA · РЪЧНО ПРЕГЛЕДАН":"HA · REVIEWED BY HAND",
-"HA · НЕДОСТЪПЕН":"HA · UNAVAILABLE"
+"HA · НЕДОСТЪПЕН":"HA · UNAVAILABLE",
+"Това е последното в този филтър. Промени го от „Какво търся и изключвам“.":"This is the last one in this filter. Change it in “What I search for and exclude”.",
+"Вече не търся „":"I no longer search for “",
+"Вече не показвам заглавия с „":"I no longer show titles with “",
+"Вече не търся в: ":"I no longer search in: ",
+". Скрити обяви: ":". Jobs hidden: ",
+"Върнах филтъра, както беше":"The filter is back as it was",
+"дистанционно":"remote",
+"България":"Bulgaria",
+"Швейцария":"Switzerland",
+"Люксембург":"Luxembourg",
+"Норвегия":"Norway",
+"Германия":"Germany",
+"Австрия":"Austria"
 },
 "page":{
 "Намерени обяви":"Jobs found",
@@ -516,6 +529,16 @@
 "🤔 За проверка (":"🤔 To check (",
 "Няма.":"None.",
 "❌ Отхвърлени (":"❌ Rejected (",
-"Скрити от теб":"Hidden by you"
+"Скрити от теб":"Hidden by you",
+"Излиза, защото в заглавието има ":"Shown because the title has ",
+"Не е за мен":"Not for me",
+"Какво да не излиза повече?":"What should not appear any more?",
+"Само тази обява":"Only this job",
+"Не търси „":"Do not search for “",
+"Без ":"Without ",
+"Или никога заглавия с дума:":"Or never titles with the word:",
+"Откажи":"Cancel",
+"↩ Върни филтъра, както беше":"↩ Put the filter back",
+"Норвегия":"Norway"
 }
 }
