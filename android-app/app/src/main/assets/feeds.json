@@ -304,6 +304,17 @@
       "fields": {"title": "title", "company": "company_name", "place": "location", "url": "url", "date": "pub_date", "text": "description"}
     },
     {
+      "name": "Jobspresso",
+      "type": "html",
+      "remote": true,
+      "gapMs": 2000,
+      "url": "https://jobspresso.co/remote-jobs-{board}/",
+      "boards": ["europe", "worldwide"],
+      "split": "<li>(?=<a href=\"https://jobspresso\\.co/job/)",
+      "fields": {"title": "^<a[^>]*>(.*?)</a>", "company": "^<a[^>]*>.*?</a> at (.*?) \\([^()]*\\) <time", "place": " \\(([^()]*)\\) <time", "url": "^<a href=\"([^\"]+)\"", "date": "<time datetime=\"([^\"]+)\"", "lang": "=en"},
+      "detail": {"text": "class=\"job_listing-description[^>]*>(.*?)class=\"job_application"}
+    },
+    {
       "name": "We Work Remotely",
       "type": "html",
       "remote": true,
