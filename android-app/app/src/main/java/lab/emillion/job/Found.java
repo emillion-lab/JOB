@@ -106,10 +106,13 @@ final class Found {
 
     /** What the person scrolled past on their own screen, looked up at the employers. */
     void fromScreen(java.util.List<ScreenAds.Ad> ads) {
-        final Profile p = app.profile();
+        remember(ads);
+        final Profile was = app.profile(), p = QuickSearch.bestFor(ads, app.profiles(), was);
         if (running || !WORKING.compareAndSet(false, true)) { app.toast(T.t("Изчакай търсенето да свърши.")); return; }
         running = true; stopped = false;
-        app.status(T.t("Прочетени от екрана: ") + ads.size());
+        if (!p.id.equals(was.id)) app.saveProfiles(app.profiles(), p.id);
+        final String changed = p.id.equals(was.id) ? "" : T.t("Профилът „") + was.name + T.t("“ не намира нищо тук. Включих „") + p.name + "“. ";
+        app.status(changed + T.t("Прочетени от екрана: ") + ads.size());
         app.stateChanged();
         final QuickSearch search = new QuickSearch(app.getFilesDir(), p);
         final QuickSearch.Progress progress = new QuickSearch.Progress() {
@@ -121,7 +124,8 @@ final class Found {
             boolean ok = false;
             try {
                 int[] n = search.addSeen(ads, feeds(app), progress);
-                note = T.t("Прочетени от екрана: ") + ads.size() + T.t(" · подходящи ") + n[0] + T.t(" · с пълен текст ") + n[1] + T.t(" · нови ") + n[2];
+                note = changed + T.t("Прочетени от екрана: ") + ads.size() + T.t(" · по твоите думи ") + n[0] + T.t(" · с пълен текст ") + n[1] + T.t(" · нови ") + n[2]
+                    + T.t(". Отпаднали: без твоя дума в заглавието ") + n[3] + T.t(", с изключена дума ") + n[4] + T.t(", заради мястото ") + n[5] + T.t(", заради езика ") + n[6];
                 ok = true;
             } catch (Exception e) { android.util.Log.w("JOBAgent", "screen failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
             finally { WORKING.set(false); running = false; }
@@ -129,6 +133,31 @@ final class Found {
             android.util.Log.i("JOBAgent", "screen done: " + last);
             onScreen(() -> { app.status(last); app.stateChanged(); if (good && app.profile().id.equals(p.id)) show(last); });
         });
+    }
+
+    /** What was read stays on the phone, so other words or another profile can be tried without scrolling again. */
+    private static final String SEEN = "screen_last.json";
+
+    private void remember(java.util.List<ScreenAds.Ad> ads) {
+        try (java.io.OutputStream out = app.openFileOutput(SEEN, Context.MODE_PRIVATE)) {
+            JSONArray all = new JSONArray();
+            for (ScreenAds.Ad a : ads) all.put(new JSONArray().put(a.title).put(a.company).put(a.place));
+            out.write(all.toString().getBytes("UTF-8"));
+        } catch (IOException e) { android.util.Log.w("JOBAgent", "list not kept", e); }
+    }
+
+    void again() {
+        java.util.List<ScreenAds.Ad> ads = new java.util.ArrayList<>();
+        try (InputStream in = app.openFileInput(SEEN)) {
+            JSONArray all = new JSONArray(slurp(in));
+            for (int i = 0; i < all.length(); i++) {
+                ScreenAds.Ad a = new ScreenAds.Ad();
+                a.title = all.getJSONArray(i).getString(0); a.company = all.getJSONArray(i).getString(1); a.place = all.getJSONArray(i).getString(2);
+                ads.add(a);
+            }
+        } catch (IOException | JSONException e) { app.toast(T.t("Още няма прочетен списък. Отвори LinkedIn и натисни зеления бутон долу.")); return; }
+        app.setPanel(false);
+        fromScreen(ads);
     }
 
     private void offerDaily(Profile p) {
