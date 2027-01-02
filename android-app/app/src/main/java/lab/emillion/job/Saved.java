@@ -35,17 +35,16 @@ final class Saved {
     void show() {
         JSONArray data = load();
         if (data.length() == 0) { app.toast(T.t("Още няма запазени обяви.")); return; }
-        String[] labels = new String[data.length()];
+        java.util.ArrayList<String> labels = new java.util.ArrayList<>();
         for (int i = 0; i < data.length(); i++) {
             JSONObject j = data.optJSONObject(i);
-            labels[i] = (j == null ? "?" : j.optString("title", T.t("Без заглавие")) + " · " +
+            labels.add(j == null ? "?" : j.optString("title", T.t("Без заглавие")) + " · " +
                 j.optString("company") + " · " + j.optInt("score") + "/100");
         }
-        new AlertDialog.Builder(app).setTitle(T.t("Запазени обяви · ") + data.length())
-            .setItems(labels, (d, which) -> {
-                JSONObject j = data.optJSONObject(which);
-                if (j != null && app.isHttps(j.optString("url"))) app.openManual(j.optString("url"));
-            }).setPositiveButton(T.t("Затвори"), (d, w) -> { }).show();
+        new Glass.Sheet(app, T.t("Запазени обяви · ") + data.length()).tiles(labels, which -> {
+            JSONObject j = data.optJSONObject(which);
+            if (j != null && app.isHttps(j.optString("url"))) { app.setPanel(false); app.openManual(j.optString("url")); }
+        }).show();
     }
 
     void share() {
