@@ -50,15 +50,10 @@ import java.util.regex.Pattern;
  */
 public class MainActivity extends Activity implements Agent.Host {
     private static final String JOB_HOME = "https://emillion-lab.github.io/JOB/";
+    private static final String SAMPLE_LIST = JOB_HOME + "smoke-list.html";   // our own sample page: the emulator practises the reading on it
     private static final int MAX_URLS = 250;
     private static final int MIN_INTERVAL_MS = 4000;
     private static final String REPORT_STORAGE = "site_report_v1";
-    private static final String[] TERMS = {
-        "service delivery", "it service", "itsm", "itil", "incident management",
-        "problem management", "change management", "service now", "servicenow",
-        "vendor management", "sla", "automation", "ai operations", "operations lead",
-        "technical service", "incident manager", "support manager", "major incident"
-    };
     // Not an exhaustive list. These job marketplaces are manual-only in this prototype.
     private static final Set<String> MANUAL_ONLY_HOSTS = new HashSet<>(Arrays.asList(
         "linkedin.com", "indeed.com", "glassdoor.com", "stepstone.de", "xing.com",
@@ -78,6 +73,7 @@ public class MainActivity extends Activity implements Agent.Host {
     private boolean pausedByBackground;
     private boolean fromResults, onResults;
     private Button judgeButton, barStop;
+    private ScreenReader reader;
     private TextView profileNote, desktopNote;
     private boolean desktopView;
     private String mobileAgent = "", sharedAddress;
@@ -127,6 +123,7 @@ public class MainActivity extends Activity implements Agent.Host {
         T.load(this);
         agent = new Agent(this);
         quick = new Found(this);
+        reader = new ScreenReader(this);
         buildInterface();
         configureBrowser();
         loadReport();
@@ -250,6 +247,7 @@ public class MainActivity extends Activity implements Agent.Host {
             if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
             setPanel(false);
             judgeButton.setVisibility(View.GONE);
+            reader.hide();
             agent.checkSites();
         });
         Look.item(panel, "Workday", T.t("Агентът обикаля само кариерните страници на фирмите в Workday"), v -> {
@@ -368,6 +366,7 @@ public class MainActivity extends Activity implements Agent.Host {
         judgeButton.setOnClickListener(v -> agent.readCurrent());
         judgeButton.setVisibility(View.GONE);
         root.addView(judgeButton, new LinearLayout.LayoutParams(-1, -2));
+        reader.button(root);
         setPanel(false);
     }
 
@@ -425,8 +424,10 @@ public class MainActivity extends Activity implements Agent.Host {
 
             // Also fires when a page such as LinkedIn changes its address without loading anew.
             @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
-                boolean judge = !agent.active() && !running && !onResults && isHttps(url) && !url.startsWith("https://job.local/") && !url.startsWith(JOB_HOME);
-                judgeButton.setVisibility(judge ? View.VISIBLE : View.GONE);
+                boolean judge = !agent.active() && !running && !onResults && isHttps(url) && !url.startsWith("https://job.local/") && (!url.startsWith(JOB_HOME) || url.equals(SAMPLE_LIST));
+                boolean list = judge && (hostOf(url).equals("linkedin.com") || hostOf(url).endsWith(".linkedin.com") || url.equals(SAMPLE_LIST));
+                if (list) reader.show(); else reader.hide();
+                judge(judge && !reader.on());
             }
 
             @Override public void onPageFinished(WebView view, String url) {
@@ -495,6 +496,8 @@ public class MainActivity extends Activity implements Agent.Host {
     }
 
     private void setStatus(String message) { status.setText(message); }
+    void judge(boolean show) { judgeButton.setVisibility(show ? View.VISIBLE : View.GONE); }
+    Found quick() { return quick; }
 
     private boolean humanAssisted() { return mode.getSelectedItemPosition() == 1; }
 
@@ -1053,7 +1056,7 @@ public class MainActivity extends Activity implements Agent.Host {
             if (automatic) deferCurrentSource(T.t("Няма потвърдена индивидуална обява; нужен е ръчен преглед на списъка"));
             return;
         }
-        int score = score(title + " " + description);
+        int score = Saved.score(title + " " + description);
         job.put("score", score);
         job.put("scoredBy", "local-keywords");
         job.put("capturedAt", System.currentTimeMillis());
@@ -1078,13 +1081,6 @@ public class MainActivity extends Activity implements Agent.Host {
         }
     }
 
-    private static int score(String text) {
-        String haystack = text.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ");
-        int hits = 0;
-        for (String term : TERMS) if (haystack.contains(term)) hits++;
-        return Math.min(100, Math.round(100f * hits / 8));
-    }
-
     private void proceedAutomatically() {
         if (!running || captchaPaused) return;
         // Do not hammer a host. 'Full speed' means no per-page human approvals.
@@ -1093,6 +1089,7 @@ public class MainActivity extends Activity implements Agent.Host {
 
     private void handleShare(Intent intent) {
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        if (String.valueOf(intent.getType()).startsWith("image/")) { reader.shared(intent.getParcelableExtra(Intent.EXTRA_STREAM)); return; }
         String incoming = intent.getStringExtra(Intent.EXTRA_TEXT);
         if (incoming == null) return;
         Matcher m = Pattern.compile("https://[^\\s<>\\\"]+").matcher(incoming);
@@ -1115,6 +1112,7 @@ public class MainActivity extends Activity implements Agent.Host {
         shownPage = RESULTS_URL;   // from now on "JOB" means what the agent reads
         setPanel(false);
         judgeButton.setVisibility(View.GONE);
+        reader.hide();
         if (desktopView) desktop(false);
         begin.run();
     }
@@ -1233,6 +1231,7 @@ public class MainActivity extends Activity implements Agent.Host {
     @Override protected void onDestroy() {
         stop(T.t("Затворено."));
         agent.shutdown();
+        reader.close();
         quick.close();
         browser.destroy();
         super.onDestroy();
