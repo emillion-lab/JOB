@@ -1,5 +1,17 @@
 {
 "app":{
+"Четене на списъка":"Reading the list",
+"Чети списъка, докато скролвам":"Read the list while I scroll",
+"■ Готово":"■ Done",
+"Скролвай спокойно надолу. Чета снимките на екрана на телефона ти и ги изтривам веднага.":"Scroll down calmly. The pictures of the screen are read on your phone and deleted at once.",
+"Не можах да отворя снимката.":"I could not open the picture.",
+"Не разпознах обяви. Отвори списъка с обяви и скролвай по-бавно.":"No jobs recognised. Open the list of jobs and scroll more slowly.",
+"Чета снимката…":"Reading the picture…",
+"Прочетени от екрана: ":"Read from the screen: ",
+" · с пълен текст ":" · with full text ",
+"Търся при фирмите: ":"Looking at the employers: ",
+"Общият списък не отговори. Показвам само длъжност и фирма.":"The open index did not answer. Showing only title and company.",
+"от твоя екран":"from your screen",
 "Двата модела не са съгласни (":"The two models disagree (",
 " и ":" and ",
 "По желание: търси с твой API ключ, без дневния лимит":"Optional: search with your own API key, without the daily limit",
