@@ -96,13 +96,15 @@ adb shell am start -n "$PKG/.MainActivity" -a android.intent.action.SEND -t text
 tap "Четене на списъка"; sleep 3
 for i in $(seq 12); do adb shell input swipe 540 1600 540 1000 500; sleep 2; done; shot 01-scan
 tap "Четене на списъка"
-for i in $(seq 30); do sleep 3; grep -q "screen done" "$OUT/agent.log" && break; done
-step "list read while scrolling (12 on the page): $(grep -o "screen done.*" "$OUT/agent.log" | head -1)"
+sleep 2; adb shell input keyevent KEYCODE_HOME      # the person goes to another app: the work must go on (Android 15 cuts the network otherwise)
+sleep 8; step "works in the background: $(adb shell dumpsys activity services $PKG 2>/dev/null | grep -c "isForeground=true")"
+for i in $(seq 150); do sleep 3; grep -q "screen done" "$OUT/agent.log" && break; done
+step "list read while scrolling (12 on the page): $(grep -o "screen done.*" "$OUT/agent.log" | head -1), without network: $(grep -c "UnknownHost\|Няма интернет" "$OUT/agent.log")"
 CHROME=$(command -v google-chrome chromium chromium-browser | head -1)
 timeout 60 "$CHROME" --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=2.625 --window-size=411,2300 --screenshot="$OUT/list.png" "file://$PWD/docs/smoke-list.html" >/dev/null 2>&1
 adb push "$OUT/list.png" /data/local/tmp/list.png >/dev/null 2>&1; adb shell run-as $PKG cp /data/local/tmp/list.png files/list.png
 adb shell am start -n "$PKG/.MainActivity" -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM "file:///data/data/$PKG/files/list.png" >/dev/null 2>&1
-for i in $(seq 30); do sleep 3; [ "$(grep -c "screen done" "$OUT/agent.log")" -ge 2 ] && break; done
+for i in $(seq 100); do sleep 3; [ "$(grep -c "screen done" "$OUT/agent.log")" -ge 2 ] && break; done
 step "list read from a shared picture: $(grep -o "screen done.*" "$OUT/agent.log" | sed -n 2p)"; sleep 4
 step "morning check: $(adb shell cmd jobscheduler run -f $PKG 700 2>&1 | tr -d "\r\n")"
 for i in $(seq 80); do sleep 5; grep -q "daily check" "$OUT/agent.log" && break; done
