@@ -1,5 +1,13 @@
 {
 "app":{
+"Готово търсене":"Finished search",
+"Готово":"Done",
+"Търсене в момента":"Search in progress",
+"Чета обявите":"Reading the jobs",
+"Можеш да ползваш телефона за друго.":"You can use the phone for other things.",
+"Оценките спряха, защото няма интернет. Обявите са запазени":"The scoring stopped because there is no internet. The jobs are saved",
+"Няма интернет. Прочетеното дотук е запазено, опитай пак.":"No internet. What was read so far is saved, try again.",
+"Няма интернет. Чакам да се върне…":"No internet. Waiting for it to return…",
 "Търся текста на обява ":"Looking for the text of job ",
 ". Списъкът долу още е старият.":". The list below is still the old one.",
 "език":"language",
