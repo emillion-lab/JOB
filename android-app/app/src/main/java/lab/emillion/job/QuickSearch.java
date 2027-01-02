@@ -160,7 +160,8 @@ final class QuickSearch {
             JobFilter.Answer ok = filter.check(a.title, a.place, 0, "", "", true);
             if (!ok.keep()) {
                 dropped[ok.reason.equals(JobFilter.WORDS) ? 0 : ok.reason.equals(JobFilter.EXCLUDED) ? 1 : ok.reason.equals(JobFilter.PLACE) ? 2 : 3]++;
-                out.put(new JSONObject().put("title", a.title).put("company", a.company).put("place", a.place).put("url", lookFor(a.title, a.company)).put("feed", T.t("от твоя екран")).put("why", ok.reason).put("detail", ok.detail));
+                out.put(new JSONObject().put("title", a.title).put("company", a.company).put("place", a.place).put("url", lookFor(a.title, a.company)).put("feed", T.t("от твоя екран"))
+                    .put("why", ok.reason.equals(JobFilter.WORDS) ? T.t("заглавието") : ok.reason).put("detail", ok.reason.equals(JobFilter.WORDS) ? T.t("няма твоя дума за търсене") : ok.detail));
                 continue;
             }
             if (mine.size() >= 80) continue;
@@ -220,7 +221,7 @@ final class QuickSearch {
     }
 
     private static String lookFor(String title, String company) throws IOException {
-        return "https://www.google.com/search?q=" + java.net.URLEncoder.encode("\"" + title + "\" " + company + " careers", "UTF-8");
+        return "https://www.google.com/search?q=" + java.net.URLEncoder.encode("\"" + title + "\" " + company + " careers -site:linkedin.com -site:indeed.com -site:jobs.ch -site:jobup.ch -site:jobscout24.ch", "UTF-8");
     }
 
     /** The profile that is switched on now, unless nothing on the screen fits it while another one has something. */
