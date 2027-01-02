@@ -148,14 +148,14 @@ final class QuickSearch {
     /**
      * Advertisements read from the person's own screen: only a title, a company and a place. Those that fit the wish are looked up in the
      * open index the search uses anyway, for the full text and the employer's address. The others stay in the hidden list with the reason.
-     * Returns {fit the wish, found with text, new, then dropped for: no search word, excluded word, place, language}.
+     * Returns {fit the wish, found with text, new, then dropped for: no search word, excluded word, place, language, text not found}.
      */
     int[] addSeen(List<ScreenAds.Ad> ads, String feeds, Progress progress) throws IOException, JSONException {
         final long now = System.currentTimeMillis();
         JobFilter filter = new JobFilter(who, now);
         List<JSONObject> mine = new ArrayList<>();
         JSONArray words = new JSONArray(), out = new JSONArray();
-        int[] dropped = new int[4];
+        int[] dropped = new int[5];
         for (ScreenAds.Ad a : ads) {
             JobFilter.Answer ok = filter.check(a.title, a.place, 0, "", "", true);
             if (!ok.keep()) {
@@ -174,19 +174,22 @@ final class QuickSearch {
             JSONObject feed = new JSONObject(list.getJSONObject(i).toString());
             feed.put("boards", words).put("url", feed.getString("url").replace("limit=100", "limit=20").replaceAll("&posting_language=\\{langs\\}", ""));
             final int[] asked = {0};
-            progress.say(T.t("Търся при фирмите: ") + mine.size());
             try {
                 Feeds.read(feed, filter, who, 0, new Feeds.Wish() {
                     @Override public boolean worth(JSONObject ad, boolean trust) { return false; }
-                    @Override public boolean stopped() { return progress.stopped(); }
-                }, ad -> { if (++asked[0] % 60 == 0) progress.say(T.t("Търся при фирмите: ") + mine.size() + T.t(" · прочетени ") + asked[0]); index.add(ad); return true; });
+                    @Override public boolean stopped() {
+                        if (asked[0] < mine.size()) progress.say(T.t("Търся текста на обява ") + ++asked[0] + T.t(" от ") + mine.size() + T.t(". Списъкът долу още е старият."));
+                        return progress.stopped();
+                    }
+                }, ad -> { index.add(ad); return true; });
             } catch (IOException e) { progress.say(T.t("Общият списък не отговори. Показвам само длъжност и фирма.")); }
         }
         int withText = 0;
         List<JSONObject> ready = new ArrayList<>();
         for (JSONObject m : mine) {
             JSONObject best = null;
-            for (JSONObject ad : index) if (sameSeen(m, ad) && (best == null || board(best) && !board(ad) || board(best) == board(ad) && ad.optString("text").length() > best.optString("text").length())) best = ad;
+            // A firm may open the same role in ten countries, each with its own language: only the one in the same place counts.
+            for (JSONObject ad : index) if ((ad.optString("place").isEmpty() || Places.fits(ad.optString("place"), filter.countries, filter.remote, false)) && sameSeen(m, ad) && (best == null || board(best) && !board(ad) || board(best) == board(ad) && ad.optString("text").length() > best.optString("text").length())) best = ad;
             if (best != null) {
                 // Now the whole text is known: the language it asks for can still drop it.
                 JobFilter.Answer full = filter.check(best.optString("title"), m.optString("place"), 0, best.optString("text"), best.optString("lang"), true);
@@ -197,15 +200,24 @@ final class QuickSearch {
                 }
                 withText++;
                 ready.add(best.put("rank", m.optInt("rank")).put("hit", m.optString("hit")).put("place", m.optString("place")).put("date", 0));
-            } else ready.add(m.put("listOnly", true).put("text", "").put("date", 0)
-                .put("url", lookFor(m.optString("title"), m.optString("company"))));
+                continue;
+            }
+            // Without the text nobody knows what it asks for: it is not called suitable. German advertisements are marked m/w/d, English ones f/m/d.
+            boolean german = filter.languages.size() > 0 && !filter.languages.contains("de") && m.optString("title").matches("(?i).*\\b(m\\s*/\\s*w|w\\s*/\\s*m)\\s*/\\s*[dx]\\b.*|.*\\w[:*]in(nen)?\\b.*|.*/-?in\\b.*");
+            dropped[german ? 3 : 4]++;
+            out.put(new JSONObject().put("title", m.optString("title")).put("company", m.optString("company")).put("place", m.optString("place")).put("url", lookFor(m.optString("title"), m.optString("company"))).put("feed", T.t("от твоя екран"))
+                .put("why", german ? T.t("език") : T.t("непроверена")).put("detail", german ? T.t("заглавието е като на немска обява") : T.t("не намерих текста. Натисни я, ако искаш да я видиш сам")));
         }
         int fresh = 0;
         synchronized (LOCK) {
             JSONObject all = load();
             JSONArray had = all.optJSONArray("jobs");
             List<JSONObject> jobs = new ArrayList<>();
-            for (int i = 0; had != null && i < had.length(); i++) jobs.add(had.getJSONObject(i).put("fresh", false));
+            for (int i = 0; had != null && i < had.length(); i++) {
+                JSONObject o = had.getJSONObject(i).put("fresh", false);
+                if (o.optBoolean("listOnly") && o.optString("text").isEmpty() && o.optString("mark").isEmpty() && o.optString("url").startsWith("https://www.google.com/")) continue;   // 0.15 put the unread ones here
+                jobs.add(o);
+            }
             for (JSONObject ad : ready) {
                 ad.put("feed", T.t("от твоя екран"));
                 JSONObject twin = twin(jobs, ad);
@@ -217,7 +229,7 @@ final class QuickSearch {
             jobs.sort((a, b) -> Integer.compare(b.optInt("rank"), a.optInt("rank")));
             save(all.put("jobs", new JSONArray(jobs)).put("hidden", out));
         }
-        return new int[]{ready.size(), withText, fresh, dropped[0], dropped[1], dropped[2], dropped[3]};
+        return new int[]{ready.size(), withText, fresh, dropped[0], dropped[1], dropped[2], dropped[3], dropped[4]};
     }
 
     private static String lookFor(String title, String company) throws IOException {
@@ -243,13 +255,30 @@ final class QuickSearch {
     /** As sameJob, but a letter read wrongly from a picture or a longer title must not separate them. */
     static boolean sameSeen(JSONObject seen, JSONObject ad) {
         if (sameJob(seen, ad)) return true;
-        List<String> t = java.util.Arrays.asList(core(seen.optString("title")).split(" ")), u = java.util.Arrays.asList(core(ad.optString("title")).split(" "));
+        java.util.Set<String> t = words(seen.optString("title")), u = words(ad.optString("title"));
         int same = 0;
         for (String w : t) if (u.contains(w)) same++;
         if (same < 2 || same < 0.8 * Math.max(t.size(), u.size())) return false;
-        String company = " " + core(ad.optString("company")) + " ";
-        for (String w : core(seen.optString("company")).split(" ")) if (w.length() > 2 && !COMMON.contains(" " + w + " ") && company.contains(" " + w + " ")) return true;
+        // "Senior" and "Expert" of the same title are two openings.
+        for (String rank : new String[]{"senior", "junior", "expert", "lead", "head", "principal", "director", "specialist", "associate"}) if (t.contains(rank) != u.contains(rank)) return false;
+        java.util.Set<String> a = words(seen.optString("company")), b = words(ad.optString("company"));
+        String whole = String.join("", b), mine = String.join("", a);
+        if (!mine.isEmpty() && !whole.isEmpty() && (whole.contains(mine) || whole.length() > 3 && mine.contains(whole))) return true;     // "Swiss Life" and "swisslife"
+        for (String w : a) if (w.length() > 1 && !COMMON.contains(" " + w + " ")) for (String v : b)
+            if (v.equals(w) || Math.min(v.length(), w.length()) >= 5 && Math.abs(v.length() - w.length()) <= 2 && (v.startsWith(w) || w.startsWith(v))) return true;   // "Rocken®" read as "Rockene"
         return false;
+    }
+
+    /** "Universität Zürich" and "University of Zurich" are one place: umlauts written either way and the few words that change with the language. */
+    private static java.util.Set<String> words(String s) {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        for (String w : core(s).replace("ae", "a").replace("oe", "o").replace("ue", "u").split(" ")) {
+            if (w.matches("universit(y|at|e|a)")) w = "university";
+            else if (w.matches("hospital|spital|hopital")) w = "hospital";
+            else if (w.matches("federal|bundes|bund")) w = "federal";
+            if (!w.isEmpty() && !w.matches("\\d+|of|the|and|und|et|ag|sa|gmbh|ltd|inc|m|f|w|d|x|in|for|fur")) out.add(w);
+        }
+        return out;
     }
 
     private static long when(JSONObject o) { return o.optLong("date") > 0 ? o.optLong("date") : o.optLong("foundAt"); }
