@@ -57,4 +57,18 @@ final class Saved {
         send.putExtra(Intent.EXTRA_TEXT, saved.toString());
         app.startActivity(Intent.createChooser(send, T.t("Експортирай обявите")));
     }
+
+    /** How many of these words a text holds: the old hand-driven crawl, without AI. */
+    private static final String[] TERMS = {
+        "service delivery", "it service", "itsm", "itil", "incident management",
+        "problem management", "change management", "service now", "servicenow",
+        "vendor management", "sla", "automation", "ai operations", "operations lead",
+        "technical service", "incident manager", "support manager", "major incident"
+    };
+    static int score(String text) {
+        String haystack = text.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ");
+        int hits = 0;
+        for (String term : TERMS) if (haystack.contains(term)) hits++;
+        return Math.min(100, Math.round(100f * hits / 8));
+    }
 }
