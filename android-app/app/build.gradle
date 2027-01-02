@@ -7,8 +7,8 @@ android {
         applicationId 'lab.emillion.job'
         minSdk 26
         targetSdk 35
-        versionCode 25
-        versionName '0.14.1'
+        versionCode 26
+        versionName '0.15.0'
     }
     // CI hands over the permanent key; a local build without it uses the usual debug key.
     if (System.getenv('JOB_KEYSTORE')) {
@@ -25,4 +25,12 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    // Phones and the test emulator. Packed native code: a much smaller file to download.
+    defaultConfig { ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' } }
+    packaging { jniLibs { useLegacyPackaging = true } }
+}
+
+dependencies {
+    // Reads the words of a picture on the phone itself, without a server. The model is inside the APK.
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
 }
