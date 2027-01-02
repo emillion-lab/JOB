@@ -36,7 +36,7 @@ final class Feeds {
     private static final int MAX_BYTES = 9_000_000, MAX_DETAILS = 25;
 
     interface Sink { /** Returns false when the source may stop: everything further is older. */ boolean take(JSONObject ad) throws JSONException; }
-    interface Wish { /** Worth opening its page? Decided by the title. */ boolean title(String title); boolean stopped(); }
+    interface Wish { /** Worth opening its page? Decided by title, place and date: the portion of pages must not go to jobs on another continent. */ boolean worth(JSONObject ad, boolean trustPlace); boolean stopped(); }
 
     static final class Refused extends IOException { Refused(String m) { super(m); } }
 
@@ -75,7 +75,7 @@ final class Feeds {
                     ad.put("feed", feed.getString("name"));
                     if (ad.optString("title").isEmpty() || !ad.optString("url").startsWith("https://") || !urls.add(ad.optString("url"))) continue;
                     JSONObject api = feed.optJSONObject("detailApi"), detail = api != null ? api : feed.optJSONObject("detail");
-                    if (detail != null && (ad.optString("text").length() < 400 || ad.optLong("date") == 0) && details < MAX_DETAILS && wish.title(ad.optString("title"))) {
+                    if (detail != null && (ad.optString("text").length() < 400 || ad.optLong("date") == 0) && details < MAX_DETAILS && wish.worth(ad, feed.optBoolean("trustPlace"))) {
                         details++;
                         pause(feed.optInt("gapMs", 1000));
                         try { if (api != null) detailApi(api, ad); else detail(detail, ad); } catch (Refused e) { details = MAX_DETAILS; } catch (IOException ignored) { }
