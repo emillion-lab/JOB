@@ -22,22 +22,15 @@ final class ProfileScreens {
         if (app.busy()) { app.toast(T.t("Първо спри обхода с ■.")); return; }
         ArrayList<Profile> all = app.profiles();
         String now = app.profile().id;
-        String[] names = new String[all.size() + 3];
-        for (int i = 0; i < all.size(); i++) names[i] = (all.get(i).id.equals(now) ? "● " : "○ ") + all.get(i).name;
-        names[all.size()] = T.t("+ Нов профил");
-        names[all.size() + 1] = T.t("Копирай профилите (за запазване)");
-        names[all.size() + 2] = T.t("Внеси копирани профили");
-        new AlertDialog.Builder(app).setTitle(T.t("За кого търся"))
-            .setItems(names, (d, i) -> {
-                if (i < all.size()) open(all.get(i));
-                else if (i == all.size()) {
-                    Profile p = new Profile();
-                    p.id = "p" + System.currentTimeMillis();
-                    p.languages = T.t("български, английски");
-                    p.standardSites = false;
-                    editProfile(p);
-                } else if (i == all.size() + 1) copyProfiles(); else importProfiles();
-            }).setNegativeButton(T.t("Затвори"), (d, w) -> { }).show();
+        Glass.Sheet sheet = new Glass.Sheet(app, T.t("За кого търся"));
+        for (Profile p : all) sheet.tile("", (p.id.equals(now) ? "● " : "○ ") + p.name, () -> open(p));
+        sheet.tile("", T.t("+ Нов профил"), () -> {
+            Profile p = new Profile();
+            p.id = "p" + System.currentTimeMillis();
+            p.languages = T.t("български, английски");
+            p.standardSites = false;
+            editProfile(p);
+        }).tile("", T.t("Копирай профилите (за запазване)"), this::copyProfiles).tile("", T.t("Внеси копирани профили"), this::importProfiles).show();
     }
 
     private void open(Profile p) {
@@ -275,13 +268,11 @@ final class ProfileScreens {
     };
 
     void manualSites() {
-        String[] names = new String[MANUAL.length + 1];
-        for (int i = 0; i < MANUAL.length; i++) names[i] = T.t(MANUAL[i][0]);
-        names[MANUAL.length] = T.t("Последният прочетен списък, без скролване");
-        new AlertDialog.Builder(app).setTitle(T.t("Отваряш ти, оценява ИИ")).setItems(names, (d, i) -> {
-            if (i == MANUAL.length) app.quick().again();
-            else if (MANUAL[i][1].contains("{q}")) chooseWords(MANUAL[i][0], MANUAL[i][1]); else show(MANUAL[i][1]);
-        }).setNegativeButton(T.t("Затвори"), (d, w) -> { }).show();
+        Glass.Sheet sheet = new Glass.Sheet(app, T.t("Отваряш ти, оценява ИИ"));
+        String last = app.quick().lastList();
+        if (!last.isEmpty()) sheet.hero(T.t("Последният прочетен списък"), last, () -> app.quick().again());
+        for (String[] site : MANUAL) sheet.tile("", T.t(site[0]), () -> { if (site[1].contains("{q}")) chooseWords(site[0], site[1]); else show(site[1]); });
+        sheet.show();
     }
 
     private void chooseWords(String site, String address) {
@@ -295,8 +286,7 @@ final class ProfileScreens {
             labels.add(word + (place.isEmpty() ? "" : " · " + place));
             urls.add(address.replace("{q}", android.net.Uri.encode(word)).replace("{l}", android.net.Uri.encode(place)).replace("{indeed}", swiss ? "ch" : "bg"));
         }
-        new AlertDialog.Builder(app).setTitle(site).setItems(labels.toArray(new String[0]), (d, i) -> show(urls.get(i)))
-            .setNegativeButton(T.t("Назад"), (d, w) -> manualSites()).show();
+        new Glass.Sheet(app, site).tiles(labels, i -> show(urls.get(i))).tile("", T.t("← Назад"), this::manualSites).show();
     }
 
     private void show(String url) {
