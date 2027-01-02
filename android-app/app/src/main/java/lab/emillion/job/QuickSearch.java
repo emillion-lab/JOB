@@ -361,6 +361,8 @@ final class QuickSearch {
     }
 
     /** Lets the model read the best new ones in full. Returns how many it called suitable. */
+    static boolean offline(Exception e) { return e instanceof java.net.UnknownHostException || e instanceof java.net.ConnectException || e instanceof java.net.NoRouteToHostException; }
+
     int judgeBest(int most, Progress progress) throws Exception {
         JSONArray jobs = load().optJSONArray("jobs");
         List<JSONObject> open = new ArrayList<>();
@@ -372,12 +374,22 @@ final class QuickSearch {
         // One employer with ten similar openings must not use up the whole portion.
         Map<String, Integer> perCompany = new HashMap<>();
         open.removeIf(o -> perCompany.merge(core(o.optString("company")), 1, Integer::sum) > 2 && !o.optString("company").isEmpty());
-        int good = 0, failed = 0;
+        int good = 0, failed = 0, waited = 0;
         for (int i = 0; i < Math.min(most, open.size()) && !progress.stopped(); i++) {
             progress.say(T.t("ИИ чете ") + (i + 1) + T.t(" от ") + Math.min(most, open.size()) + ": " + open.get(i).optString("title"));
             try { judge(open.get(i)); failed = 0; }
             catch (Ai.Failure e) { if (e.dayLimit) throw e; if (++failed >= 2) throw e; continue; }
-            catch (JSONException | IOException e) { if (++failed >= 3) throw e; continue; }
+            catch (JSONException | IOException e) {
+                // A tunnel or a lost signal: the same advertisement again when the network is back, for up to five minutes.
+                if (offline(e) && waited++ < 30) {
+                    progress.say(T.t("Няма интернет. Чакам да се върне…"));
+                    for (int s = 0; s < 10 && !progress.stopped(); s++) Thread.sleep(1000);
+                    i--; continue;
+                }
+                if (++failed >= 3) throw e;
+                continue;
+            }
+            waited = 0;
             JSONObject now = find(open.get(i).optString("url"));
             if (now != null) progress.judged(now);
             if (now != null && now.optJSONObject("ai") != null && now.optJSONObject("ai").optString("verdict").equals("yes")) good++;
