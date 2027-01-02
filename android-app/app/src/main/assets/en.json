@@ -1,5 +1,7 @@
 {
 "app":{
+"заглавието":"title",
+"няма твоя дума за търсене":"none of your search words",
 "Профилът „":"The profile “",
 "“ не намира нищо тук. Включих „":"” finds nothing here. Switched to “",
 " · по твоите думи ":" · by your words ",
@@ -476,7 +478,6 @@
 "на място":"on site",
 "език":"language",
 "място":"place",
-"няма твоя дума в заглавието":"none of your words in the title",
 "изключена дума":"excluded word",
 "днес":"today",
 "вчера":"yesterday",
