@@ -235,7 +235,7 @@ public class MainActivity extends Activity implements Agent.Host {
         aiNote[0] = Glass.tile(panel, "🤖", T.t("Моят ИИ"), OwnKeyScreen.note(), v -> OwnKeyScreen.open(this, aiNote[0]));
         Glass.tile(panel, "💼", T.t("LinkedIn и други"), T.t("Сайтове, които отваряш ти, а ИИ оценява обявата"), v -> profileScreens.manualSites());
         Glass.tile(panel, "🎯", T.t("Оцени отворената обява"), T.t("ИИ чете страницата на екрана и казва дали ти пасва"), v -> { setPanel(false); agent.readCurrent(); });
-        Glass.tile(panel, "➕", T.t("Добави този сайт"), T.t("Агентът ще обикаля и отворената сега страница"), v -> profileScreens.addOpenSite());
+        Glass.tile(panel, "📌", T.t("Добави този сайт"), T.t("Агентът ще обикаля и отворената сега страница"), v -> profileScreens.addOpenSite());
         Glass.tile(panel, "✅", T.t("Провери сайтовете"), T.t("Кои сайтове на агента работят в момента"), v -> {
             if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
             setPanel(false);
