@@ -83,6 +83,7 @@ final class Glass {
             parent.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
         LinearLayout b = box(c, 58, button(c, 0x38FFFFFF, 0x1FFFFFFF), tap);
+        if (!sign.isEmpty()) b.setGravity(Gravity.TOP);      // the signs of a row stand on one line
         if (!sign.isEmpty()) text(b, sign, 20, Color.WHITE, false, 1);
         text(b, title, 15, Color.WHITE, true, 3);
         TextView does = note == null ? null : text(b, note, 12, NOTE, false, 4);
