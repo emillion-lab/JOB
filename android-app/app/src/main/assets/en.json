@@ -1,5 +1,10 @@
 {
 "app":{
+"Последният прочетен списък":"The last list read",
+" обяви от екрана · ":" jobs from the screen · ",
+" · проверява ги пак, без скролване":" · checks them again, no scrolling",
+"Затвори менюто":"Close the menu",
+"← Назад":"← Back",
 "Готово търсене":"Finished search",
 "Готово":"Done",
 "Търсене в момента":"Search in progress",
