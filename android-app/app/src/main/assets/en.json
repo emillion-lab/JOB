@@ -1,5 +1,14 @@
 {
 "app":{
+"Профилът „":"The profile “",
+"“ не намира нищо тук. Включих „":"” finds nothing here. Switched to “",
+" · по твоите думи ":" · by your words ",
+". Отпаднали: без твоя дума в заглавието ":". Dropped: none of your words in the title ",
+", с изключена дума ":", with an excluded word ",
+", заради мястото ":", because of the place ",
+", заради езика ":", because of the language ",
+"Още няма прочетен списък. Отвори LinkedIn и натисни зеления бутон долу.":"No list has been read yet. Open LinkedIn and tap the green button below.",
+"Последният прочетен списък, без скролване":"The last list read, without scrolling",
 "Четене на списъка":"Reading the list",
 "Чети списъка, докато скролвам":"Read the list while I scroll",
 "■ Готово":"■ Done",
@@ -467,6 +476,7 @@
 "на място":"on site",
 "език":"language",
 "място":"place",
+"няма твоя дума в заглавието":"none of your words in the title",
 "изключена дума":"excluded word",
 "днес":"today",
 "вчера":"yesterday",
