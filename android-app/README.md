@@ -1,11 +1,12 @@
 # JOB Android
 
-Current version 0.14: three ways of searching, one profile.
+Current version 0.15: three ways of searching, one profile, and a reader for lists the person scrolls.
 
 - **⚡ Quick search** reads all sources in `app/src/main/assets/feeds.json` at once (2 to 4 minutes), filters by the profile and shows one list. The app loads this file live from the `main` branch, so a source can be added or repaired without a new APK; the copy in the APK is the fallback. Only public feeds, APIs and pages whose rules allow it are listed. LinkedIn, jobs.ch, jobup.ch, Indeed and Talent.com forbid automation and stay manual.
 - **▶ Agent** opens allowed sites in the visible browser and lets the AI read them one by one.
 - **Speed 1× / 2× / 3×**: a button that takes the place of ⚡ while the agent works. Above 1× the AI picks from lists and judges advertisements in the background (at most 3 or 5 questions behind, 4 at once), nothing is shown over the pages, and the verdicts wait in the results; the pauses are shorter too. The AI is the slow part: 15 to 25 seconds a question against under 3 for a page. A 429 puts it back to 1×.
 - **☰ → Workday** is the same agent on a round of its own: only the employers in `app/src/main/assets/agent-workday.json` (also read live from `main`), one search page per employer and topic, 8, 5 or 3 seconds between any two pages, by speed. Three refusals or unreadable lists in a row end the round. A round stops at the AI limit; the next one goes on with what was not visited in the last 6 hours.
+- **List reader** (`ScreenReader`, `ScreenAds`): on LinkedIn the person signs in and scrolls; after a tap on "Чети списъка, докато скролвам" the app photographs its own window, reads the words on the phone (ML Kit, no server), deletes the picture and keeps title, company and place. It never scrolls, taps or asks the site for anything. What fits the profile is looked up in the open index (`QuickSearch.addSeen`) for the full text and the employer's address. A screenshot shared with the app is read the same way.
 - **Morning check** (`DailyCheck`): off until the person agrees; around 6:40, notifies only when something new fits.
 
 | File | Task |
