@@ -180,9 +180,29 @@
       "type": "html",
       "gapMs": 700,
       "url": "https://{board}.teamtailor.com/jobs.rss",
-      "boards": ["avenga", "mypos", "delasport", "trustmoore", "mangopay", "ligentec"],
+      "boards": ["avenga", "mypos", "delasport", "trustmoore", "mangopay", "ligentec", "sofigategroupoy"],
       "split": "<item>",
       "fields": {"title": "<title>(.*?)</title>", "company": "<company_name>(.*?)</company_name>", "place": "<tt:locations>(.*?)</tt:locations>", "url": "<link>(.*?)</link>", "date": "<pubDate>(.*?)</pubDate>", "text": "<description>(.*?)</description>"}
+    },
+    {
+      "name": "Breezy",
+      "type": "json",
+      "gapMs": 800,
+      "url": "https://{board}.breezy.hr/json",
+      "boards": ["cronoseuropa"],
+      "fields": {"title": "name", "company": "company.name", "place": "{locations.*.name}", "url": "url", "date": "published_date"},
+      "detail": {"text": "\"description\"\\s*:\\s*\"(.*?)(?<!\\\\)\"\\s*[,}]"}
+    },
+    {
+      "name": "4dayweek.io",
+      "type": "json",
+      "countries": ["ch", "bg", "lu", "no"],
+      "gapMs": 1500,
+      "url": "https://4dayweek.io/api/v2/jobs?country={country}&limit=50&page={page}",
+      "pages": 3,
+      "pageStart": 1,
+      "list": "data",
+      "fields": {"title": "title", "company": "company.name", "place": "{locations.*.city} {locations.*.country}", "url": "url", "date": "posted_at", "text": "description"}
     },
     {
       "name": "Randstad Швейцария",
