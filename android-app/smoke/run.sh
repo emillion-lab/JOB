@@ -35,7 +35,16 @@ tap() { # by content description, so a moved button is noticed
     xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys
 s = open(sys.argv[1], encoding='utf-8').read()
-m = re.search('(?:content-desc|text)="' + re.escape(sys.argv[2]) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s, re.I)
+import xml.etree.ElementTree as ET
+try:                    # our own buttons first: the page behind an open menu may carry the same words
+    top = ET.fromstring(s[s.index('<hierarchy'):])
+    for up in list(top.iter()):
+        for n in list(up):
+            if n.get('class') == 'android.webkit.WebView': up.remove(n)
+    own = ET.tostring(top, encoding='unicode')
+except (ValueError, SyntaxError): own = ''
+want = '(?:content-desc|text)="' + re.escape(sys.argv[2]) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'
+m = re.search(want, own, re.I) or re.search(want, s, re.I)
 print((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else None
 PY
 )
@@ -86,6 +95,8 @@ step "English menu: $ENGLISH"
 [ "$ENGLISH" = ok ] || { tap "Panel"; sleep 3; shot 03-menu; step "the menu cannot be read, the rest would only wait"; exit 1; }
 shot 03-english
 tap "Език / Language"; sleep 2; tap "Български"; sleep 6
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/bg.xml" >/dev/null 2>&1
+grep -q "Търси навсякъде" "$OUT/bg.xml" || { shot 03-language; step "the language did not change, the rest would only wait"; exit 1; }
 # The quick search: all sources, the page with the list, then the morning check by force.
 tap "Търси навсякъде"
 for i in $(seq 130); do sleep 6; grep -q "found done" "$OUT/agent.log" && break; done
