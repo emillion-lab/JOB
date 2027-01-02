@@ -110,8 +110,9 @@ final class Found {
     }
 
     /** What the person scrolled past on their own screen, looked up at the employers. */
-    void fromScreen(java.util.List<ScreenAds.Ad> ads) {
-        remember(ads);
+    void fromScreen(java.util.List<ScreenAds.Ad> ads) { remember(ads); check(ads); }
+
+    private void check(java.util.List<ScreenAds.Ad> ads) {
         final Profile was = app.profile(), p = QuickSearch.bestFor(ads, app.profiles(), was);
         if (running || !WORKING.compareAndSet(false, true)) { app.toast(T.t("Изчакай търсенето да свърши.")); return; }
         running = true; stopped = false; StayAwake.on(app);
@@ -161,6 +162,15 @@ final class Found {
         } catch (IOException e) { android.util.Log.w("JOBAgent", "list not kept", e); }
     }
 
+    /** "38 обяви · 02.01, 18:40" or empty when nothing was read yet. */
+    String lastList() {
+        java.io.File f = app.getFileStreamPath(SEEN);
+        try (InputStream in = app.openFileInput(SEEN)) {
+            return new JSONArray(slurp(in)).length() + T.t(" обяви от екрана · ") + new java.text.SimpleDateFormat("dd.MM, HH:mm", java.util.Locale.ROOT).format(f.lastModified())
+                + T.t(" · проверява ги пак, без скролване");
+        } catch (IOException | JSONException e) { return ""; }
+    }
+
     void again() {
         java.util.List<ScreenAds.Ad> ads = new java.util.ArrayList<>();
         try (InputStream in = app.openFileInput(SEEN)) {
@@ -172,7 +182,7 @@ final class Found {
             }
         } catch (IOException | JSONException e) { app.toast(T.t("Още няма прочетен списък. Отвори LinkedIn и натисни зеления бутон долу.")); return; }
         app.setPanel(false);
-        fromScreen(ads);
+        check(ads);
     }
 
     private void offerDaily(Profile p) {
