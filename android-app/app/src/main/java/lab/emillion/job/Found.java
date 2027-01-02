@@ -104,6 +104,33 @@ final class Found {
         });
     }
 
+    /** What the person scrolled past on their own screen, looked up at the employers. */
+    void fromScreen(java.util.List<ScreenAds.Ad> ads) {
+        final Profile p = app.profile();
+        if (running || !WORKING.compareAndSet(false, true)) { app.toast(T.t("Изчакай търсенето да свърши.")); return; }
+        running = true; stopped = false;
+        app.status(T.t("Прочетени от екрана: ") + ads.size());
+        app.stateChanged();
+        final QuickSearch search = new QuickSearch(app.getFilesDir(), p);
+        final QuickSearch.Progress progress = new QuickSearch.Progress() {
+            @Override public void say(String m) { onScreen(() -> app.status(m)); }
+            @Override public boolean stopped() { return stopped; }
+        };
+        worker.execute(() -> {
+            String note;
+            boolean ok = false;
+            try {
+                int[] n = search.addSeen(ads, feeds(app), progress);
+                note = T.t("Прочетени от екрана: ") + ads.size() + T.t(" · подходящи ") + n[0] + T.t(" · с пълен текст ") + n[1] + T.t(" · нови ") + n[2];
+                ok = true;
+            } catch (Exception e) { android.util.Log.w("JOBAgent", "screen failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
+            finally { WORKING.set(false); running = false; }
+            final String last = note; final boolean good = ok;
+            android.util.Log.i("JOBAgent", "screen done: " + last);
+            onScreen(() -> { app.status(last); app.stateChanged(); if (good && app.profile().id.equals(p.id)) show(last); });
+        });
+    }
+
     private void offerDaily(Profile p) {
         if (p.daily || app.prefs().getBoolean(ASKED, false)) return;
         app.prefs().edit().putBoolean(ASKED, true).apply();
