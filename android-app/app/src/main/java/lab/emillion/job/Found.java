@@ -70,7 +70,7 @@ final class Found {
         final Profile p = app.profile();
         if (Profile.lines(p.words).isEmpty()) { app.toast(T.t("Добави в профила думи за търсене.")); return; }
         if (!WORKING.compareAndSet(false, true)) { app.toast(T.t("Сутрешната проверка още работи. Опитай след малко.")); return; }
-        running = true; stopped = false;
+        running = true; stopped = false; StayAwake.on(app);
         app.setPanel(false);
         app.status(T.t("⚡ Търся навсякъде за „") + p.name + T.t("“…"));
         app.stateChanged();
@@ -92,16 +92,21 @@ final class Found {
                     note += T.t(". ИИ прочете най-близките, подходящи: ") + good;
                 }
             } catch (Ai.Failure e) { note = e.dayLimit ? e.say(T.t("Обявите са готови. Безплатният ИИ е изчерпан за днес, оценките продължават утре.")) : T.t("Обявите са готови. ИИ не отговаря в момента."); }
-            catch (Exception e) { android.util.Log.w("JOBAgent", "found failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
-            finally { WORKING.set(false); running = false; }
+            catch (Exception e) { android.util.Log.w("JOBAgent", "found failed", e); note = broke(e); }
+            finally { WORKING.set(false); running = false; StayAwake.off(app); }
             final String last = note;
             android.util.Log.i("JOBAgent", "found done: " + last);
             onScreen(() -> {
-                app.status(last); app.stateChanged();
+                app.status(last); app.stateChanged(); StayAwake.ready(app, last);
                 if (PAGE.equals(app.shownPage())) app.browser().evaluateJavascript("window.settled&&settled()", null);
                 offerDaily(p);
             });
         });
+    }
+
+    private static String broke(Exception e) {
+        if (QuickSearch.offline(e)) return T.t("Няма интернет. Прочетеното дотук е запазено, опитай пак.");
+        return T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
     }
 
     /** What the person scrolled past on their own screen, looked up at the employers. */
@@ -109,7 +114,7 @@ final class Found {
         remember(ads);
         final Profile was = app.profile(), p = QuickSearch.bestFor(ads, app.profiles(), was);
         if (running || !WORKING.compareAndSet(false, true)) { app.toast(T.t("Изчакай търсенето да свърши.")); return; }
-        running = true; stopped = false;
+        running = true; stopped = false; StayAwake.on(app);
         if (!p.id.equals(was.id)) app.saveProfiles(app.profiles(), p.id);
         final String changed = p.id.equals(was.id) ? "" : T.t("Профилът „") + was.name + T.t("“ не намира нищо тук. Включих „") + p.name + "“. ";
         app.status(changed + T.t("Прочетени от екрана: ") + ads.size());
@@ -135,12 +140,13 @@ final class Found {
                 if (n[0] > 0) onScreen(() -> { if (app.profile().id.equals(p.id)) show(first); });
                 if (p.judge && n[0] > 0 && !stopped) try { note += T.t(". ИИ прочете най-близките, подходящи: ") + search.judgeBest(QuickSearch.JUDGE_AT_ONCE, judging); }
                 catch (Ai.Failure e) { note += ". " + (e.dayLimit ? T.t("Безплатният ИИ е изчерпан за днес") : T.t("ИИ не отговори")); }
+                catch (IOException e) { note += ". " + T.t("Оценките спряха, защото няма интернет. Обявите са запазени"); }
                 ok = true;
-            } catch (Exception e) { android.util.Log.w("JOBAgent", "screen failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
-            finally { WORKING.set(false); running = false; }
+            } catch (Exception e) { android.util.Log.w("JOBAgent", "screen failed", e); note = broke(e); }
+            finally { WORKING.set(false); running = false; StayAwake.off(app); }
             final String last = note; final boolean good = ok;
             android.util.Log.i("JOBAgent", "screen done: " + last);
-            onScreen(() -> { app.status(last); app.stateChanged(); if (good && app.profile().id.equals(p.id)) show(last); });
+            onScreen(() -> { app.status(last); app.stateChanged(); StayAwake.ready(app, last); if (good && app.profile().id.equals(p.id)) show(last); });
         });
     }
 
