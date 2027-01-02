@@ -119,13 +119,22 @@ final class Found {
             @Override public void say(String m) { onScreen(() -> app.status(m)); }
             @Override public boolean stopped() { return stopped; }
         };
+        final QuickSearch.Progress judging = new QuickSearch.Progress() {
+            @Override public void say(String m) { progress.say(m); }
+            @Override public boolean stopped() { return stopped; }
+            @Override public void judged(JSONObject ad) { onScreen(() -> tell(ad.optString("url"), ad.optJSONObject("ai"), "")); }
+        };
         worker.execute(() -> {
             String note;
             boolean ok = false;
             try {
                 int[] n = search.addSeen(ads, feeds(app), progress);
-                note = changed + T.t("Прочетени от екрана: ") + ads.size() + T.t(" · по твоите думи ") + n[0] + T.t(" · с пълен текст ") + n[1] + T.t(" · нови ") + n[2]
-                    + T.t(". Отпаднали: без твоя дума в заглавието ") + n[3] + T.t(", с изключена дума ") + n[4] + T.t(", заради мястото ") + n[5] + T.t(", заради езика ") + n[6];
+                note = changed + T.t("От екрана ") + ads.size() + T.t(" обяви. Не са за теб по заглавие или място: ") + (n[3] + n[4] + n[5]) + T.t(". Искат друг език: ") + n[6]
+                    + T.t(". Не намерих текста: ") + n[7] + T.t(". Прочетени и подходящи: ") + n[0] + T.t(", от тях нови ") + n[2];
+                final String first = note;
+                if (n[0] > 0) onScreen(() -> { if (app.profile().id.equals(p.id)) show(first); });
+                if (p.judge && n[0] > 0 && !stopped) try { note += T.t(". ИИ прочете най-близките, подходящи: ") + search.judgeBest(QuickSearch.JUDGE_AT_ONCE, judging); }
+                catch (Ai.Failure e) { note += ". " + (e.dayLimit ? T.t("Безплатният ИИ е изчерпан за днес") : T.t("ИИ не отговори")); }
                 ok = true;
             } catch (Exception e) { android.util.Log.w("JOBAgent", "screen failed", e); note = T.t("Търсенето прекъсна: ") + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()); }
             finally { WORKING.set(false); running = false; }
