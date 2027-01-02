@@ -275,10 +275,12 @@ final class ProfileScreens {
     };
 
     void manualSites() {
-        String[] names = new String[MANUAL.length];
-        for (int i = 0; i < names.length; i++) names[i] = T.t(MANUAL[i][0]);
+        String[] names = new String[MANUAL.length + 1];
+        for (int i = 0; i < MANUAL.length; i++) names[i] = T.t(MANUAL[i][0]);
+        names[MANUAL.length] = T.t("Последният прочетен списък, без скролване");
         new AlertDialog.Builder(app).setTitle(T.t("Отваряш ти, оценява ИИ")).setItems(names, (d, i) -> {
-            if (MANUAL[i][1].contains("{q}")) chooseWords(MANUAL[i][0], MANUAL[i][1]); else show(MANUAL[i][1]);
+            if (i == MANUAL.length) app.quick().again();
+            else if (MANUAL[i][1].contains("{q}")) chooseWords(MANUAL[i][0], MANUAL[i][1]); else show(MANUAL[i][1]);
         }).setNegativeButton(T.t("Затвори"), (d, w) -> { }).show();
     }
 
