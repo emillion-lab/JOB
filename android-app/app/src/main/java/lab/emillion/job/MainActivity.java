@@ -62,7 +62,9 @@ public class MainActivity extends Activity implements Agent.Host {
     ));
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private LinearLayout root;
+    private LinearLayout root, lastList;
+    private android.widget.FrameLayout stage;
+    private View shade;
     private LinearLayout panel;
     private Button panelToggle;
     private Button agentButton;
@@ -226,35 +228,26 @@ public class MainActivity extends Activity implements Agent.Host {
 
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        ScrollView panelScroll = new ScrollView(this);
-        panelScroll.addView(panel);
-        // Capped height: even open, the panel never hides the whole browser.
-        root.addView(panelScroll, new LinearLayout.LayoutParams(-1, -2));
-        panelScroll.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            int cap = (int) (getResources().getDisplayMetrics().heightPixels * 0.72);
-            ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
-            if (panelScroll.getHeight() > cap && lp.height != cap) { lp.height = cap; panelScroll.setLayoutParams(lp); }
-        });
-
-        profileNote = Look.item(panel, T.t("Профили"), "", v -> profileScreens.list());
-        Look.item(panel, T.t("Моето CV"), T.t("Файлът, който се предлага, когато сайт поиска CV"), v -> profileScreens.chooseCv());
+        lastList = Glass.hero(panel, T.t("Последният прочетен списък"), "", v -> quick.again());
+        profileNote = Glass.tile(panel, "👤", T.t("Профили"), "", v -> profileScreens.list());
+        Glass.tile(panel, "📄", T.t("Моето CV"), T.t("Файлът, който се предлага, когато сайт поиска CV"), v -> profileScreens.chooseCv());
         final TextView[] aiNote = new TextView[1];
-        aiNote[0] = Look.item(panel, T.t("Моят ИИ"), OwnKeyScreen.note(), v -> OwnKeyScreen.open(this, aiNote[0]));
-        Look.item(panel, T.t("LinkedIn и други"), T.t("Сайтове, които отваряш ти, а ИИ оценява обявата"), v -> profileScreens.manualSites());
-        Look.item(panel, T.t("Оцени отворената обява"), T.t("ИИ чете страницата на екрана и казва дали ти пасва"), v -> { setPanel(false); agent.readCurrent(); });
-        Look.item(panel, T.t("Добави този сайт"), T.t("Агентът ще обикаля и отворената сега страница"), v -> profileScreens.addOpenSite());
-        Look.item(panel, T.t("Провери сайтовете"), T.t("Кои сайтове на агента работят в момента"), v -> {
+        aiNote[0] = Glass.tile(panel, "🤖", T.t("Моят ИИ"), OwnKeyScreen.note(), v -> OwnKeyScreen.open(this, aiNote[0]));
+        Glass.tile(panel, "💼", T.t("LinkedIn и други"), T.t("Сайтове, които отваряш ти, а ИИ оценява обявата"), v -> profileScreens.manualSites());
+        Glass.tile(panel, "🎯", T.t("Оцени отворената обява"), T.t("ИИ чете страницата на екрана и казва дали ти пасва"), v -> { setPanel(false); agent.readCurrent(); });
+        Glass.tile(panel, "➕", T.t("Добави този сайт"), T.t("Агентът ще обикаля и отворената сега страница"), v -> profileScreens.addOpenSite());
+        Glass.tile(panel, "✅", T.t("Провери сайтовете"), T.t("Кои сайтове на агента работят в момента"), v -> {
             if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
             setPanel(false);
             judgeButton.setVisibility(View.GONE);
             reader.hide();
             agent.checkSites();
         });
-        Look.item(panel, "Workday", T.t("Агентът обикаля само кариерните страници на фирмите в Workday"), v -> {
+        Glass.tile(panel, "🏢", "Workday", T.t("Агентът обикаля само кариерните страници на фирмите в Workday"), v -> {
             if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
             openAgent(() -> agent.startWorkday());
         });
-        desktopNote = Look.item(panel, T.t("Настолен изглед"), "", v -> {
+        desktopNote = Glass.tile(panel, "🖥", T.t("Настолен изглед"), "", v -> {
             if (agent.active()) { toast(T.t("Първо спри агента със ■ Стоп.")); return; }
             desktop(!desktopView);
             toast(desktopView ? T.t("Настолен изглед") : T.t("Мобилен изглед"));
@@ -262,7 +255,7 @@ public class MainActivity extends Activity implements Agent.Host {
             if (!onResults) browser.reload();
         });
 
-        Look.item(panel, "Език / Language", T.english() ? "English. Натисни за български" : "Български. Tap for English", v -> {
+        Glass.tile(panel, "🌐", "Език / Language", T.english() ? "English. Натисни за български" : "Български. Tap for English", v -> {
             if (busy()) { toast(T.t("Първо спри търсенето със ■ Стоп.")); return; }
             new AlertDialog.Builder(this).setTitle("Език / Language").setItems(new String[]{"Български", "English"}, (d, i) -> {
                 T.choose(this, i == 1);
@@ -348,19 +341,19 @@ public class MainActivity extends Activity implements Agent.Host {
         reportButton.setOnClickListener(v -> showReport());
 
         for (int i = old; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(View.GONE);
-        Look.item(panel, T.t("Стари ръчни инструменти"), T.t("Списък с адреси, Google, отчет. За ⚡ и ▶ не ти трябват"), v -> {
+        Glass.tile(panel, "🧰", T.t("Стари ръчни инструменти"), T.t("Списък с адреси, Google, отчет. За ⚡ и ▶ не ти трябват"), v -> {
             int show = urlsInput.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE;
             for (int i = old + 1; i < panel.getChildCount(); i++) panel.getChildAt(i).setVisibility(show);
-            ViewGroup.LayoutParams lp = panelScroll.getLayoutParams();
-            lp.height = -2;   // measured anew, then capped again if needed
-            panelScroll.setLayoutParams(lp);
         });
         View fold = panel.getChildAt(panel.getChildCount() - 1);
         panel.removeView(fold);
         panel.addView(fold, old);
 
         browser = new WebView(this);
-        root.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1));
+        stage = new android.widget.FrameLayout(this);
+        stage.addView(browser);
+        shade = Glass.over(stage, panel, () -> setPanel(false));
+        root.addView(stage, new LinearLayout.LayoutParams(-1, 0, 1));
         // Only on sites the agent must not walk (LinkedIn, Indeed…): the person browses, one tap reads the open page.
         judgeButton = Look.wide(this, T.t("ИИ: оцени тази обява"));
         judgeButton.setOnClickListener(v -> agent.readCurrent());
@@ -371,10 +364,14 @@ public class MainActivity extends Activity implements Agent.Host {
     }
 
     void setPanel(boolean show) {
-        ((View) panel.getParent()).setVisibility(show ? View.VISIBLE : View.GONE);
+        shade.setVisibility(show ? View.VISIBLE : View.GONE);
+        Glass.behind(browser, show);
         panel.setVisibility(show ? View.VISIBLE : View.GONE);
         Look.caption(panelToggle, show ? "✕" : "☰", show ? T.t("Затвори") : T.t("Меню"));
         if (!show) return;
+        String last = quick.lastList();
+        lastList.setVisibility(last.isEmpty() ? View.GONE : View.VISIBLE);
+        Glass.note(lastList, last);
         profileNote.setText(T.t("Търся за: ") + profile().name + T.t(". Смени или промени думи, места, езици"));
         desktopNote.setText(desktopView ? T.t("Включен. Натисни за мобилен изглед") : T.t("Изключен. Помага, ако сайт не се отваря добре"));
     }
@@ -462,10 +459,10 @@ public class MainActivity extends Activity implements Agent.Host {
             @Override public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
                 android.util.Log.w("JOBAgent", "page process gone, crashed=" + detail.didCrash());
                 if (view != browser) return true;
-                root.removeView(browser);
+                stage.removeView(browser);
                 browser.destroy();
                 browser = new WebView(MainActivity.this);
-                root.addView(browser, root.indexOfChild(judgeButton), new LinearLayout.LayoutParams(-1, 0, 1));
+                stage.addView(browser, 0);
                 configureBrowser();
                 if (agent.active()) agent.browserReplaced();
                 else stop(T.t("Страницата се срина. Браузърът е рестартиран."));
