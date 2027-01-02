@@ -65,8 +65,15 @@ ENGLISH=$(python3 - "$OUT/english.xml" <<'PY'
 import re, sys
 try:
     s = open(sys.argv[1], encoding='utf-8').read()
-    s = ''.join(part.split('class="android.webkit.WebView"')[0] for part in s.split('<?xml'))
-except OSError: s = ''
+    import xml.etree.ElementTree as ET
+    def own(part):      # without the page itself: only our bar and menu
+        top = ET.fromstring(part[part.index('<hierarchy'):])
+        for up in list(top.iter()):
+            for n in list(up):
+                if n.get('class') == 'android.webkit.WebView': up.remove(n)
+        return ET.tostring(top, encoding='unicode')
+    s = ''.join(own(part) for part in s.split('<?xml') if '<hierarchy' in part)
+except (OSError, SyntaxError): s = ''
 texts = [t.replace('ИИ + ITSM', '') for t in re.findall(r'(?:text|content-desc)="([^"]+)"', s)]
 left = [t for t in texts if re.search('[А-Яа-я]', t) and 'Език / Language' not in t and 'Натисни за' not in t]
 names = ['Profiles', 'My CV', 'My AI', 'Rate the open job', 'Search everywhere', 'Results', 'Old manual tools']
@@ -76,6 +83,8 @@ PY
 [ "$ENGLISH" = ok ] && break; tap "Panel"; sleep 3      # closed again, or never open: once more
 done
 step "English menu: $ENGLISH"
+[ "$ENGLISH" = ok ] || { tap "Panel"; sleep 3; shot 03-menu; step "the menu cannot be read, the rest would only wait"; exit 1; }
+shot 03-english
 tap "Език / Language"; sleep 2; tap "Български"; sleep 6
 # The quick search: all sources, the page with the list, then the morning check by force.
 tap "Търси навсякъде"
@@ -137,8 +146,15 @@ MENU=$(python3 - "$OUT/menu.xml" "$(adb shell wm density | grep -o '[0-9]*' | ta
 import re, sys
 try:
     s = open(sys.argv[1], encoding='utf-8').read()
-    s = ''.join(part.split('class="android.webkit.WebView"')[0] for part in s.split('<?xml'))
-except OSError: s = ''
+    import xml.etree.ElementTree as ET
+    def own(part):      # without the page itself: only our bar and menu
+        top = ET.fromstring(part[part.index('<hierarchy'):])
+        for up in list(top.iter()):
+            for n in list(up):
+                if n.get('class') == 'android.webkit.WebView': up.remove(n)
+        return ET.tostring(top, encoding='unicode')
+    s = ''.join(own(part) for part in s.split('<?xml') if '<hierarchy' in part)
+except (OSError, SyntaxError): s = ''
 names = ['Профили', 'Моето CV', 'Моят ИИ', 'LinkedIn и други', 'Оцени отворената обява', 'Добави този сайт', 'Провери сайтовете', 'Workday', 'Настолен изглед', 'Език / Language', 'Стари ръчни инструменти', 'Търси навсякъде', 'Резултати', 'Старт на ИИ агента', 'Панел']
 bad = [n for n in names if '"' + n + '"' not in s and not (n.startswith('Старт') and '"Продължи"' in s)]
 window = re.search(r'class="android.widget.ScrollView"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)
