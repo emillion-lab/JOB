@@ -51,14 +51,20 @@ final class JobFilter {
         return (x.isEmpty() || ENDING.matcher(x).matches()) && (y.isEmpty() || ENDING.matcher(y).matches());
     }
 
+    /** An exclusion also covers "engineering" for "engineer", but "designer" must not hide "Service Design", nor "intern" an "Internal IT Manager". */
+    static boolean sameExcluded(String title, String phrase) {
+        if (title.equals(phrase) || phrase.equals(title + "s")) return true;
+        return same(title, phrase) && !phrase.startsWith(title) && !title.equals(phrase + "al");
+    }
+
     /** Every word of the phrase stands in the title, close together and in any order. */
-    private static boolean holds(String[] title, String[] phrase) {
+    private static boolean holds(String[] title, String[] phrase, boolean exclusion) {
         int window = phrase.length + (phrase.length > 1 ? 1 : 0);
         for (int from = 0; from < title.length; from++) {
             boolean all = true;
             for (String p : phrase) {
                 boolean found = false;
-                for (int i = from; i < Math.min(title.length, from + window) && !found; i++) found = same(title[i], p);
+                for (int i = from; i < Math.min(title.length, from + window) && !found; i++) found = exclusion ? sameExcluded(title[i], p) : same(title[i], p);
                 if (!found) { all = false; break; }
             }
             if (all) return true;
@@ -75,7 +81,7 @@ final class JobFilter {
     /** The title names something the person never wants. */
     boolean excludes(String title) {
         String[] t = tokens(title);
-        for (String[] words : excluded) if (holds(t, words)) return true;
+        for (String[] words : excluded) if (holds(t, words, true)) return true;
         return false;
     }
 
@@ -83,7 +89,7 @@ final class JobFilter {
     List<String> hits(String title) {
         String[] t = tokens(title);
         List<String> out = new ArrayList<>();
-        for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i)) && !out.contains(wantedText.get(i))) out.add(wantedText.get(i));
+        for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i), false) && !out.contains(wantedText.get(i))) out.add(wantedText.get(i));
         return out;
     }
 
@@ -103,13 +109,13 @@ final class JobFilter {
     Answer title(String title) {
         String[] t = tokens(title);
         int rank = 0; String hit = "";
-        for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i))) {
+        for (int i = 0; i < wanted.size(); i++) if (holds(t, wanted.get(i), false)) {
             int r = 100 - Math.min(80, i * 3);      // the person writes the most important words first
             if (r > rank) hit = wantedText.get(i);
             rank = Math.max(rank, r) + 2;
         }
         if (rank == 0 && !wanted.isEmpty()) return new Answer(WORDS, "", 0);
-        for (int i = 0; i < excluded.size(); i++) if (holds(t, excluded.get(i))) return new Answer(EXCLUDED, excludedText.get(i), rank);
+        for (int i = 0; i < excluded.size(); i++) if (holds(t, excluded.get(i), true)) return new Answer(EXCLUDED, excludedText.get(i), rank);
         return new Answer("", hit, rank);
     }
 
