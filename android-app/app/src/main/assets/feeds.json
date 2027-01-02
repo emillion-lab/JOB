@@ -194,6 +194,16 @@
       "detail": {"text": "\"description\"\\s*:\\s*\"(.*?)(?<!\\\\)\"\\s*[,}]"}
     },
     {
+      "name": "freehire по думи",
+      "type": "json",
+      "trustPlace": true,
+      "gapMs": 500,
+      "url": "https://freehire.me/api/v1/agent/jobs/search?q={board}&countries={ccs}&posting_language={langs}&description_format=text&limit=100",
+      "boards": ["adoption+lead", "AI+adoption", "AI+transformation", "AI+operations", "AI+manager", "AI+lead", "service+delivery+manager", "IT+service+manager", "service+owner", "service+desk+manager", "incident+manager", "problem+manager", "IT+operations", "IT+manager", "IT+project+manager", "technical+project+manager", "delivery+manager", "digital+transformation", "change+management", "automation+manager", "ServiceNow", "ITSM", "service+transition"],
+      "list": "data",
+      "fields": {"title": "title", "company": "company", "place": "location", "url": "apply_url", "date": "posted_at", "text": "description", "via": "source", "lang": "enrichment.posting_language"}
+    },
+    {
       "name": "4dayweek.io",
       "type": "json",
       "countries": ["ch", "bg", "lu", "no"],
