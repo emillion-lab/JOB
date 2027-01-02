@@ -147,16 +147,23 @@ final class QuickSearch {
 
     /**
      * Advertisements read from the person's own screen: only a title, a company and a place. Those that fit the wish are looked up in the
-     * open index the search uses anyway, for the full text and the employer's address. Returns {fit the wish, found with text, new}.
+     * open index the search uses anyway, for the full text and the employer's address. The others stay in the hidden list with the reason.
+     * Returns {fit the wish, found with text, new, then dropped for: no search word, excluded word, place, language}.
      */
     int[] addSeen(List<ScreenAds.Ad> ads, String feeds, Progress progress) throws IOException, JSONException {
         final long now = System.currentTimeMillis();
         JobFilter filter = new JobFilter(who, now);
         List<JSONObject> mine = new ArrayList<>();
-        JSONArray words = new JSONArray();
+        JSONArray words = new JSONArray(), out = new JSONArray();
+        int[] dropped = new int[4];
         for (ScreenAds.Ad a : ads) {
             JobFilter.Answer ok = filter.check(a.title, a.place, 0, "", "", true);
-            if (!ok.keep() || mine.size() >= 80) continue;
+            if (!ok.keep()) {
+                dropped[ok.reason.equals(JobFilter.WORDS) ? 0 : ok.reason.equals(JobFilter.EXCLUDED) ? 1 : ok.reason.equals(JobFilter.PLACE) ? 2 : 3]++;
+                out.put(new JSONObject().put("title", a.title).put("company", a.company).put("place", a.place).put("url", lookFor(a.title, a.company)).put("feed", T.t("от твоя екран")).put("why", ok.reason).put("detail", ok.detail));
+                continue;
+            }
+            if (mine.size() >= 80) continue;
             mine.add(new JSONObject().put("title", a.title).put("company", a.company).put("place", a.place).put("rank", ok.rank).put("hit", ok.detail));
             words.put(java.net.URLEncoder.encode(core(a.title) + " " + core(a.company), "UTF-8"));
         }
@@ -182,11 +189,15 @@ final class QuickSearch {
             if (best != null) {
                 // Now the whole text is known: the language it asks for can still drop it.
                 JobFilter.Answer full = filter.check(best.optString("title"), m.optString("place"), 0, best.optString("text"), best.optString("lang"), true);
-                if (!full.keep()) continue;
+                if (!full.keep()) {
+                    dropped[full.reason.equals(JobFilter.LANGUAGE) ? 3 : 1]++;
+                    out.put(new JSONObject().put("title", best.optString("title")).put("company", best.optString("company")).put("place", m.optString("place")).put("url", best.optString("url")).put("feed", T.t("от твоя екран")).put("why", full.reason).put("detail", full.detail));
+                    continue;
+                }
                 withText++;
                 ready.add(best.put("rank", m.optInt("rank")).put("hit", m.optString("hit")).put("place", m.optString("place")).put("date", 0));
             } else ready.add(m.put("listOnly", true).put("text", "").put("date", 0)
-                .put("url", "https://www.google.com/search?q=" + java.net.URLEncoder.encode("\"" + m.optString("title") + "\" " + m.optString("company") + " careers", "UTF-8")));
+                .put("url", lookFor(m.optString("title"), m.optString("company"))));
         }
         int fresh = 0;
         synchronized (LOCK) {
@@ -203,9 +214,29 @@ final class QuickSearch {
                 fresh++;
             }
             jobs.sort((a, b) -> Integer.compare(b.optInt("rank"), a.optInt("rank")));
-            save(all.put("jobs", new JSONArray(jobs)));
+            save(all.put("jobs", new JSONArray(jobs)).put("hidden", out));
         }
-        return new int[]{ready.size(), withText, fresh};
+        return new int[]{ready.size(), withText, fresh, dropped[0], dropped[1], dropped[2], dropped[3]};
+    }
+
+    private static String lookFor(String title, String company) throws IOException {
+        return "https://www.google.com/search?q=" + java.net.URLEncoder.encode("\"" + title + "\" " + company + " careers", "UTF-8");
+    }
+
+    /** The profile that is switched on now, unless nothing on the screen fits it while another one has something. */
+    static Profile bestFor(List<ScreenAds.Ad> ads, List<Profile> all, Profile now) {
+        Profile best = now;
+        int most = fits(ads, now);
+        if (most == 0) for (Profile p : all) { int n = fits(ads, p); if (n > most) { most = n; best = p; } }
+        return best;
+    }
+
+    private static int fits(List<ScreenAds.Ad> ads, Profile p) {
+        if (Profile.lines(p.words).isEmpty()) return 0;
+        JobFilter f = new JobFilter(p, System.currentTimeMillis());
+        int n = 0;
+        for (ScreenAds.Ad a : ads) if (f.check(a.title, a.place, 0, "", "", true).keep()) n++;
+        return n;
     }
 
     /** As sameJob, but a letter read wrongly from a picture or a longer title must not separate them. */
