@@ -19,8 +19,9 @@ final class Profile {
     boolean standardSites = true, daily = false, judge = true;
     int days = 14;            // older advertisements are not shown
 
-    static final String MAIN_WORDS = "AI\nCopilot\nservice delivery\nIT service manager\nservice manager\nservice owner\nservice desk\nITSM\nincident manager\nproblem manager\n" +
+    private static final String WORDS_014 = "AI\nCopilot\nservice delivery\nIT service manager\nservice manager\nservice owner\nservice desk\nITSM\nincident manager\nproblem manager\n" +
         "IT operations\nhead IT\nIT manager\nIT project manager\ntechnical project manager\ndelivery manager\ndelivery lead\ndigital transformation\nautomation manager\nenablement\nadoption\nServiceNow\nизкуствен интелект";
+    static final String MAIN_WORDS = WORDS_014 + "\nservice transition\nservice design\nchange management\ntransformation manager\nplatform rollout\nplatform owner\nIT governance\noutsourcing manager";
     static final String MAIN_EXCLUDE = "engineer\ndeveloper\nпрограмист\nscientist\nresearcher\narchitect\nsales\naccount\nmarketing\nrecruiter\ndesigner\ncreative\neditor\ncontributor\nco founder\nintern\ninternship\nthesis\nstudent\ntrainee\njunior\n" +
         "PhD\npostdoc\nnurse\nclinical\nlab report\ntechnician\ncustomer service\nfund\nfield service\nfinancial services\nrestaurant";
     private static final String OLD_WORDS = "service delivery manager\nAI operations manager\nAI transformation manager\nIT service manager\nmajor incident manager";
@@ -37,6 +38,7 @@ final class Profile {
         p.languages = "български, английски, чешки";
         p.words = MAIN_WORDS;
         p.exclude = MAIN_EXCLUDE;
+        p.days = 45;
         p.places = "Sofia, Bulgaria\nSwitzerland\nLuxembourg\nOslo, Norway\nдистанционно";
         return p;
     }
@@ -62,6 +64,13 @@ final class Profile {
             p.exclude = MAIN_EXCLUDE;
             if (p.words.trim().equals(OLD_WORDS)) p.words = MAIN_WORDS;
             if (p.places.trim().equals("Sofia, Bulgaria\nSwitzerland")) p.places = main().places;
+        }
+        // The first profile with the words of 0.14, with or without the two that were advised by hand: the new words and a longer look back.
+        List<String> had = new ArrayList<>(lines(p.words));
+        had.removeAll(java.util.Arrays.asList("service transition", "service design"));
+        if (p.id.equals(MAIN) && had.equals(lines(WORDS_014))) {
+            p.words = MAIN_WORDS;
+            if (p.days == 14) p.days = 45;
         }
         // The first profile still on the places of 0.12: add Oslo. Edited texts stay as they are.
         if (p.id.equals(MAIN) && p.places.trim().equals("Sofia, Bulgaria\nSwitzerland\nLuxembourg\nдистанционно")) {
