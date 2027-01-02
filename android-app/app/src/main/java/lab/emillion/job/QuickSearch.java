@@ -145,6 +145,81 @@ final class QuickSearch {
         }
     }
 
+    /**
+     * Advertisements read from the person's own screen: only a title, a company and a place. Those that fit the wish are looked up in the
+     * open index the search uses anyway, for the full text and the employer's address. Returns {fit the wish, found with text, new}.
+     */
+    int[] addSeen(List<ScreenAds.Ad> ads, String feeds, Progress progress) throws IOException, JSONException {
+        final long now = System.currentTimeMillis();
+        JobFilter filter = new JobFilter(who, now);
+        List<JSONObject> mine = new ArrayList<>();
+        JSONArray words = new JSONArray();
+        for (ScreenAds.Ad a : ads) {
+            JobFilter.Answer ok = filter.check(a.title, a.place, 0, "", "", true);
+            if (!ok.keep() || mine.size() >= 80) continue;
+            mine.add(new JSONObject().put("title", a.title).put("company", a.company).put("place", a.place).put("rank", ok.rank).put("hit", ok.detail));
+            words.put(java.net.URLEncoder.encode(core(a.title) + " " + core(a.company), "UTF-8"));
+        }
+        final List<JSONObject> index = new ArrayList<>();
+        JSONArray list = new JSONObject(feeds).getJSONArray("feeds");
+        for (int i = 0; words.length() > 0 && i < list.length(); i++) if (list.getJSONObject(i).optString("name").equals("freehire по думи")) {
+            JSONObject feed = new JSONObject(list.getJSONObject(i).toString());
+            feed.put("boards", words).put("url", feed.getString("url").replace("limit=100", "limit=20").replaceAll("&posting_language=\\{langs\\}", ""));
+            final int[] asked = {0};
+            progress.say(T.t("Търся при фирмите: ") + mine.size());
+            try {
+                Feeds.read(feed, filter, who, 0, new Feeds.Wish() {
+                    @Override public boolean worth(JSONObject ad, boolean trust) { return false; }
+                    @Override public boolean stopped() { return progress.stopped(); }
+                }, ad -> { if (++asked[0] % 60 == 0) progress.say(T.t("Търся при фирмите: ") + mine.size() + T.t(" · прочетени ") + asked[0]); index.add(ad); return true; });
+            } catch (IOException e) { progress.say(T.t("Общият списък не отговори. Показвам само длъжност и фирма.")); }
+        }
+        int withText = 0;
+        List<JSONObject> ready = new ArrayList<>();
+        for (JSONObject m : mine) {
+            JSONObject best = null;
+            for (JSONObject ad : index) if (sameSeen(m, ad) && (best == null || board(best) && !board(ad) || board(best) == board(ad) && ad.optString("text").length() > best.optString("text").length())) best = ad;
+            if (best != null) {
+                // Now the whole text is known: the language it asks for can still drop it.
+                JobFilter.Answer full = filter.check(best.optString("title"), m.optString("place"), 0, best.optString("text"), best.optString("lang"), true);
+                if (!full.keep()) continue;
+                withText++;
+                ready.add(best.put("rank", m.optInt("rank")).put("hit", m.optString("hit")).put("place", m.optString("place")).put("date", 0));
+            } else ready.add(m.put("listOnly", true).put("text", "").put("date", 0)
+                .put("url", "https://www.google.com/search?q=" + java.net.URLEncoder.encode("\"" + m.optString("title") + "\" " + m.optString("company") + " careers", "UTF-8")));
+        }
+        int fresh = 0;
+        synchronized (LOCK) {
+            JSONObject all = load();
+            JSONArray had = all.optJSONArray("jobs");
+            List<JSONObject> jobs = new ArrayList<>();
+            for (int i = 0; had != null && i < had.length(); i++) jobs.add(had.getJSONObject(i).put("fresh", false));
+            for (JSONObject ad : ready) {
+                ad.put("feed", T.t("от твоя екран"));
+                JSONObject twin = twin(jobs, ad);
+                if (twin != null) { join(twin, ad); twin.put("fresh", true); continue; }
+                ad.remove("added");
+                jobs.add(ad.put("foundAt", now).put("fresh", true).put("tag", Places.tag(ad.optString("place"))).put("seenAt", new JSONArray().put(source(ad))));
+                fresh++;
+            }
+            jobs.sort((a, b) -> Integer.compare(b.optInt("rank"), a.optInt("rank")));
+            save(all.put("jobs", new JSONArray(jobs)));
+        }
+        return new int[]{ready.size(), withText, fresh};
+    }
+
+    /** As sameJob, but a letter read wrongly from a picture or a longer title must not separate them. */
+    static boolean sameSeen(JSONObject seen, JSONObject ad) {
+        if (sameJob(seen, ad)) return true;
+        List<String> t = java.util.Arrays.asList(core(seen.optString("title")).split(" ")), u = java.util.Arrays.asList(core(ad.optString("title")).split(" "));
+        int same = 0;
+        for (String w : t) if (u.contains(w)) same++;
+        if (same < 2 || same < 0.8 * Math.max(t.size(), u.size())) return false;
+        String company = " " + core(ad.optString("company")) + " ";
+        for (String w : core(seen.optString("company")).split(" ")) if (w.length() > 2 && !COMMON.contains(" " + w + " ") && company.contains(" " + w + " ")) return true;
+        return false;
+    }
+
     private static long when(JSONObject o) { return o.optLong("date") > 0 ? o.optLong("date") : o.optLong("foundAt"); }
 
     private String wish() { return Integer.toHexString((who.words + "|" + who.exclude + "|" + who.places + "|" + who.languages + "|" + who.days).hashCode()); }
