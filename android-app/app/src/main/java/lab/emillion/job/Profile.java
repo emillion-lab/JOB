@@ -21,7 +21,8 @@ final class Profile {
 
     private static final String WORDS_014 = "AI\nCopilot\nservice delivery\nIT service manager\nservice manager\nservice owner\nservice desk\nITSM\nincident manager\nproblem manager\n" +
         "IT operations\nhead IT\nIT manager\nIT project manager\ntechnical project manager\ndelivery manager\ndelivery lead\ndigital transformation\nautomation manager\nenablement\nadoption\nServiceNow\nизкуствен интелект";
-    static final String MAIN_WORDS = WORDS_014 + "\nservice transition\nservice design\nchange management\ntransformation manager\nplatform rollout\nplatform owner\nIT governance\noutsourcing manager";
+    private static final String WORDS_015 = WORDS_014 + "\nservice transition\nservice design\nchange management\ntransformation manager\nplatform rollout\nplatform owner\nIT governance\noutsourcing manager";
+    static final String MAIN_WORDS = WORDS_015 + "\ndigitalization\ndigitalisation";
     static final String MAIN_EXCLUDE = "engineer\ndeveloper\nпрограмист\nscientist\nresearcher\narchitect\nsales\naccount\nmarketing\nrecruiter\ndesigner\ncreative\neditor\ncontributor\nco founder\nintern\ninternship\nthesis\nstudent\ntrainee\njunior\n" +
         "PhD\npostdoc\nnurse\nclinical\nlab report\ntechnician\ncustomer service\nfund\nfield service\nfinancial services\nrestaurant";
     private static final String OLD_WORDS = "service delivery manager\nAI operations manager\nAI transformation manager\nIT service manager\nmajor incident manager";
@@ -68,7 +69,7 @@ final class Profile {
         // The first profile with the words of 0.14, with or without the two that were advised by hand: the new words and a longer look back.
         List<String> had = new ArrayList<>(lines(p.words));
         had.removeAll(java.util.Arrays.asList("service transition", "service design"));
-        if (p.id.equals(MAIN) && had.equals(lines(WORDS_014))) {
+        if (p.id.equals(MAIN) && (had.equals(lines(WORDS_014)) || lines(p.words).equals(lines(WORDS_015)))) {
             p.words = MAIN_WORDS;
             if (p.days == 14) p.days = 45;
         }
