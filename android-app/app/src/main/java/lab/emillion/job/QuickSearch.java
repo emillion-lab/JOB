@@ -78,7 +78,7 @@ final class QuickSearch {
             pool.execute(() -> {
                 try {
                     Feeds.read(feed, filter, who, since, new Feeds.Wish() {
-                        @Override public boolean title(String t) { return filter.title(t).keep(); }
+                        @Override public boolean worth(JSONObject ad, boolean trust) { return filter.check(ad.optString("title"), ad.optString("place"), ad.optLong("date"), "", "", trust).keep(); }
                         @Override public boolean stopped() { return progress.stopped(); }
                     }, ad -> {
                         long added = ad.optLong("added", 0);
@@ -102,7 +102,8 @@ final class QuickSearch {
             });
         }
         pool.shutdown();
-        try { if (!pool.awaitTermination(8, TimeUnit.MINUTES)) pool.shutdownNow(); }
+        boolean everySource = false;
+        try { everySource = pool.awaitTermination(8, TimeUnit.MINUTES); if (!everySource) pool.shutdownNow(); }
         catch (InterruptedException e) { pool.shutdownNow(); Thread.currentThread().interrupt(); }
 
         synchronized (LOCK) {
@@ -128,12 +129,16 @@ final class QuickSearch {
             }
             all.sort((a, b) -> Long.compare(when(b), when(a)));
             JSONArray jobs = new JSONArray(), out = new JSONArray(), report = new JSONArray();
-            for (JSONObject o : all) if (jobs.length() < KEEP || !o.optString("mark").isEmpty()) jobs.put(o);
+            // The newest ones are kept, but the closest to the wanted words are shown first.
+            List<JSONObject> shown = new ArrayList<>();
+            for (JSONObject o : all) if (shown.size() < KEEP || !o.optString("mark").isEmpty()) shown.add(o);
+            shown.sort((a, b) -> Integer.compare(b.optInt("rank"), a.optInt("rank")));
+            for (JSONObject o : shown) jobs.put(o);
             Map<String, Boolean> once = new HashMap<>();
             for (JSONObject h : new ArrayList<>(hidden)) if (out.length() < KEEP_HIDDEN && once.put(h.optString("title").toLowerCase(java.util.Locale.ROOT) + h.optString("company").toLowerCase(java.util.Locale.ROOT), true) == null) out.put(h);
             for (Source s : new ArrayList<>(sources)) report.put(new JSONObject().put("name", s.name).put("read", s.read).put("kept", s.kept).put("error", s.error));
             // A stopped or failed round must not hide what it did not read from the next one.
-            boolean complete = !progress.stopped() && total[0] > 0;
+            boolean complete = everySource && !progress.stopped() && total[0] > 0;
             save(new JSONObject().put("at", complete ? now : last).put("wish", complete ? wish() : old.optString("wish")).put("jobs", jobs).put("hidden", out.length() > 0 || complete ? out : old.optJSONArray("hidden"))
                 .put("sources", report).put("seen", total[0]).put("since", since));
             return fresh;
