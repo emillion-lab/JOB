@@ -143,15 +143,19 @@ names = ['Профили', 'Моето CV', 'Моят ИИ', 'LinkedIn и дру
 bad = [n for n in names if '"' + n + '"' not in s and not (n.startswith('Старт') and '"Продължи"' in s)]
 window = re.search(r'class="android.widget.ScrollView"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)
 top, bottom = (int(window[1]), int(window[2])) if window else (0, 99999)
-spans = {(int(a), int(b)) for a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', s)}
-spans = {(a, b) for a, b in spans if a != top and b != bottom}        # cut by the edge of the window
-sizes = [round((b - a) * 160 / int(sys.argv[2])) for a, b in sorted(spans)][1:]   # the first is the status line, not a button
+spans = {(int(a), int(b), int(x)) for x, a, b in re.findall(r'<node[^>]*clickable="true"[^>]*bounds="\[(\d+),(\d+)\]\[\d+,(\d+)\]"', s)}
+spans = {(a, b, x) for a, b, x in spans if a != top and b != bottom}        # cut by the edge of the window
+sizes = [round((b - a) * 160 / int(sys.argv[2])) for a, b, x in sorted(spans)][1:]   # the first is the status line, not a button
 print('ok' if not bad and len(sizes) >= 9 and min(sizes) >= 48 else 'missing %s sizes %s' % (bad, sizes))
 PY
 )
 [ "$MENU" = ok ] && break; sleep 4
 done
-step "menu buttons: $MENU"
+step "menu buttons: $MENU"; shot 03-menu
+tap "LinkedIn и други"; sleep 3; shot 03-sites
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/sites.xml" >/dev/null 2>&1
+step "sites as buttons: $(grep -c "jobup.ch" "$OUT/sites.xml"), last list on top: $(grep -c "Последният прочетен списък" "$OUT/sites.xml")"
+tap "jobup.ch"; sleep 2; shot 03-words; tap "Затвори"; sleep 2
 tap "Профили"; sleep 2; tap "● ИИ + ITSM"; sleep 2; tap "Промени"; sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/profile.xml" >/dev/null 2>&1
 PROFILE=no; grep -q "Име на профила" "$OUT/profile.xml" && grep -q "Попълни от CV" "$OUT/profile.xml" && PROFILE=yes
